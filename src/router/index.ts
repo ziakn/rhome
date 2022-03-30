@@ -4,6 +4,18 @@ import { Mutations, Actions } from "@/store/enums/StoreEnums";
 import JwtService from "@/core/services/JwtService";
 
 const routes: Array<RouteRecordRaw> = [
+  // {
+  //   path: "/about",
+  //   redirect: "/about",
+  //   component: () => import("@/layout/Layout.vue"),
+  //   children: [
+  //     {
+  //       path: "/dashboard",
+  //       name: "dashboard",
+  //       component: () => import("@/R_About.vue"),
+  //     },
+  //   ],
+  // },
   {
     path: "/",
     redirect: "/dashboard",
@@ -13,6 +25,11 @@ const routes: Array<RouteRecordRaw> = [
         path: "/dashboard",
         name: "dashboard",
         component: () => import("@/R_Dashboard.vue"),
+      },
+      {
+        path: "/about",
+        name: "about",
+        component: () => import("@/R_About.vue"),
       },
     ],
   },
