@@ -1,0 +1,185 @@
+// const IP = "http://127.0.0.1:5105";
+const IP = "https://rhomeapi.overpassage.com";
+// const IP = "https://api.ludi.coach";
+// const IP = "http://192.168.0.115:5105";
+let cors = "cors";
+
+import { VueCookieNext } from "vue-cookie-next";
+
+var isAuthenticated_ = false;
+var firstRun = true;
+var error = "";
+var userData = null;
+
+//export default class UserService {
+class UserService {
+
+  isAuthenticated() {
+    if (firstRun) {
+      firstRun = false;
+      return this.getUser()
+    }
+    return isAuthenticated_;
+  }
+
+  async getUserData() {
+    if (firstRun || userData == null) {
+      firstRun = false;
+      await this.getUser()
+    }
+    return userData;
+  }
+
+  createCompany(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/companies/create", requestOptions)
+      .then((res) => res.json());
+  }
+
+  createEmployee(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/employees/create", requestOptions)
+      .then((res) => res.json());
+  }
+
+  logoutUser() {
+    isAuthenticated_ = false;
+    return fetch(
+        IP + '/accounts/logout',
+        {
+            mode: cors,
+            credentials: 'include'
+        }
+    ).then(res => res.json());
+  }
+
+  loginUser(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/accounts/login", requestOptions).then((res) => res.json()).then((res) => {
+      console.log(res);
+      if ("error" in res) {
+        isAuthenticated_ = false;
+        error = res["error"];
+      } else {
+        isAuthenticated_ = true;
+        userData = res;
+      }
+      return res
+    });
+  }
+
+  getCompanies() {
+    return fetch(
+        IP + '/companies/getall',
+        {
+            mode: cors,
+            credentials: 'include'
+        }
+    ).then(res => res.json());
+  }
+
+  getUser() {
+    return fetch(IP + "/accounts/get", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json()).then((res) => {
+        console.log(res);
+      if ("error" in res) {
+        isAuthenticated_ = false;
+        error = res["error"];
+      } else {
+        isAuthenticated_ = true;
+        userData = res;
+        console.log(userData);
+      }
+      console.log(isAuthenticated_);
+      return res
+    });
+  }
+
+  getEmployerAccount(id_) {
+    return fetch(
+        IP + '/accounts/employer/get/' + id_,
+        {
+            mode: cors,
+            credentials: 'include'
+        }
+    ).then(res => res.json());
+  }
+
+  getEmployeeAccount(id_) {
+    return fetch(
+        IP + '/accounts/employee/get/' + id_,
+        {
+            mode: cors,
+            credentials: 'include'
+        }
+    ).then(res => res.json());
+  }
+
+  getAllEmployees() {
+    return fetch(
+        IP + '/employer/getallemployees',
+        {
+            mode: cors,
+            credentials: 'include'
+        }
+    ).then(res => res.json());
+  }
+
+  // ----
+
+  getColorsCookie() {
+    return VueCookieNext.getCookie("colortheme");
+  }
+
+  getColors() {
+    var theme = VueCookieNext.getCookie("colortheme");
+
+    if (theme == "blue") {
+      return ["white", "#888ed5", "#6069c8", "#3944bc"];
+    } else if (theme == "green") {
+      return ["black", "#83D475", "#ABE098", "#d7f7ca"];
+    } else {
+      return ["white", "#3944bc", "#6069c8", "#888ed5"];
+    }
+  }
+
+  setColors(value) {
+    VueCookieNext.setCookie("colortheme", value);
+  }
+
+  updateObjective(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/objectives/update", requestOptions)
+      .then((res) => res.json());
+  }
+}
+
+var useUserService = new UserService();
+
+export default new UserService()

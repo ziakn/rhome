@@ -41,7 +41,7 @@
           data-kt-menu-flip="bottom"
         >
           <img
-            src="media/avatars/300-2.jpg"
+            src="media/avatars/blank.png"
             alt="metronic"
             class="h-25px w-25px rounded"
           />

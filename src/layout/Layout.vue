@@ -79,6 +79,7 @@ import {
   themeLightLogo,
   themeDarkLogo,
 } from "@/core/helpers/config";
+import useUserService from "@/r_services/RService.js";
 
 export default defineComponent({
   name: "Layout",
@@ -114,10 +115,12 @@ export default defineComponent({
     });
 
     onMounted(() => {
-      //check if current user is authenticated
-      if (!store.getters.isUserAuthenticated) {
-        router.push({ name: "sign-in" });
-      }
+      useUserService.getUser().then(() => {
+        //check if current user is authenticated
+        if (!useUserService.isAuthenticated()) {
+          router.push({ name: "sign-in" });
+        }
+      });
 
       nextTick(() => {
         reinitializeComponents();
@@ -135,7 +138,7 @@ export default defineComponent({
         MenuComponent.hideDropdowns(undefined);
 
         // check if current user is authenticated
-        if (!store.getters.isUserAuthenticated) {
+        if (!useUserService.isAuthenticated()) {
           router.push({ name: "sign-in" });
         }
 

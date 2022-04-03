@@ -11,27 +11,18 @@
       <!--begin::Heading-->
       <div class="text-center mb-10">
         <!--begin::Title-->
-        <h1 class="text-dark mb-3">Sign In to Metronic</h1>
+        <h1 class="text-dark mb-3">Sign In to rhome</h1>
         <!--end::Title-->
 
-        <!--begin::Link-->
-        <div class="text-gray-400 fw-bold fs-4">
-          New Here?
-
-          <router-link to="/sign-up" class="link-primary fw-bolder">
-            Create an Account
-          </router-link>
-        </div>
-        <!--end::Link-->
       </div>
       <!--begin::Heading-->
 
-      <div class="mb-10 bg-light-info p-8 rounded">
+      <!--<div class="mb-10 bg-light-info p-8 rounded">
         <div class="text-info">
           Use account <strong>admin@demo.com</strong> and password
           <strong>demo</strong> to continue.
         </div>
-      </div>
+      </div>-->
 
       <!--begin::Input group-->
       <div class="fv-row mb-10">
@@ -66,9 +57,9 @@
           <!--end::Label-->
 
           <!--begin::Link-->
-          <router-link to="/password-reset" class="link-primary fs-6 fw-bolder">
+          <!--<router-link to="/password-reset" class="link-primary fs-6 fw-bolder">
             Forgot Password ?
-          </router-link>
+          </router-link>-->
           <!--end::Link-->
         </div>
         <!--end::Wrapper-->
@@ -109,50 +100,30 @@
         </button>
         <!--end::Submit button-->
 
-        <!--begin::Separator-->
-        <div class="text-center text-muted text-uppercase fw-bolder mb-5">
-          or
+        <!--begin::Link-->
+        <div class="d-flex align-items-center mb-4 mt-4">
+            <div class="border-bottom border-gray-300 mw-50 w-100"></div>
+            <!--<span class="fw-bold text-gray-400 fs-7 mx-10">New here?</span>-->
+            <div class="border-bottom border-gray-300 mw-50 w-100"></div>
         </div>
-        <!--end::Separator-->
 
-        <!--begin::Google link-->
-        <a
-          href="#"
-          class="btn btn-flex flex-center btn-light btn-lg w-100 mb-5"
-        >
-          <img
-            alt="Logo"
-            src="media/svg/brand-logos/google-icon.svg"
-            class="h-20px me-3"
-          />
-          Continue with Google
-        </a>
-        <!--end::Google link-->
+        <div class="text-gray-400 fw-bold fs-4">
+          <router-link to="/onboarding_employer" class="link-primary fw-bolder">
+              Create a <mark>Company</mark> Account
+          </router-link>
 
-        <!--begin::Google link-->
-        <a
-          href="#"
-          class="btn btn-flex flex-center btn-light btn-lg w-100 mb-5"
-        >
-          <img
-            alt="Logo"
-            src="media/svg/brand-logos/facebook-4.svg"
-            class="h-20px me-3"
-          />
-          Continue with Facebook
-        </a>
-        <!--end::Google link-->
+          <div class="d-flex align-items-center mb-3 mt-3">
+              <div class="mw-50 w-100"></div>
+              <span class="fw-bold text-gray-400 fs-7 mx-2">OR</span>
+              <div class="mw-50 w-100"></div>
+          </div>
 
-        <!--begin::Google link-->
-        <a href="#" class="btn btn-flex flex-center btn-light btn-lg w-100">
-          <img
-            alt="Logo"
-            src="media/svg/brand-logos/apple-black.svg"
-            class="h-20px me-3"
-          />
-          Continue with Apple
-        </a>
-        <!--end::Google link-->
+          <router-link to="/onboarding_employee" class="link-primary fw-bolder">
+              Create an <mark>Employee</mark> Account
+          </router-link>
+        </div>
+        <!--end::Link-->
+
       </div>
       <!--end::Actions-->
     </Form>
@@ -169,6 +140,7 @@ import { useStore } from "vuex";
 import { useRouter } from "vue-router";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import * as Yup from "yup";
+import useUserService from "@/r_services/RService.js";
 
 export default defineComponent({
   name: "sign-in",
@@ -202,26 +174,33 @@ export default defineComponent({
       }
 
       // Send login request
-      await store.dispatch(Actions.LOGIN, values);
-      const [errorName] = Object.keys(store.getters.getErrors);
-      const error = store.getters.getErrors[errorName];
+      console.log(values);
+      // await store.dispatch(Actions.LOGIN, values);
+      // const [errorName] = Object.keys(store.getters.getErrors);
+      // const error = store.getters.getErrors[errorName];
 
-      if (!error) {
-        Swal.fire({
-          text: "You have successfully logged in!",
-          icon: "success",
-          buttonsStyling: false,
-          confirmButtonText: "Ok, got it!",
-          customClass: {
-            confirmButton: "btn fw-bold btn-light-primary",
-          },
-        }).then(function () {
-          // Go to page after successfully login
-          router.push({ name: "dashboard" });
-        });
+        console.log(useUserService);
+      await useUserService.loginUser(values);
+        console.log("?");
+        console.log(useUserService.isAuthenticated());
+
+      if (useUserService.isAuthenticated()) {
+        router.push({ name: "dashboard" });
+        // Swal.fire({
+        //   text: "You have successfully logged in!",
+        //   icon: "success",
+        //   buttonsStyling: false,
+        //   confirmButtonText: "Ok, got it!",
+        //   customClass: {
+        //     confirmButton: "btn fw-bold btn-light-primary",
+        //   },
+        // }).then(function () {
+        //   // Go to page after successfully login
+        //   router.push({ name: "dashboard" });
+        // });
       } else {
         Swal.fire({
-          text: error[0],
+          text: useUserService.error,
           icon: "error",
           buttonsStyling: false,
           confirmButtonText: "Try again!",
@@ -245,3 +224,6 @@ export default defineComponent({
   },
 });
 </script>
+<style>
+
+</style>

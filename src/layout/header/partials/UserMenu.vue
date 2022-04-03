@@ -9,22 +9,22 @@
       <div class="menu-content d-flex align-items-center px-3">
         <!--begin::Avatar-->
         <div class="symbol symbol-50px me-5">
-          <img alt="Logo" src="media/avatars/300-2.jpg" />
+          <img alt="Logo" src="media/avatars/blank.png" />
         </div>
         <!--end::Avatar-->
 
         <!--begin::Username-->
         <div class="d-flex flex-column">
           <div class="fw-bolder d-flex align-items-center fs-5">
-            Daniel Ratke
+            {{ userData.name }}
             <span
               class="badge badge-light-success fw-bolder fs-8 px-2 py-1 ms-2"
               >Pro</span
             >
           </div>
-          <a href="#" class="fw-bold text-muted text-hover-primary fs-7"
-            >daniel@rhome.world</a
-          >
+          <a href="#" class="fw-bold text-muted text-hover-primary fs-7">
+            {{ userData.email }}
+          </a>
         </div>
         <!--end::Username-->
       </div>
@@ -36,15 +36,20 @@
     <!--end::Menu separator-->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5">
-      <router-link to="/pages/profile/overview" class="menu-link px-5">
+    <div v-if="userData.type == 'company'" class="menu-item px-5">
+      <router-link to="/profile_employer/-1" class="menu-link px-5">
+        My Profile
+      </router-link>
+    </div>
+    <div v-else class="menu-item px-5">
+      <router-link to="/profile_employee/-1" class="menu-link px-5">
         My Profile
       </router-link>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5">
+    <!--<div class="menu-item px-5">
       <router-link to="/pages/profile/overview" class="menu-link px-5">
         <span class="menu-text">My Projects</span>
         <span class="menu-badge">
@@ -53,7 +58,7 @@
           >
         </span>
       </router-link>
-    </div>
+    </div>-->
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
@@ -63,39 +68,32 @@
       data-kt-menu-placement="left-start"
       data-kt-menu-flip="center, top"
     >
-      <router-link to="/pages/profile/overview" class="menu-link px-5">
+      <!--<router-link to="/pages/profile/overview" class="menu-link px-5">
         <span class="menu-title">My Subscription</span>
         <span class="menu-arrow"></span>
-      </router-link>
+      </router-link>-->
 
-      <!--begin::Menu sub-->
       <div class="menu-sub menu-sub-dropdown w-175px py-4">
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
             Referrals
           </router-link>
         </div>
-        <!--end::Menu item-->
 
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
             Billing
           </router-link>
         </div>
-        <!--end::Menu item-->
 
-        <!--begin::Menu item-->
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
             Payments
           </router-link>
         </div>
-        <!--end::Menu item-->
 
         <!--begin::Menu item-->
-        <div class="menu-item px-3">
+        <!--<div class="menu-item px-3">
           <router-link
             to="/pages/profile/overview"
             class="menu-link d-flex flex-stack px-5"
@@ -108,7 +106,7 @@
               title="View your statements"
             ></i>
           </router-link>
-        </div>
+        </div>-->
         <!--end::Menu item-->
 
         <!--begin::Menu separator-->
@@ -141,11 +139,11 @@
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <div class="menu-item px-5">
+    <!--<div class="menu-item px-5">
       <router-link to="/pages/profile/overview" class="menu-link px-5">
         My Statements
       </router-link>
-    </div>
+    </div>-->
     <!--end::Menu item-->
 
     <!--begin::Menu separator-->
@@ -304,10 +302,21 @@ import { useI18n } from "vue-i18n/index";
 import { useStore } from "vuex";
 import { useRouter } from "vue-router";
 import { Actions } from "@/store/enums/StoreEnums";
+import useUserService from "@/r_services/RService.js";
 
 export default defineComponent({
   name: "kt-user-menu",
   components: {},
+  data() {
+    return {
+      userData: {},
+    }
+  },
+  mounted() {
+    useUserService.getUserData().then((data) => {
+      this.userData = data;
+    });
+  },
   setup() {
     const router = useRouter();
     const i18n = useI18n();
@@ -341,9 +350,10 @@ export default defineComponent({
     };
 
     const signOut = () => {
-      store
-        .dispatch(Actions.LOGOUT)
-        .then(() => router.push({ name: "sign-in" }));
+      useUserService.logoutUser().then(() => router.push({ name: "sign-in" }));
+      // store
+      //   .dispatch(Actions.LOGOUT)
+      //   .then(() => router.push({ name: "sign-in" }));
     };
 
     const setLang = (lang) => {

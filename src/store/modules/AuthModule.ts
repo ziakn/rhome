@@ -80,9 +80,15 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.LOGIN](credentials) {
-    return ApiService.post("login", credentials)
+    return ApiService.post("/accounts/login", credentials)
       .then(({ data }) => {
-        this.context.commit(Mutations.SET_AUTH, data);
+        console.log("LOOOOOOOOOOOOGIN");
+        console.log(data);
+        if ("error" in data) {
+          this.context.commit(Mutations.SET_ERROR, {0: data["error"]});
+        } else {
+          this.context.commit(Mutations.SET_AUTH, data);
+        }
       })
       .catch(({ response }) => {
         this.context.commit(Mutations.SET_ERROR, response.data.errors);
@@ -120,9 +126,17 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
   [Actions.VERIFY_AUTH](payload) {
     if (JwtService.getToken()) {
       ApiService.setHeader();
-      ApiService.post("verify_token", payload)
+      ApiService.get("/accounts/get", "")
         .then(({ data }) => {
-          this.context.commit(Mutations.SET_AUTH, data);
+          console.log(data);
+          if ("error" in data) {
+            console.log("SETTING ERR");
+            this.context.commit(Mutations.SET_ERROR, {0: data["error"]});
+            this.context.commit(Mutations.PURGE_AUTH);
+          } else {
+            this.context.commit(Mutations.SET_AUTH, data);
+          }
+          console.log(this.isAuthenticated);
         })
         .catch(({ response }) => {
           this.context.commit(Mutations.SET_ERROR, response.data.errors);

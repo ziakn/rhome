@@ -27,12 +27,65 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/R_Dashboard.vue"),
       },
       {
+        path: "/list_employees",
+        name: "dashboard_employer_list_employees",
+        component: () => import("@/R_DashboardEmployerListEmployees.vue"),
+      },
+      {
         path: "/about",
         name: "about",
         component: () => import("@/R_About.vue"),
       },
     ],
   },
+
+  {
+    path: "/",
+    component: () => import("@/components/page-layouts/Auth.vue"),
+    children: [
+      {
+        path: "/onboarding_employer",
+        name: "onboarding_employer",
+        component: () =>
+          import("@/R_Onboarding_Employer.vue"),
+      },
+      {
+        path: "/onboarding_employee",
+        name: "onboarding_employee",
+        component: () =>
+          import("@/R_Onboarding_Employee.vue"),
+      },
+    ],
+  },
+
+  {
+    path: "/",
+    redirect: "/profile_employer",
+    component: () => import("@/layout/Layout.vue"),
+    children: [
+      {
+        path: '/profile_employer/:uid',
+        name: 'profile_employer',
+        component: () => import("@/R_ProfileEmployer.vue"),
+        props: true
+      },
+    ],
+  },
+  {
+    path: "/",
+    redirect: "/profile_employee",
+    component: () => import("@/layout/Layout.vue"),
+    children: [
+      {
+        path: '/profile_employee/:uid',
+        name: 'profile_employee',
+        component: () => import("@/R_ProfileEmployee.vue"),
+        props: true
+      },
+    ],
+  },
+
+
   {
     path: "/",
     component: () => import("@/components/page-layouts/Auth.vue"),
@@ -43,18 +96,18 @@ const routes: Array<RouteRecordRaw> = [
         component: () =>
           import("@/views/crafted/authentication/basic-flow/SignIn.vue"),
       },
-      {
-        path: "/sign-up",
-        name: "sign-up",
-        component: () =>
-          import("@/views/crafted/authentication/basic-flow/SignUp.vue"),
-      },
-      {
-        path: "/password-reset",
-        name: "password-reset",
-        component: () =>
-          import("@/views/crafted/authentication/basic-flow/PasswordReset.vue"),
-      },
+      // {
+      //   path: "/sign-up",
+      //   name: "sign-up",
+      //   component: () =>
+      //     import("@/views/crafted/authentication/basic-flow/SignUp.vue"),
+      // },
+      // {
+      //   path: "/password-reset",
+      //   name: "password-reset",
+      //   component: () =>
+      //     import("@/views/crafted/authentication/basic-flow/PasswordReset.vue"),
+      // },
     ],
   },
   {
