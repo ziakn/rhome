@@ -1,5 +1,5 @@
-// const IP = "http://127.0.0.1:5105";
-const IP = "https://rhomeapi.overpassage.com";
+const IP = "http://127.0.0.1:5105";
+// const IP = "https://rhomeapi.overpassage.com";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
 let cors = "cors";
@@ -57,11 +57,11 @@ class UserService {
   logoutUser() {
     isAuthenticated_ = false;
     return fetch(
-        IP + '/accounts/logout',
-        {
-            mode: cors,
-            credentials: 'include'
-        }
+      IP + '/accounts/logout',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
     ).then(res => res.json());
   }
 
@@ -88,11 +88,11 @@ class UserService {
 
   getCompanies() {
     return fetch(
-        IP + '/companies/getall',
-        {
-            mode: cors,
-            credentials: 'include'
-        }
+      IP + '/companies/getall',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
     ).then(res => res.json());
   }
 
@@ -101,7 +101,7 @@ class UserService {
       mode: cors,
       credentials: "include",
     }).then((res) => res.json()).then((res) => {
-        console.log(res);
+      console.log(res);
       if ("error" in res) {
         isAuthenticated_ = false;
         error = res["error"];
@@ -117,31 +117,31 @@ class UserService {
 
   getEmployerAccount(id_) {
     return fetch(
-        IP + '/accounts/employer/get/' + id_,
-        {
-            mode: cors,
-            credentials: 'include'
-        }
+      IP + '/accounts/employer/get/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
     ).then(res => res.json());
   }
 
   getEmployeeAccount(id_) {
     return fetch(
-        IP + '/accounts/employee/get/' + id_,
-        {
-            mode: cors,
-            credentials: 'include'
-        }
+      IP + '/accounts/employee/get/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
     ).then(res => res.json());
   }
 
   getAllEmployees() {
     return fetch(
-        IP + '/employer/getallemployees',
-        {
-            mode: cors,
-            credentials: 'include'
-        }
+      IP + '/employer/getallemployees',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
     ).then(res => res.json());
   }
 
