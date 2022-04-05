@@ -2,9 +2,11 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-        <button type="button" class="btn btn-primary" @click="edit_profile">
-          Edit
-        </button>
+        <div>
+          <button type="button" class="btn btn-primary" @click="edit_profile">
+            Edit Profile
+          </button>
+        </div>
         <div style="display: inline-block; text-align: left">
           <Datatable
             :table-header="tableHeader"
