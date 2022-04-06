@@ -1,246 +1,352 @@
 <template>
   <div class="card">
     <div class="card-body">
-
-    <!--begin::Stepper-->
-    <div class="stepper stepper-pills" id="kt_stepper_example_basic">
+      <!--begin::Stepper-->
+      <div class="stepper stepper-pills" id="kt_stepper_example_basic">
         <!--begin::Nav-->
         <div class="stepper-nav flex-left flex-wrap mb-10">
-            <!--begin::Step 1-->
-            <div class="stepper-item mx-2 my-4 current" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
+          <!--begin::Step 1-->
+          <div
+            class="stepper-item mx-2 my-4 current"
+            data-kt-stepper-element="nav"
+          >
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
 
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">1</span>
-                </div>
-                <!--end::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Account
-                    </h3>
-                </div>
-                <!--end::Label-->
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">1</span>
             </div>
-            <!--end::Step 1-->
+            <!--end::Icon-->
 
-            <!--begin::Step 2-->
-            <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
-
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">2</span>
-                </div>
-                <!--begin::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Persona
-                    </h3>
-                </div>
-                <!--end::Label-->
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Account</h3>
             </div>
-            <!--end::Step 2-->
+            <!--end::Label-->
+          </div>
+          <!--end::Step 1-->
 
-            <!--begin::Step 4-->
-            <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
+          <!--begin::Step 2-->
+          <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
 
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">3</span>
-                </div>
-                <!--begin::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Review
-                    </h3>
-                </div>
-                <!--end::Label-->
-
-                <div class="stepper-line w-40px"></div>
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">2</span>
             </div>
-            <!--end::Step 4-->
+            <!--begin::Icon-->
+
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Persona</h3>
+            </div>
+            <!--end::Label-->
+          </div>
+          <!--end::Step 2-->
+
+          <!--begin::Step 4-->
+          <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
+
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">3</span>
+            </div>
+            <!--begin::Icon-->
+
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Review</h3>
+            </div>
+            <!--end::Label-->
+
+            <div class="stepper-line w-40px"></div>
+          </div>
+          <!--end::Step 4-->
         </div>
         <!--end::Nav-->
 
         <!--begin::Form-->
-        <form class="form w-lg-500px mx-auto" novalidate="novalidate" id="kt_stepper_example_basic_form">
-            <!--begin::Group-->
-            <div class="mb-5">
-                <!--begin::Step 1-->
-                <div class="flex-column current" data-kt-stepper-element="content">
-                    <!--begin::Input group-->
-                    <div class="fv-row mb-10">
-                        <!--begin::Label-->
-                        <label class="form-label">E-Mail</label>
-                        <!--end::Label-->
+        <form
+          class="form w-lg-500px mx-auto"
+          novalidate="novalidate"
+          id="kt_stepper_example_basic_form"
+        >
+          <!--begin::Group-->
+          <div class="mb-5">
+            <!--begin::Step 1-->
+            <div class="flex-column current" data-kt-stepper-element="content">
+              <!--begin::Input group-->
+              <div class="fv-row mb-10">
+                <!--begin::Label-->
+                <label class="form-label">E-Mail</label>
+                <!--end::Label-->
 
-                        <!--begin::Input-->
-                        <input type="email" class="form-control form-control-solid" name="email" placeholder="user@company.com" value=""/>
-                        <!--end::Input-->
-                    </div>
-                    <!--end::Input group-->
+                <!--begin::Input-->
+                <input
+                  type="email"
+                  class="form-control form-control-solid"
+                  name="email"
+                  placeholder="user@company.com"
+                  value=""
+                />
+                <!--end::Input-->
+              </div>
+              <!--end::Input group-->
 
-                    <!--begin::Input group-->
-                    <div class="fv-row mb-10">
-                        <!--begin::Label-->
-                        <label class="form-label">Password</label>
-                        <!--end::Label-->
+              <!--begin::Input group-->
+              <div class="fv-row mb-10">
+                <!--begin::Label-->
+                <label class="form-label">Password</label>
+                <!--end::Label-->
 
-                        <!--begin::Input-->
-                        <input type="password" class="form-control form-control-solid" name="password" placeholder="" value="" @keydown.enter="goNext" />
-                        <!--end::Input-->
-                    </div>
-                    <!--end::Input group-->
-                </div>
-                <!--begin::Step 1-->
-
-                <!--begin::Step 1-->
-                <div class="flex-column" data-kt-stepper-element="content">
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Name</label>
-                        <input type="text" class="form-control form-control-solid" name="name" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Company you work for</label>
-                        <select class="form-control form-select form-control-solid" name="company" data-control="select2" data-placeholder="Select a company" id="companyselect">
-                            <option></option>
-                        </select>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Residency</label>
-                        <input type="text" class="form-control form-control-solid" name="residency" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Citizenship (multiple possible)</label>
-                        <!--<input type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
-                        <input class="form-control form-control-solid" value="" id="tagsinput" name="nationality"/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Company Role</label>
-                        <input type="text" class="form-control form-control-solid" name="role" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Do you have signatory rights within your company?</label>
-
-                        <el-select v-model="selectSignatoryRights" placeholder="Select..." name="signatory_rights">
-                          <el-option label="Yes" value="yes">Yes</el-option>
-                          <el-option label="No" value="no">No</el-option>
-                        </el-select>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Are you in a leadership role? (e.g. Managing Director)</label>
-
-                        <el-select v-model="selectLeadershipRole" placeholder="Select..." name="leadership_role">
-                          <el-option label="Yes" value="yes">Yes</el-option>
-                          <el-option label="No" value="no">No</el-option>
-                        </el-select>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Countries where you own property</label>
-                        <input type="text" id="tagsinput2" class="form-control form-control-solid" name="countries_home_owner" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Countries you have close bonds with (e.g. family, estate, ...)</label>
-                        <input type="text" id="tagsinput3" class="form-control form-control-solid" name="countries_close_bonds" placeholder="" value=""/>
-                    </div>
-                </div>
-                <!--begin::Step 1-->
-
-                <!--begin::Step 1-->
-                <div class="flex-column" data-kt-stepper-element="content">
-                    Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.
-                    <Datatable :table-header="tableHeader" :table-data="tableData1" :rows-per-page="50" :enable-items-per-page-dropdown="false">
-                      <template v-slot:cell-key="{ row: kpi }">
-                        {{ kpi.key }}
-                      </template>
-                      <template v-slot:cell-value="{ row: kpi }">
-                          <div v-if="kpi.key == 'Nationality' || kpi.key == 'Countries Home Owner' || kpi.key == 'Countries Close Bonds'">
-                              <span v-for="tag in kpi.value" :key="tag" class="badge badge-primary badge-lg mx-1 my-1">{{ tag }}</span>
-                          </div>
-                          <div v-else>
-                            {{ kpi.value }}
-                          </div>
-                      </template>
-                    </Datatable>
-
-                    <!--begin::Input group-->
-                    <div class="d-flex flex-column mb-8 mt-5">
-                      <label class="fs-6 fw-bold mb-2">Anything else we should know?</label>
-                      <el-form-item>
-                        <el-input
-                          v-model="comments"
-                          type="textarea"
-                          rows="5"
-                          name="comments"
-                          placeholder="Write your text here..."
-                        />
-                      </el-form-item>
-                    </div>
-                    <!--end::Input group-->
-                </div>
-                <!--begin::Step 1-->
+                <!--begin::Input-->
+                <input
+                  type="password"
+                  class="form-control form-control-solid"
+                  name="password"
+                  placeholder=""
+                  value=""
+                  @keydown.enter="goNext"
+                />
+                <!--end::Input-->
+              </div>
+              <!--end::Input group-->
             </div>
-            <!--end::Group-->
+            <!--begin::Step 1-->
 
-            <!--begin::Actions-->
-            <div class="d-flex flex-stack">
-                <!--begin::Wrapper-->
-                <div class="me-2">
-                    <button type="button" class="btn btn-light btn-active-light-primary" data-kt-stepper-action="previous">
-                        Back
-                    </button>
-                </div>
-                <!--end::Wrapper-->
+            <!--begin::Step 1-->
+            <div class="flex-column" data-kt-stepper-element="content">
+              <div class="fv-row mb-10">
+                <label class="form-label">Name</label>
+                <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="name"
+                  placeholder=""
+                  value=""
+                />
+              </div>
 
-                <!--begin::Wrapper-->
-                <div>
-                    <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
-                        <span class="indicator-label">
-                            Submit
-                        </span>
-                        <span class="indicator-progress">
-                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
-                        </span>
-                    </button>
+              <div class="fv-row mb-10">
+                <label class="form-label">Company you work for</label>
+                <select
+                  class="form-control form-select form-control-solid"
+                  name="company"
+                  data-control="select2"
+                  data-placeholder="Select a company"
+                  id="companyselect"
+                >
+                  <option></option>
+                </select>
+              </div>
 
-                    <button type="button" class="btn btn-primary" data-kt-stepper-action="next">
-                        Continue
-                    </button>
-                </div>
-                <!--end::Wrapper-->
+              <div class="fv-row mb-10">
+                <label class="form-label">Residency</label>
+                <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="residency"
+                  placeholder=""
+                  value=""
+                />
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label"
+                  >Citizenship (multiple possible)</label
+                >
+                <!--<input type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
+                <input
+                  class="form-control form-control-solid"
+                  value=""
+                  id="tagsinput"
+                  name="nationality"
+                />
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Company Role</label>
+                <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="role"
+                  placeholder=""
+                  value=""
+                />
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label"
+                  >Do you have signatory rights within your company?</label
+                >
+
+                <el-select
+                  v-model="selectSignatoryRights"
+                  placeholder="Select..."
+                  name="signatory_rights"
+                >
+                  <el-option label="Yes" value="yes">Yes</el-option>
+                  <el-option label="No" value="no">No</el-option>
+                </el-select>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label"
+                  >Are you in a leadership role? (e.g. Managing Director)</label
+                >
+
+                <el-select
+                  v-model="selectLeadershipRole"
+                  placeholder="Select..."
+                  name="leadership_role"
+                >
+                  <el-option label="Yes" value="yes">Yes</el-option>
+                  <el-option label="No" value="no">No</el-option>
+                </el-select>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label"
+                  >Countries where you own property</label
+                >
+                <input
+                  type="text"
+                  id="tagsinput2"
+                  class="form-control form-control-solid"
+                  name="countries_home_owner"
+                  placeholder=""
+                  value=""
+                />
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label"
+                  >Countries you have close bonds with (e.g. family, estate,
+                  ...)</label
+                >
+                <input
+                  type="text"
+                  id="tagsinput3"
+                  class="form-control form-control-solid"
+                  name="countries_close_bonds"
+                  placeholder=""
+                  value=""
+                />
+              </div>
             </div>
-            <!--end::Actions-->
+            <!--begin::Step 1-->
+
+            <!--begin::Step 1-->
+            <div class="flex-column" data-kt-stepper-element="content">
+              Thank you - this is all we need for now. Please review your input,
+              and click submit to finish creating your account.
+              <Datatable
+                :table-header="tableHeader"
+                :table-data="tableData1"
+                :rows-per-page="50"
+                :enable-items-per-page-dropdown="false"
+              >
+                <template v-slot:cell-key="{ row: kpi }">
+                  {{ kpi.key }}
+                </template>
+                <template v-slot:cell-value="{ row: kpi }">
+                  <div
+                    v-if="
+                      kpi.key == 'Nationality' ||
+                      kpi.key == 'Countries Home Owner' ||
+                      kpi.key == 'Countries Close Bonds'
+                    "
+                  >
+                    <span
+                      v-for="tag in kpi.value"
+                      :key="tag"
+                      class="badge badge-primary badge-lg mx-1 my-1"
+                      >{{ tag }}</span
+                    >
+                  </div>
+                  <div v-else>
+                    {{ kpi.value }}
+                  </div>
+                </template>
+              </Datatable>
+
+              <!--begin::Input group-->
+              <div class="d-flex flex-column mb-8 mt-5">
+                <label class="fs-6 fw-bold mb-2"
+                  >Anything else we should know?</label
+                >
+                <el-form-item>
+                  <el-input
+                    v-model="comment"
+                    type="textarea"
+                    rows="5"
+                    name="comment"
+                    placeholder="Write your text here..."
+                  />
+                </el-form-item>
+              </div>
+              <!--end::Input group-->
+            </div>
+            <!--begin::Step 1-->
+          </div>
+          <!--end::Group-->
+
+          <!--begin::Actions-->
+          <div class="d-flex flex-stack">
+            <!--begin::Wrapper-->
+            <div class="me-2">
+              <button
+                type="button"
+                class="btn btn-light btn-active-light-primary"
+                data-kt-stepper-action="previous"
+              >
+                Back
+              </button>
+            </div>
+            <!--end::Wrapper-->
+
+            <!--begin::Wrapper-->
+            <div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-kt-stepper-action="submit"
+                @click="submit"
+              >
+                <span class="indicator-label"> Submit </span>
+                <span class="indicator-progress">
+                  Please wait...
+                  <span
+                    class="spinner-border spinner-border-sm align-middle ms-2"
+                  ></span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-kt-stepper-action="next"
+              >
+                Continue
+              </button>
+            </div>
+            <!--end::Wrapper-->
+          </div>
+          <!--end::Actions-->
         </form>
         <!--end::Form-->
-    </div>
-    <!--end::Stepper-->
-
-
+      </div>
+      <!--end::Stepper-->
     </div>
   </div>
 </template>
@@ -265,7 +371,7 @@ export default defineComponent({
   },
   data() {
     return {
-      comments: "",
+      comment: "",
       userService: null,
       selectSignatoryRights: null,
       selectLeadershipRole: null,
@@ -338,14 +444,14 @@ export default defineComponent({
               that.data[pair[0]] = tagify2.value.map((tag) => tag["value"]);
             } else if (pair[0] == "countries_close_bonds") {
               that.data[pair[0]] = tagify3.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "comments") {
-              that.data[pair[0]] = that.comments;
+            } else if (pair[0] == "comment") {
+              that.data[pair[0]] = that.comment;
             } else {
               that.data[pair[0]] = pair[1];
             }
 
             console.log(that.data[pair[0]]);
-            if (pair[0] != "password" && pair[0] != "comments") {
+            if (pair[0] != "password" && pair[0] != "comment") {
               that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
             }
           }
@@ -407,52 +513,54 @@ export default defineComponent({
 </script>
 <style>
 .select2 {
-    width: 100%!important;
+  width: 100% !important;
 }
-.select2-selection, .select2-selection--single {
-    display: block;
-    width: 100%!important;
-    padding: 0.5rem 1rem;
-    height: 40px!important;
-    font-size: 1.1rem;
-    font-weight: 500;
-    line-height: 1.5;
-    color: #5E6278;
-    background-color: #ffffff;
-    background-clip: padding-box;
-    border: 1px solid #E4E6EF;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    border-radius: 0.475rem;
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
-    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+.select2-selection,
+.select2-selection--single {
+  display: block;
+  width: 100% !important;
+  padding: 0.5rem 1rem;
+  height: 40px !important;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #5e6278;
+  background-color: #ffffff;
+  background-clip: padding-box;
+  border: 1px solid #e4e6ef;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0.475rem;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 
-    background-color: #F5F8FA!important;
-    border-color: #F5F8FA!important;
-    color: #5E6278;
-    transition: color 0.2s ease, background-color 0.2s ease;
+  background-color: #f5f8fa !important;
+  border-color: #f5f8fa !important;
+  color: #5e6278;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 .select2-selection__arrow {
-    height: 36px!important;
+  height: 36px !important;
 }
-.select2-dropdown, .select2-dropdown--below {
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
-    border-color: #F5F8FA!important;
-    background-color: #F5F8FA!important;
-    transition: color 0.2s ease, background-color 0.2s ease;
+.select2-dropdown,
+.select2-dropdown--below {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
+  border-color: #f5f8fa !important;
+  background-color: #f5f8fa !important;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 .select2-search__field {
-    display: block;
-    color: #5E6278;
-    background-color: #ffffff;
-    background-clip: padding-box;
-    border: 1px solid #E4E6EF;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    border-radius: 0.475rem;
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
-    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  display: block;
+  color: #5e6278;
+  background-color: #ffffff;
+  background-clip: padding-box;
+  border: 1px solid #e4e6ef;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0.475rem;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 </style>

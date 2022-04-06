@@ -120,6 +120,20 @@
                   :value="profile_data.countries_close_bonds"
                 />
               </div>
+
+              <div class="fv-row mb-10">
+                <label class="fs-6 fw-bold mb-2"
+                  >Anything else we should know?</label
+                >
+                <!-- <el-form-item> -->
+                <el-input
+                  v-model="comment"
+                  type="textarea"
+                  rows="5"
+                  name="comment"
+                />
+                <!-- </el-form-item> -->
+              </div>
             </form>
           </div>
           <div class="d-flex justify-content-center">
@@ -153,6 +167,7 @@ import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
+import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
 import Tagify from "@yaireo/tagify";
 import $ from "jquery";
@@ -166,13 +181,13 @@ export default defineComponent({
   },
   data() {
     return {
-      profile_data: [],
-      comments: "",
+      profile_data: {},
+      comment: "",
       userService: null,
       selectSignatoryRights: null,
       selectLeadershipRole: null,
       router: null,
-      data: [],
+      data: {},
       tagify: null,
       tagify2: null,
       tagify3: null,
@@ -198,7 +213,7 @@ export default defineComponent({
         var val = data[i];
         if (
           key != "password" &&
-          key != "comments" &&
+          key != "comment" &&
           key != "id" &&
           key != "ts"
         ) {
@@ -207,6 +222,7 @@ export default defineComponent({
       }
       this.selectSignatoryRights=data["signatory_rights"]
       this.selectLeadershipRole=data["leadership_role"]
+      this.comment=data["comment"]
       setCurrentPageBreadcrumbs(data["name"], ["Employer"]);
     });
     console.log(this.profile_data);
@@ -245,25 +261,52 @@ export default defineComponent({
     submit() {
       var that = this;
       const formData = new FormData(document.forms.EditProfile);
-       that.data.length = 0;
-          for (var pair of formData.entries()) {
-            console.log(pair[0] + ': ' + pair[1]);
+      //  that.data.length = 0;
+        for (var pair of formData.entries()) {
+          console.log(pair[0] + ': ' + pair[1]);
 
-            if (pair[0] == "nationality") {
-              that.data[pair[0]] = that.tagify.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "countries_home_owner") {
-              that.data[pair[0]] = that.tagify2.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "countries_close_bonds") {
-              that.data[pair[0]] = that.tagify3.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "comments") {
-              that.data[pair[0]] = that.comments;
-            } else {
-              that.data[pair[0]] = pair[1];
-            }
-
-            console.log(that.data[pair[0]]);
+          if (pair[0] == "nationality") {
+            that.data[pair[0]] = that.tagify.value.map((tag) => tag["value"]);
+          } else if (pair[0] == "countries_home_owner") {
+            that.data[pair[0]] = that.tagify2.value.map((tag) => tag["value"]);
+          } else if (pair[0] == "countries_close_bonds") {
+            that.data[pair[0]] = that.tagify3.value.map((tag) => tag["value"]);
+          } else if (pair[0] == "comment") {
+            that.data[pair[0]] = that.comment;
+          } else {
+            that.data[pair[0]] = pair[1];
           }
-          console.log(that.data);
+
+          console.log(that.data[pair[0]]);
+        }
+        console.log(that.data);
+        this.userService.editEmployee(this.data).then((resp) => {
+        console.log(resp);
+        console.log(that.data.name)
+        if ("error" in resp) {
+          Swal.fire({
+            text: "Could not complete request: " + resp["error"],
+            icon: "error",
+            buttonsStyling: false,
+            confirmButtonText: "Ok.",
+            customClass: {
+              confirmButton: "btn fw-bold btn-light-primary",
+            },
+          });
+        } else {
+          Swal.fire({
+            text: "You have successfully updated your profile!",
+            icon: "success",
+            buttonsStyling: false,
+            confirmButtonText: "Ok, got it!",
+            customClass: {
+              confirmButton: "btn fw-bold btn-light-primary",
+            },
+          }).then(function () {
+            that.router.push({ name: "profile_employee" });
+          });
+        }
+      });
     }
   },
   setup() {

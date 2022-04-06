@@ -14,6 +14,7 @@ var userData = null;
 //export default class UserService {
 class UserService {
 
+
   isAuthenticated() {
     if (firstRun) {
       firstRun = false;
@@ -86,6 +87,8 @@ class UserService {
     });
   }
 
+
+
   getCompanies() {
     return fetch(
       IP + '/companies/getall',
@@ -97,10 +100,13 @@ class UserService {
   }
 
   getUser() {
-    return fetch(IP + "/accounts/get", {
-      mode: cors,
-      credentials: "include",
-    }).then((res) => res.json()).then((res) => {
+    return fetch(
+      IP + "/accounts/get",
+      {
+        mode: cors,
+        credentials: "include",
+      }
+    ).then((res) => res.json()).then((res) => {
       console.log(res);
       if ("error" in res) {
         isAuthenticated_ = false;
@@ -143,6 +149,19 @@ class UserService {
         credentials: 'include'
       }
     ).then(res => res.json());
+  }
+
+
+  editEmployee(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/employees/update", requestOptions)
+      .then((res) => res.json());
   }
 
   // ----
