@@ -2,88 +2,233 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
+        <div style="display: inline-block; text-align: left">
+          <form action="" method="post" id="EditProfile">
+            <div class="fv-row mb-10">
+              <label class="form-label">Legal Company Name</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="name"
+                :value="profile_data.name"
+              />
+            </div>
 
-          <div style="display: inline-block; text-align: left;">
-            <Datatable :table-header="tableHeader" :table-data="tableData1" :rows-per-page="50" :enable-items-per-page-dropdown="false">
-              <template v-slot:cell-key="{ row: kpi }">
-                {{ kpi.key }}
-              </template>
-              <template v-slot:cell-value="{ row: kpi }">
-                  <div v-if="kpi.key == 'Allowed Countries' || kpi.key == 'Allowed Timezones'">
-                      <span v-for="tag in JSON.parse(kpi.value)" :key="tag" class="badge badge-primary badge-lg mx-1 my-1">{{ tag }}</span>
-                  </div>
-                  <div v-else>
-                    {{ kpi.value }}
-                  </div>
-              </template>
-            </Datatable>
+            <div class="fv-row mb-10">
+              <label class="form-label">Legal Company Address</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="address"
+                :value="profile_data.address"
+              />
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">Industry</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="industry"
+                :value="profile_data.industry"
+              />
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">Number of Employees</label>
+              <input
+                type="number"
+                class="form-control form-control-solid"
+                name="employees"
+                :value="profile_data.employees"
+              />
+            </div>
+            <div class="fv-row mb-10">
+              Specify your company policy towards remote work. For instance, how
+              many days do you allow employees to work remote? Which countries
+              are allowed?
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">Allowed days remote</label>
+              <input
+                type="number"
+                class="form-control form-control-solid"
+                name="allowed_days"
+                :value="profile_data.allowed_days"
+              />
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">Allowed countries</label>
+              <el-select
+                v-model="selectValCountries"
+                id="selectValCountries"
+                name="allowed_countries"
+                multiple="multiple"
+                style="width: 100%"
+              >
+                <el-option label="EU" value="eu">EU</el-option>
+                <el-option label="Asia" value="asia">Asia</el-option>
+                <el-option label="Africa" value="africa">Afria</el-option>
+                <el-option label="US" value="us">US</el-option>
+                <el-option label="World" value="world">World</el-option>
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">Allowed timezones</label>
+              <el-select
+                v-model="selectValTimezones"
+                id="selectValTimezones"
+                name="allowed_timezones"
+                multiple="multiple"
+                style="width: 100%"
+              >
+                <el-option label="±2" value="±2">±2</el-option>
+                <el-option label="±4" value="±4">±4</el-option>
+                <el-option label="±6" value="±6">±6</el-option>
+                <el-option label="±8" value="±8">±8</el-option>
+                <el-option label="±10" value="±10">±10</el-option>
+                <el-option label="No preference" value="No preference"
+                  >No preference</el-option
+                >
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">Allowed coming home span</label>
+              <input
+                type="number"
+                class="form-control form-control-solid"
+                name="allowed_coming_home_span"
+                :value="profile_data.allowed_coming_home_span"
+              />
+            </div>
+            <div class="fv-row mb-10">
+              <label class="fs-6 fw-bold mb-2"
+                >Anything else we should know?</label
+              >
+              <!-- <el-form-item> -->
+              <el-input
+                v-model="comment"
+                type="textarea"
+                rows="5"
+                name="comment"
+              />
+              <!-- </el-form-item> -->
+            </div>
+          </form>
+          <div class="d-flex justify-content-center">
+            <button
+              type="button"
+              class="btn btn-light btn-active-light-primary mx-1"
+              @click="this.$router.go(-1)"
+            >
+              Back
+            </button>
+            <button type="button" class="btn btn-primary mx-1" @click="submit">
+              Save Profile
+            </button>
           </div>
-
+        </div>
       </div>
 
       <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
+        <img
+          src="/media/illustrations/dozzy-1/10.png"
+          alt=""
+          class="mw-100 mh-300px"
+        />
       </div>
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script lang="js">
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
-import Datatable from "@/components/kt-datatable/KTDatatable.vue";
+import Swal from "sweetalert2/dist/sweetalert2.min.js";
+import { useRouter } from "vue-router";
+import $ from "jquery";
 
 export default defineComponent({
   name: "profile_employer",
-  components: {
-    Datatable,
-  },
+  components: {},
   data() {
     return {
-      tableHeader: [
-        {
-          name: "",
-          key: "key",
-          sortable: false,
-        },
-        {
-          name: "",
-          key: "value",
-          sortable: false,
-        },
-      ],
-      tableData1: [
-        {"key": "-", "value": "-"}
-      ],
-    }
+      profile_data: {},
+      router: null,
+      data: {},
+      comment: "",
+      userService: null,
+      selectValCountries: null,
+      selectValTimezones: null,
+      tagify: null,
+      tagify2: null,
+      tagify3: null,
+    };
   },
   props: {
     uid: {
       default: -1,
     },
   },
+  created() {
+    this.userService = useUserService;
+    this.router = useRouter();
+    
+  },
   mounted() {
-    this.tableData1.length = 0;
     var that = this;
     useUserService.getEmployerAccount(this.uid).then((data) => {
       for (var i in data) {
         var key = i;
         var val = data[i];
-        if (key != "password" && key != "comments" && key != "id" && key != "ts") {
-          that.tableData1.push({"key": that.capitalize(key.replaceAll("_", " ")), "value": val});
+        if (
+          key != "password" &&
+          key != "comments" &&
+          key != "id" &&
+          key != "ts"
+        ) {
+          this.profile_data[key] = val;
         }
       }
-      console.log(that.tableData1);
+      this.selectValCountries=data["allowed_countries"]
+      this.selectValTimezones=data["allowed_timezones"]
+      // this.selectValCountries.change()
+      // $("#selectValCountries").val(data["allowed_countries"]).change()
+      // $("#selectValTimezones").val(data["allowed_timezones"]).change()
+      this.comment=data["comment"]
 
       setCurrentPageBreadcrumbs(data["name"], ["Employer"]);
     });
   },
   methods: {
-    capitalize(str) {
-      return str.replace(/\b\w/g, function(l){ return l.toUpperCase() });
-    }
+    submit(){
+      var that = this;
+      const formData = new FormData(document.forms.EditProfile);
+      // that.data.length = 0;
+          for (var pair of formData.entries()) {
+            console.log(pair[0] + ': ' + pair[1]);
+
+            if (pair[0] == "allowed_countries") {
+              that.data[pair[0]] = that.selectValCountries;
+            } else if (pair[0] == "allowed_timezones") {
+              that.data[pair[0]] = that.selectValTimezones;
+            } else if (pair[0] == "comments") {
+              that.data["comment"] = that.comments;
+            } else {
+              that.data[pair[0]] = pair[1];
+            }
+
+            console.log(that.data[pair[0]]);
+          }
+          console.log(that.data);
+    },
+
   },
   setup() {
     return {
