@@ -32,6 +32,11 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/R_DashboardEmployerListEmployees.vue"),
       },
       {
+        path: "/create_trip",
+        name: "create_trip",
+        component: () => import("@/R_CreateTrip.vue"),
+      },
+      {
         path: "/about",
         name: "about",
         component: () => import("@/R_About.vue"),

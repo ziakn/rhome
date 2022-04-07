@@ -168,7 +168,8 @@
 
                     <div class="fv-row mb-10">
                         <label class="form-label">Legal Company Address</label>
-                        <input type="text" class="form-control form-control-solid" name="address" placeholder="" value=""/>
+                        <input type="text" class="form-control form-control-solid" name="address" placeholder="Street, zip code, city" value=""/>
+                        <input type="text" class="form-control form-control-solid" name="country" placeholder="Country" value=""/>
                     </div>
 
                     <div class="fv-row mb-10">

@@ -1,0 +1,208 @@
+<template>
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="card-px py-20 my-10">
+
+        <!--begin::Form-->
+        <form class="form w-lg-500px mx-auto" novalidate="novalidate" id="kt_stepper_example_basic_form">
+
+            <!--begin::Step 1-->
+            <div class="flex-column current" data-kt-stepper-element="content">
+                <div class="fv-row mb-10">
+                    <label class="form-label">Pick the date range of your trip</label><br>
+                    <input class="form-control form-control-solid" placeholder="Pick date rage" id="kt_daterangepicker_1"/>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Duration (days)</label>
+                    <input v-model="this.diffDays" readonly type="number" class="form-control form-control-solid" name="duration"/>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Destination country</label>
+                    <input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Destination region</label>
+                    <input type="text" class="form-control form-control-solid" name="destination_region" v-model="destination_region"/>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Will you have client meetings in the destination country?</label><br>
+                    <el-select v-model="selectClientMeetings" placeholder="Select..." name="client_meetings">
+                      <el-option label="Yes" value="yes">Yes</el-option>
+                      <el-option label="No" value="no">No</el-option>
+                    </el-select>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Will the place of tasks performance stay in the country of the company? ({{ company_country }})</label><br>
+                    <el-select v-model="selectPlaceTasksPerformance" placeholder="Select..." name="place_tasks_performance">
+                      <el-option label="Yes" value="yes">Yes</el-option>
+                      <el-option label="No" value="no">No</el-option>
+                    </el-select>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Is this a cross-border commute?</label><br>
+                    <el-select v-model="selectCrossBorderCommute" placeholder="Select..." name="cross_border_commute">
+                      <el-option label="Yes" value="yes">Yes</el-option>
+                      <el-option label="No" value="no">No</el-option>
+                    </el-select>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Have you been to {{ destination_country || 'the destination country' }} before in the last 12 months?</label><br>
+                    <el-select v-model="selectDestinationBefore" placeholder="Select..." name="destination_before">
+                      <el-option label="Yes" value="yes">Yes</el-option>
+                      <el-option label="No" value="no">No</el-option>
+                    </el-select>
+                </div>
+
+                <div class="fv-row mb-10">
+                    <label class="form-label">Have you been in another country in the last 12 months?</label><br>
+                    <el-select v-model="selectOtherCountry" placeholder="Select..." name="other_country">
+                      <el-option label="Yes" value="yes">Yes</el-option>
+                      <el-option label="No" value="no">No</el-option>
+                    </el-select>
+                </div>
+
+            </div>
+            <!--begin::Step 1-->
+
+            <!--begin::Actions-->
+            <div class="d-flex flex-center">
+                <!--begin::Wrapper-->
+                <div>
+                    <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
+                        <span class="indicator-label">
+                            Submit
+                        </span>
+                        <span class="indicator-progress">
+                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                        </span>
+                    </button>
+                </div>
+                <!--end::Wrapper-->
+            </div>
+            <!--end::Actions-->
+        </form>
+        <!--end::Form-->
+
+      </div>
+
+      <div class="text-center px-5">
+        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import { defineComponent, onMounted } from "vue";
+import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
+import { getIllustrationsPath } from "@/core/helpers/assets";
+import { useRouter } from "vue-router";
+import useUserService from "@/r_services/RService.js";
+import Swal from "sweetalert2/dist/sweetalert2.min.js";
+// import $ from 'jquery';
+
+export default defineComponent({
+  name: "create_trip",
+  components: {
+    // Datatable,
+  },
+  created() {
+    this.router = useRouter();
+  },
+  mounted() {
+    useUserService.getUserData().then((data) => {
+      this.company_country = data["company_details"]["country"];
+    });
+
+    var that = this;
+    $("#kt_daterangepicker_1").daterangepicker( // eslint-disable-line
+      {
+        opens: 'left'
+      }, function(start, end, label) {
+        console.log(start);
+        console.log(start - end);
+        const diffTime = Math.abs(end - start);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        that.diffDays = diffDays;
+        console.log("A new date selection was made: " + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD'));
+        that.startDate = start.format('YYYY-MM-DD');
+        that.endDate = end.format('YYYY-MM-DD');
+      }
+    );
+  },
+  data() {
+    return {
+      router: null,
+      diffDays: 0,
+      company_country: "",
+      destination_country: "",
+      destination_region: "",
+      selectClientMeetings: "No",
+      selectPlaceTasksPerformance: "No",
+      selectCrossBorderCommute: "No",
+      selectDestinationBefore: "No",
+      selectOtherCountry: "No",
+      startDate: null,
+      endDate: null,
+    }
+  },
+  methods: {
+    submit() {
+      useUserService.createTrip({
+        "start_date": this.startDate,
+        "end_date": this.endDate,
+        "duration": this.diffDays,
+        "destination_country": this.destination_country,
+        "destination_region": this.destination_region,
+        "client_meetings": this.selectClientMeetings,
+        "place_tasks_performance": this.selectPlaceTasksPerformance,
+        "cross_border_commute": this.selectCrossBorderCommute,
+        "destination_before": this.selectDestinationBefore,
+        "other_country": this.selectOtherCountry
+      }).then((data) => {
+        console.log(data);
+        if ("error" in data) {
+          Swal.fire({
+            text: "Could not save trip: " + data["error"],
+            icon: "error",
+            buttonsStyling: false,
+            confirmButtonText: "Ok.",
+            customClass: {
+              confirmButton: "btn fw-bold btn-light-primary",
+            },
+          });
+        } else {
+          Swal.fire({
+            text: "Successfully added trip!",
+            icon: "success",
+            buttonsStyling: false,
+            confirmButtonText: "Ok, got it!",
+            customClass: {
+              confirmButton: "btn fw-bold btn-light-primary",
+            },
+          }).then(function () {
+            // Go to page after successfully login
+            this.router.push({ name: "dashboard" });
+          });
+        }
+      });
+    }
+  },
+  setup() {
+    onMounted(() => {
+      setCurrentPageBreadcrumbs("Create Trip", []);
+    });
+
+    return {
+      getIllustrationsPath,
+    };
+  },
+});
+</script>

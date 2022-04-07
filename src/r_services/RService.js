@@ -55,6 +55,18 @@ class UserService {
       .then((res) => res.json());
   }
 
+  createTrip(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/create", requestOptions)
+      .then((res) => res.json());
+  }
+
   logoutUser() {
     isAuthenticated_ = false;
     return fetch(
