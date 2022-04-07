@@ -88,6 +88,34 @@ const routes: Array<RouteRecordRaw> = [
 
   {
     path: "/",
+    redirect: "/edit_profile_employer",
+    component: () => import("@/layout/Layout.vue"),
+    children: [
+      {
+        path: '/edit_profile_employer/:uid',
+        name: 'edit_profile_employer',
+        component: () => import("@/R_EditProfileEmployer.vue"),
+        props: true
+      },
+    ],
+  },
+  {
+    path: "/",
+    redirect: "/edit_profile_employee",
+    component: () => import("@/layout/Layout.vue"),
+    children: [
+      {
+        path: '/edit_profile_employee/:uid',
+        name: 'edit_profile_employee',
+        component: () => import("@/R_EditProfileEmployee.vue"),
+        props: true
+      },
+    ],
+  },
+
+
+  {
+    path: "/",
     component: () => import("@/components/page-layouts/Auth.vue"),
     children: [
       {
