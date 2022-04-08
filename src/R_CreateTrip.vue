@@ -100,6 +100,7 @@
 </template>
 
 <script lang="ts">
+/* global $ */
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
@@ -107,6 +108,7 @@ import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 // import $ from 'jquery';
+// require('../public/daterangepicker.min.js');
 
 export default defineComponent({
   name: "create_trip",
@@ -122,6 +124,8 @@ export default defineComponent({
     });
 
     var that = this;
+    /* eslint-disable */
+    // @ts-expect-error
     $("#kt_daterangepicker_1").daterangepicker( // eslint-disable-line
       {
         opens: 'left'
@@ -136,10 +140,11 @@ export default defineComponent({
         that.endDate = end.format('YYYY-MM-DD');
       }
     );
+    /* eslint-enable */
   },
   data() {
     return {
-      router: null,
+      router: {},
       diffDays: 0,
       company_country: "",
       destination_country: "",
@@ -155,6 +160,7 @@ export default defineComponent({
   },
   methods: {
     submit() {
+      var that = this;
       useUserService.createTrip({
         "start_date": this.startDate,
         "end_date": this.endDate,
@@ -189,7 +195,7 @@ export default defineComponent({
             },
           }).then(function () {
             // Go to page after successfully login
-            this.router.push({ name: "dashboard" });
+            that.router.push({ name: "dashboard" });
           });
         }
       });
