@@ -166,9 +166,6 @@ export default defineComponent({
       userService: null,
       selectValCountries: null,
       selectValTimezones: null,
-      tagify: null,
-      tagify2: null,
-      tagify3: null,
     };
   },
   props: {
@@ -179,7 +176,7 @@ export default defineComponent({
   created() {
     this.userService = useUserService;
     this.router = useRouter();
-    
+
   },
   mounted() {
     var that = this;
@@ -196,8 +193,9 @@ export default defineComponent({
           this.profile_data[key] = val;
         }
       }
-      this.selectValCountries=data["allowed_countries"]
-      this.selectValTimezones=data["allowed_timezones"]
+      // this.selectValCountries=data["allowed_countries"]
+      // this.selectValTimezones=data["allowed_timezones"]
+      console.log(this.selectValTimezones)
       // this.selectValCountries.change()
       // $("#selectValCountries").val(data["allowed_countries"]).change()
       // $("#selectValTimezones").val(data["allowed_timezones"]).change()
@@ -227,6 +225,33 @@ export default defineComponent({
             console.log(that.data[pair[0]]);
           }
           console.log(that.data);
+          this.userService.editEmployer(this.data).then((resp) => {
+          console.log(resp);
+          console.log(that.data.name)
+          if ("error" in resp) {
+            Swal.fire({
+              text: "Could not complete request: " + resp["error"],
+              icon: "error",
+              buttonsStyling: false,
+              confirmButtonText: "Ok.",
+              customClass: {
+                confirmButton: "btn fw-bold btn-light-primary",
+              },
+            });
+          } else {
+            Swal.fire({
+              text: "You have successfully updated your profile!",
+              icon: "success",
+              buttonsStyling: false,
+              confirmButtonText: "Ok, got it!",
+              customClass: {
+                confirmButton: "btn fw-bold btn-light-primary",
+              },
+            }).then(function () {
+              that.router.push({ name: "profile_employer" });
+            });
+          }
+        });
     },
 
   },
