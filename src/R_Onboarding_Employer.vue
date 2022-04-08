@@ -1,151 +1,184 @@
 <template>
   <div class="card">
     <div class="card-body">
-
-    <!--begin::Stepper-->
-    <div class="stepper stepper-pills" id="kt_stepper_example_basic">
+      <!--begin::Stepper-->
+      <div class="stepper stepper-pills" id="kt_stepper_example_basic">
         <!--begin::Nav-->
         <div class="stepper-nav flex-left flex-wrap mb-10">
-            <!--begin::Step 1-->
-            <div class="stepper-item mx-2 my-4 current" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
+          <!--begin::Step 1-->
+          <div
+            class="stepper-item mx-2 my-4 current"
+            data-kt-stepper-element="nav"
+          >
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
 
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">1</span>
-                </div>
-                <!--end::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Account
-                    </h3>
-                </div>
-                <!--end::Label-->
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">1</span>
             </div>
-            <!--end::Step 1-->
+            <!--end::Icon-->
 
-            <!--begin::Step 2-->
-            <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
-
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">2</span>
-                </div>
-                <!--begin::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Company
-                    </h3>
-                </div>
-                <!--end::Label-->
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Account</h3>
             </div>
-            <!--end::Step 2-->
+            <!--end::Label-->
+          </div>
+          <!--end::Step 1-->
 
-            <!--begin::Step 3-->
-            <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
+          <!--begin::Step 2-->
+          <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
 
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">3</span>
-                </div>
-                <!--begin::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Policy
-                    </h3>
-                </div>
-                <!--end::Label-->
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">2</span>
             </div>
-            <!--end::Step 3-->
+            <!--begin::Icon-->
 
-            <!--begin::Step 4-->
-            <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
-                <!--begin::Line-->
-                <div class="stepper-line w-40px"></div>
-                <!--end::Line-->
-
-                <!--begin::Icon-->
-                <div class="stepper-icon w-40px h-40px">
-                    <i class="stepper-check fas fa-check"></i>
-                    <span class="stepper-number">4</span>
-                </div>
-                <!--begin::Icon-->
-
-                <!--begin::Label-->
-                <div class="stepper-label">
-                    <h3 class="stepper-title">
-                        Review
-                    </h3>
-                </div>
-                <!--end::Label-->
-
-                <div class="stepper-line w-40px"></div>
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Company</h3>
             </div>
-            <!--end::Step 4-->
+            <!--end::Label-->
+          </div>
+          <!--end::Step 2-->
+
+          <!--begin::Step 3-->
+          <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
+
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">3</span>
+            </div>
+            <!--begin::Icon-->
+
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Policy</h3>
+            </div>
+            <!--end::Label-->
+          </div>
+          <!--end::Step 3-->
+
+          <!--begin::Step 4-->
+          <div class="stepper-item mx-2 my-4" data-kt-stepper-element="nav">
+            <!--begin::Line-->
+            <div class="stepper-line w-40px"></div>
+            <!--end::Line-->
+
+            <!--begin::Icon-->
+            <div class="stepper-icon w-40px h-40px">
+              <i class="stepper-check fas fa-check"></i>
+              <span class="stepper-number">4</span>
+            </div>
+            <!--begin::Icon-->
+
+            <!--begin::Label-->
+            <div class="stepper-label">
+              <h3 class="stepper-title">Review</h3>
+            </div>
+            <!--end::Label-->
+
+            <div class="stepper-line w-40px"></div>
+          </div>
+          <!--end::Step 4-->
         </div>
         <!--end::Nav-->
 
         <!--begin::Form-->
-        <form class="form w-lg-500px mx-auto" novalidate="novalidate" id="kt_stepper_example_basic_form">
-            <!--begin::Group-->
-            <div class="mb-5">
-                <!--begin::Step 1-->
-                <div class="flex-column current" data-kt-stepper-element="content">
+        <Form
+          :validation-schema="signup"
+          v-slot="{ meta }"
+          class="form w-lg-500px mx-auto"
+          id="kt_stepper_example_basic_form"
+        >
+          <!--begin::Group-->
+          <div class="mb-5">
+            <!--begin::Step 1-->
+            <div class="flex-column current" data-kt-stepper-element="content">
+              <!--begin::Input group-->
+              <div class="fv-row mb-10">
+                <!--begin::Label-->
+                <label class="form-label">E-Mail *</label>
+                <!--end::Label-->
 
-                    <!--<select class="form-select form-select-solid" name="allowed_countries" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
-                        <option></option>
-                        <option value="eu">EU</option>
-                        <option value="asia">Asia</option>
-                        <option value="africa">Afria</option>
-                        <option value="us">US</option>
-                        <option value="us">World</option>
-                    </select>-->
+                <!--begin::Input-->
+                <Field
+                  type="email"
+                  class="form-control form-control-solid"
+                  name="email"
+                  placeholder="user@company.com"
+                  value=""
+                />
 
-                    <!--begin::Input group-->
-                    <div class="fv-row mb-10">
-                        <!--begin::Label-->
-                        <label class="form-label">E-Mail</label>
-                        <!--end::Label-->
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="email" />
+                  </div>
+                </div>
+                <!--end::Input-->
+              </div>
+              <!--end::Input group-->
 
-                        <!--begin::Input-->
-                        <input type="email" class="form-control form-control-solid" name="email" placeholder="user@company.com" value=""/>
-                        <!--end::Input-->
-                    </div>
-                    <!--end::Input group-->
+              <!--begin::Input group-->
+              <div class="fv-row mb-10" data-kt-password-meter="true">
+                <!--begin::Label-->
+                <label class="form-label">Password *</label>
+                <!--end::Label-->
 
-                    <!--begin::Input group-->
-                    <div class="fv-row mb-10">
-                        <!--begin::Label-->
-                        <label class="form-label">Password</label>
-                        <!--end::Label-->
+                <!--begin::Input-->
+                <Field
+                  type="password"
+                  class="form-control form-control-solid"
+                  name="password"
+                  placeholder=""
+                  value=""
+                  @keydown.enter="goNext"
+                />
 
-                        <!--begin::Input-->
-                        <input type="password" class="form-control form-control-solid" name="password" placeholder="" value="" @keydown.enter="goNext" />
-                        <!--end::Input-->
-                    </div>
-                    <!--end::Input group-->
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="password" />
+                  </div>
+                </div>
+                <!--end::Input-->
+                <!--begin::Meter-->
+                <div
+                  class="d-flex align-items-center mb-3"
+                  data-kt-password-meter-control="highlight"
+                >
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                  ></div>
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                  ></div>
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                  ></div>
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"
+                  ></div>
+                </div>
+                <!--end::Meter-->
+              </div>
+              <!--end::Input group-->
 
-                    <!-- SWITCH EXAMPLE -->
+              <!-- SWITCH EXAMPLE -->
 
-                    <!--begin::Input group-->
-                    <!--<div class="fv-row mb-10">
+              <!--begin::Input group-->
+              <!--<div class="fv-row mb-10">
                         <label class="form-label">Example Label 3</label>
 
                         <label class="form-check form-switch form-check-custom form-check-solid">
@@ -155,145 +188,230 @@
                             </span>
                         </label>
                     </div>-->
-                    <!--end::Input group-->
-                </div>
-                <!--begin::Step 1-->
-
-                <!--begin::Step 1-->
-                <div class="flex-column" data-kt-stepper-element="content">
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Legal Company Name</label>
-                        <input type="text" class="form-control form-control-solid" name="name" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Legal Company Address</label>
-                        <input type="text" class="form-control form-control-solid" name="address" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Industry</label>
-                        <input type="text" class="form-control form-control-solid" name="industry" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Number of Employees</label>
-                        <input type="number" class="form-control form-control-solid" name="employees" placeholder="" value="" @keydown.enter="goNext"/>
-                    </div>
-                </div>
-                <!--begin::Step 1-->
-
-                <!--begin::Step 1-->
-                <div class="flex-column" data-kt-stepper-element="content">
-                    <div class="fv-row mb-10">
-                        Specify your company policy towards remote work. For instance, how many days do you allow employees to work remote? Which countries are allowed?
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Allowed days remote</label>
-                        <input type="number" class="form-control form-control-solid" name="allowed_days" placeholder="" value=""/>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Allowed countries</label>
-                        <el-select v-model="selectValCountries" placeholder="Select allowed countries..." name="allowed_countries" multiple="multiple" style="width: 100%;">
-                          <el-option label="EU" value="eu">EU</el-option>
-                          <el-option label="Asia" value="asia">Asia</el-option>
-                          <el-option label="Africa" value="africa">Afria</el-option>
-                          <el-option label="US" value="us">US</el-option>
-                          <el-option label="World" value="world">World</el-option>
-                        </el-select>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Allowed timezones</label>
-                        <el-select v-model="selectValTimezones" placeholder="Select allowed timezones..." name="allowed_timezones" multiple="multiple" style="width: 100%;">
-                          <el-option label="±2" value="±2">±2</el-option>
-                          <el-option label="±4" value="±4">±4</el-option>
-                          <el-option label="±6" value="±6">±6</el-option>
-                          <el-option label="±8" value="±8">±8</el-option>
-                          <el-option label="±10" value="±10">±10</el-option>
-                          <el-option label="No preference" value="No preference">No preference</el-option>
-                        </el-select>
-                    </div>
-
-                    <div class="fv-row mb-10">
-                        <label class="form-label">Allowed coming home span</label>
-                        <input type="number" class="form-control form-control-solid" name="allowed_coming_home_span" placeholder="" value="" @keydown.enter="goNext"/>
-                    </div>
-                </div>
-                <!--begin::Step 1-->
-
-                <!--begin::Step 1-->
-                <div class="flex-column" data-kt-stepper-element="content">
-                    Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.
-                    <Datatable :table-header="tableHeader" :table-data="tableData1" :rows-per-page="50" :enable-items-per-page-dropdown="false">
-                      <template v-slot:cell-key="{ row: kpi }">
-                        {{ kpi.key }}
-                      </template>
-                      <template v-slot:cell-value="{ row: kpi }">
-                          <div v-if="kpi.key == 'Allowed Countries' || kpi.key == 'Allowed Timezones'">
-                              <span v-for="tag in kpi.value" :key="tag" class="badge badge-primary badge-lg mx-1 my-1">{{ tag }}</span>
-                          </div>
-                          <div v-else>
-                            {{ kpi.value }}
-                          </div>
-                      </template>
-                    </Datatable>
-
-                    <!--begin::Input group-->
-                    <div class="d-flex flex-column mb-8 mt-5">
-                      <label class="fs-6 fw-bold mb-2">Anything else we should know?</label>
-                      <el-form-item>
-                        <el-input
-                          v-model="comments"
-                          type="textarea"
-                          rows="5"
-                          name="comments"
-                          placeholder="Write your text here..."
-                        />
-                      </el-form-item>
-                    </div>
-                    <!--end::Input group-->
-                </div>
-                <!--begin::Step 1-->
+              <!--end::Input group-->
             </div>
-            <!--end::Group-->
+            <!--begin::Step 1-->
 
-            <!--begin::Actions-->
-            <div class="d-flex flex-stack">
-                <!--begin::Wrapper-->
-                <div class="me-2">
-                    <button type="button" class="btn btn-light btn-active-light-primary" data-kt-stepper-action="previous">
-                        Back
-                    </button>
-                </div>
-                <!--end::Wrapper-->
+            <!--begin::Step 1-->
+            <div class="flex-column" data-kt-stepper-element="content">
+              <div class="fv-row mb-10">
+                <label class="form-label">Legal Company Name *</label>
+                <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="name"
+                  placeholder=""
+                  value=""
+                />
+              </div>
 
-                <!--begin::Wrapper-->
-                <div>
-                    <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
-                        <span class="indicator-label">
-                            Submit
-                        </span>
-                        <span class="indicator-progress">
-                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
-                        </span>
-                    </button>
+              <div class="fv-row mb-10">
+                <label class="form-label">Legal Company Address *</label>
+                <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="address"
+                  placeholder=""
+                  value=""
+                />
+              </div>
 
-                    <button type="button" class="btn btn-primary" data-kt-stepper-action="next">
-                        Continue
-                    </button>
-                </div>
-                <!--end::Wrapper-->
+              <div class="fv-row mb-10">
+                <label class="form-label">Industry</label>
+                <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="industry"
+                  placeholder=""
+                  value=""
+                />
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Number of Employees</label>
+                <input
+                  type="number"
+                  class="form-control form-control-solid"
+                  name="employees"
+                  placeholder=""
+                  value=""
+                  @keydown.enter="goNext"
+                />
+              </div>
             </div>
-            <!--end::Actions-->
-        </form>
+            <!--begin::Step 1-->
+
+            <!--begin::Step 1-->
+            <div class="flex-column" data-kt-stepper-element="content">
+              <div class="fv-row mb-10">
+                Specify your company policy towards remote work. For instance,
+                how many days do you allow employees to work remote? Which
+                countries are allowed?
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Allowed days remote</label>
+                <input
+                  type="number"
+                  class="form-control form-control-solid"
+                  name="allowed_days"
+                  placeholder=""
+                  value=""
+                />
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Allowed countries</label>
+                <el-select
+                  v-model="selectValCountries"
+                  placeholder="Select allowed countries..."
+                  name="allowed_countries"
+                  multiple="multiple"
+                  style="width: 100%"
+                >
+                  <el-option label="EU" value="eu">EU</el-option>
+                  <el-option label="Asia" value="asia">Asia</el-option>
+                  <el-option label="Africa" value="africa">Afria</el-option>
+                  <el-option label="US" value="us">US</el-option>
+                  <el-option label="World" value="world">World</el-option>
+                </el-select>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Allowed timezones</label>
+                <el-select
+                  v-model="selectValTimezones"
+                  placeholder="Select allowed timezones..."
+                  name="allowed_timezones"
+                  multiple="multiple"
+                  style="width: 100%"
+                >
+                  <el-option label="±2" value="±2">±2</el-option>
+                  <el-option label="±4" value="±4">±4</el-option>
+                  <el-option label="±6" value="±6">±6</el-option>
+                  <el-option label="±8" value="±8">±8</el-option>
+                  <el-option label="±10" value="±10">±10</el-option>
+                  <el-option label="No preference" value="No preference"
+                    >No preference</el-option
+                  >
+                </el-select>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Allowed coming home span</label>
+                <input
+                  type="number"
+                  class="form-control form-control-solid"
+                  name="allowed_coming_home_span"
+                  placeholder=""
+                  value=""
+                  @keydown.enter="goNext"
+                />
+              </div>
+            </div>
+            <!--begin::Step 1-->
+
+            <!--begin::Step 1-->
+            <div class="flex-column" data-kt-stepper-element="content">
+              Thank you - this is all we need for now. Please review your input,
+              and click submit to finish creating your account.
+              <Datatable
+                :table-header="tableHeader"
+                :table-data="tableData1"
+                :rows-per-page="50"
+                :enable-items-per-page-dropdown="false"
+              >
+                <template v-slot:cell-key="{ row: kpi }">
+                  {{ kpi.key }}
+                </template>
+                <template v-slot:cell-value="{ row: kpi }">
+                  <div
+                    v-if="
+                      kpi.key == 'Allowed Countries' ||
+                      kpi.key == 'Allowed Timezones'
+                    "
+                  >
+                    <span
+                      v-for="tag in kpi.value"
+                      :key="tag"
+                      class="badge badge-primary badge-lg mx-1 my-1"
+                      >{{ tag }}</span
+                    >
+                  </div>
+                  <div v-else>
+                    {{ kpi.value }}
+                  </div>
+                </template>
+              </Datatable>
+
+              <!--begin::Input group-->
+              <div class="d-flex flex-column mb-8 mt-5">
+                <label class="fs-6 fw-bold mb-2"
+                  >Anything else we should know?</label
+                >
+                <el-form-item>
+                  <el-input
+                    v-model="comments"
+                    type="textarea"
+                    rows="5"
+                    name="comments"
+                    placeholder="Write your text here..."
+                  />
+                </el-form-item>
+              </div>
+              <!--end::Input group-->
+            </div>
+            <!--begin::Step 1-->
+          </div>
+          <!--end::Group-->
+
+          <!--begin::Actions-->
+          <div class="d-flex flex-stack">
+            <!--begin::Wrapper-->
+            <div class="me-2">
+              <button
+                type="button"
+                class="btn btn-light btn-active-light-primary"
+                data-kt-stepper-action="previous"
+              >
+                Back
+              </button>
+            </div>
+            <!--end::Wrapper-->
+
+            <!--begin::Wrapper-->
+            <div>
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-kt-stepper-action="submit"
+                @click="submit"
+              >
+                <span class="indicator-label"> Submit </span>
+                <span class="indicator-progress">
+                  Please wait...
+                  <span
+                    class="spinner-border spinner-border-sm align-middle ms-2"
+                  ></span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                :disabled="!(meta.valid && meta.touched)"
+                class="btn btn-primary"
+                data-kt-stepper-action="next"
+              >
+                Continue
+              </button>
+            </div>
+            <!--end::Wrapper-->
+          </div>
+          <!--end::Actions-->
+        </Form>
         <!--end::Form-->
-    </div>
-    <!--end::Stepper-->
-
-
+      </div>
+      <!--end::Stepper-->
     </div>
   </div>
 </template>
@@ -307,14 +425,25 @@ import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
+import { ErrorMessage, Field, Form } from "vee-validate";
+import * as yup from 'yup';
+import { PasswordMeterComponent } from "@/assets/ts/components";
 
 export default defineComponent({
   name: "onboarding_employer",
   components: {
     Datatable,
+    ErrorMessage, 
+    Field, 
+    Form,
   },
   data() {
+    const signup = yup.object({
+      email: yup.string().required().email(),
+      password: yup.string().required().min(8),
+    });
     return {
+      signup,
       comments: "",
       userService: null,
       selectValCountries: null,
@@ -344,6 +473,8 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    
+      PasswordMeterComponent.bootstrap();
       var element = document.querySelector("#kt_stepper_example_basic");
       // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
       this.stepper = new StepperComponent(element, defaultStepperOptions);
@@ -384,6 +515,7 @@ export default defineComponent({
         that.stepper.goPrev();
       });
   },
+  
   methods: {
     submit() {
       var that = this;
