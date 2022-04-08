@@ -3,139 +3,130 @@
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
         <div style="display: inline-block; text-align: left">
-          <div class="flex-column">
-            <form action="" method="post" id="EditProfile">
-              <div class="fv-row mb-10">
-                <label class="form-label">Name</label>
-                <input
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="name"
-                  placeholder=""
-                  :value="profile_data.name"
-                />
-              </div>
+          <form action="" method="post" id="EditProfile">
+            <div class="fv-row mb-10">
+              <label class="form-label">Name</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="name"
+                placeholder=""
+                :value="profile_data.name"
+              />
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label">Company you work for</label>
-                <select
-                  class="form-control form-select form-control-solid"
-                  name="company"
-                  data-control="select2"
-                  id="companyselect"
-                >
-                  <option></option>
-                </select>
-              </div>
+            <div class="fv-row mb-10">
+              <label class="form-label">Company you work for</label>
+              <select
+                class="form-control form-select form-control-solid"
+                name="company"
+                data-control="select2"
+                id="companyselect"
+              >
+                <option></option>
+              </select>
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label">Residency</label>
-                <input
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="residency"
-                  placeholder=""
-                  :value="profile_data.residency"
-                />
-              </div>
+            <div class="fv-row mb-10">
+              <label class="form-label">Residency</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="residency"
+                placeholder=""
+                :value="profile_data.residency"
+              />
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label"
-                  >Citizenship (multiple possible)</label
-                >
-                <!--<inp"ut type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
-                <input
-                  class="form-control form-control-solid"
-                  :value="profile_data.nationality"
-                  id="tagsinput"
-                  name="nationality"
-                />
-              </div>
+            <div class="fv-row mb-10">
+              <label class="form-label">Citizenship (multiple possible)</label>
+              <!--<inp"ut type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
+              <input
+                class="form-control form-control-solid"
+                :value="profile_data.nationality"
+                id="tagsinput"
+                name="nationality"
+              />
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label">Company Role</label>
-                <input
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="role"
-                  placeholder=""
-                  :value="profile_data.role"
-                />
-              </div>
+            <div class="fv-row mb-10">
+              <label class="form-label">Company Role</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="role"
+                placeholder=""
+                :value="profile_data.role"
+              />
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label"
-                  >Do you have signatory rights within your company?</label
-                >
+            <div class="fv-row mb-10">
+              <label class="form-label"
+                >Do you have signatory rights within your company?</label
+              >
 
-                <el-select
-                  v-model="selectSignatoryRights"
-                  placeholder="Select..."
-                  name="signatory_rights"
-                >
-                  <el-option label="Yes" value="yes">Yes</el-option>
-                  <el-option label="No" value="no">No</el-option>
-                </el-select>
-              </div>
+              <el-select
+                v-model="selectSignatoryRights"
+                placeholder="Select..."
+                name="signatory_rights"
+              >
+                <el-option label="Yes" value="yes">Yes</el-option>
+                <el-option label="No" value="no">No</el-option>
+              </el-select>
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label"
-                  >Are you in a leadership role? (e.g. Managing Director)</label
-                >
+            <div class="fv-row mb-10">
+              <label class="form-label"
+                >Are you in a leadership role? (e.g. Managing Director)</label
+              >
 
-                <el-select
-                  v-model="selectLeadershipRole"
-                  name="leadership_role"
-                >
-                  <el-option label="Yes" value="yes">Yes</el-option>
-                  <el-option label="No" value="no">No</el-option>
-                </el-select>
-              </div>
+              <el-select v-model="selectLeadershipRole" name="leadership_role">
+                <el-option label="Yes" value="yes">Yes</el-option>
+                <el-option label="No" value="no">No</el-option>
+              </el-select>
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label"
-                  >Countries where you own property</label
-                >
-                <input
-                  type="text"
-                  id="tagsinput2"
-                  class="form-control form-control-solid"
-                  name="countries_home_owner"
-                  placeholder=""
-                  :value="profile_data.countries_home_owner"
-                />
-              </div>
+            <div class="fv-row mb-10">
+              <label class="form-label">Countries where you own property</label>
+              <input
+                type="text"
+                id="tagsinput2"
+                class="form-control form-control-solid"
+                name="countries_home_owner"
+                placeholder=""
+                :value="profile_data.countries_home_owner"
+              />
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="form-label"
-                  >Countries you have close bonds with (e.g. family, estate,
-                  ...)</label
-                >
-                <input
-                  type="text"
-                  id="tagsinput3"
-                  class="form-control form-control-solid"
-                  name="countries_close_bonds"
-                  placeholder=""
-                  :value="profile_data.countries_close_bonds"
-                />
-              </div>
+            <div class="fv-row mb-10">
+              <label class="form-label"
+                >Countries you have close bonds with (e.g. family, estate,
+                ...)</label
+              >
+              <input
+                type="text"
+                id="tagsinput3"
+                class="form-control form-control-solid"
+                name="countries_close_bonds"
+                placeholder=""
+                :value="profile_data.countries_close_bonds"
+              />
+            </div>
 
-              <div class="fv-row mb-10">
-                <label class="fs-6 fw-bold mb-2"
-                  >Anything else we should know?</label
-                >
-                <!-- <el-form-item> -->
-                <el-input
-                  v-model="comment"
-                  type="textarea"
-                  rows="5"
-                  name="comment"
-                />
-                <!-- </el-form-item> -->
-              </div>
-            </form>
-          </div>
+            <div class="fv-row mb-10">
+              <label class="fs-6 fw-bold mb-2"
+                >Anything else we should know?</label
+              >
+              <!-- <el-form-item> -->
+              <el-input
+                v-model="comment"
+                type="textarea"
+                rows="5"
+                name="comment"
+              />
+              <!-- </el-form-item> -->
+            </div>
+          </form>
           <div class="d-flex justify-content-center">
             <button
               type="button"
@@ -206,7 +197,7 @@ export default defineComponent({
   mounted() {
     // this.profile_data.length = 0;
     var that = this;
-    this.userService.getEmployerAccount(this.uid).then((data) => {
+    this.userService.getEmployeeAccount(this.uid).then((data) => {
       console.log(data);
       for (var i in data) {
         var key = i;
@@ -223,7 +214,7 @@ export default defineComponent({
       this.selectSignatoryRights=data["signatory_rights"]
       this.selectLeadershipRole=data["leadership_role"]
       this.comment=data["comment"]
-      setCurrentPageBreadcrumbs(data["name"], ["Employer"]);
+      setCurrentPageBreadcrumbs(data["name"], ["Employee"]);
     });
     console.log(this.profile_data);
     var selected=0
