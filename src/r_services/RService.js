@@ -109,6 +109,16 @@ class UserService {
     ).then(res => res.json());
   }
 
+  getAllRequests() {
+    return fetch(
+      IP + '/requests/getall',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
   logoutUser() {
     isAuthenticated_ = false;
     return fetch(

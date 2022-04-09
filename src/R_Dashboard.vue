@@ -27,7 +27,7 @@
             <inline-svg src="/media/icons2/stockholm/Map/Compass.svg" />
           </span>
           <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            0
+            {{ tableData2.length }}
           </div>
           <div :class="`text-inverse-success`" class="fw-bold fs-7">
             Requests
@@ -117,27 +117,6 @@
           </div>
           <!--end::Table container-->
 
-
-<div class="form-check form-check-custom form-check-solid">
-    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked="1" disabled style="opacity: 1" />
-    <label class="form-check-label" for="flexCheckChecked" style="opacity: 1">
-        Checked checkbox
-    </label>
-</div>
-
-<div class="form-check form-check-custom form-check-solid form-check-success">
-    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
-</div>
-
-<div class="form-check form-check-custom form-check-solid form-check-warning">
-    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
-</div>
-
-<div class="form-check form-check-custom form-check-solid form-check-danger">
-    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
-</div>
-
-
         <router-link to="/create_trip">
         <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4" >
           Create Trip
@@ -169,6 +148,7 @@ export default defineComponent({
     return {
       isEmployer: true,
       tableData1: [],
+      tableData2: [],
       tripsData1: [],
     }
   },
@@ -179,6 +159,9 @@ export default defineComponent({
     });
     useUserService.getAllEmployees().then((data) => {
       that.tableData1 = data;
+    });
+    useUserService.getAllRequests().then((data) => {
+      that.tableData2 = data;
     });
     useUserService.getTrips().then((data) => {
       that.tripsData1 = data;
