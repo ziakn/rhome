@@ -76,10 +76,11 @@
         <!--end::Nav-->
 
         <!--begin::Form-->
-        <form
+        <Form
           class="form w-lg-500px mx-auto"
-          novalidate="novalidate"
+          :validation-schema="signup"
           id="kt_stepper_example_basic_form"
+          v-slot="{ meta }"
         >
           <!--begin::Group-->
           <div class="mb-5">
@@ -92,25 +93,31 @@
                 <!--end::Label-->
 
                 <!--begin::Input-->
-                <input
+                <Field
                   type="email"
                   class="form-control form-control-solid"
                   name="email"
                   placeholder="user@company.com"
                   value=""
                 />
+
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="email" />
+                  </div>
+                </div>
                 <!--end::Input-->
               </div>
               <!--end::Input group-->
 
               <!--begin::Input group-->
-              <div class="fv-row mb-10">
+              <div class="fv-row mb-10" data-kt-password-meter="true">
                 <!--begin::Label-->
                 <label class="form-label">Password</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
-                <input
+                <Field
                   type="password"
                   class="form-control form-control-solid"
                   name="password"
@@ -118,7 +125,32 @@
                   value=""
                   @keydown.enter="goNext"
                 />
+
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="password" />
+                  </div>
+                </div>
                 <!--end::Input-->
+                <!--begin::Meter-->
+                <div
+                  class="d-flex align-items-center mb-3"
+                  data-kt-password-meter-control="highlight"
+                >
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                  ></div>
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                  ></div>
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                  ></div>
+                  <div
+                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"
+                  ></div>
+                </div>
+                <!--end::Meter-->
               </div>
               <!--end::Input group-->
             </div>
@@ -335,6 +367,7 @@
               <button
                 type="button"
                 class="btn btn-primary"
+                :disabled="!(meta.valid && meta.touched)"
                 data-kt-stepper-action="next"
               >
                 Continue
@@ -343,7 +376,7 @@
             <!--end::Wrapper-->
           </div>
           <!--end::Actions-->
-        </form>
+        </Form>
         <!--end::Form-->
       </div>
       <!--end::Stepper-->
@@ -363,14 +396,25 @@ import { useRouter } from "vue-router";
 import Tagify from '@yaireo/tagify';
 import $ from 'jquery';
 import select2 from 'select2'
+import { ErrorMessage, Field, Form } from "vee-validate";
+import * as yup from 'yup';
+import { PasswordMeterComponent } from "@/assets/ts/components";
 
 export default defineComponent({
   name: "onboarding_employer",
   components: {
     Datatable,
+    ErrorMessage, 
+    Field, 
+    Form,
   },
   data() {
+    const signup = yup.object({
+      email: yup.string().required().email(),
+      password: yup.string().required().min(8),
+    });
     return {
+      signup,
       comment: "",
       userService: null,
       selectSignatoryRights: null,
@@ -400,6 +444,8 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    
+      PasswordMeterComponent.bootstrap();
     this.userService.getCompanies().then((data) => {
       console.log(data);
       var el = document.querySelector("#companyselect");
