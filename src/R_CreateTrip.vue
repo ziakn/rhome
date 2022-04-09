@@ -75,6 +75,9 @@
             <div class="d-flex flex-center">
                 <!--begin::Wrapper-->
                 <div>
+                    <button type="button" class="btn btn-secondary mx-2" @click="back">
+                        Back
+                    </button>
                     <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
                         <span class="indicator-label">
                             Submit
@@ -199,6 +202,9 @@ export default defineComponent({
           });
         }
       });
+    },
+    back() {
+      this.router.push({ name: "dashboard" });
     }
   },
   setup() {

@@ -227,7 +227,7 @@ export default defineComponent({
         var option = document.createElement("option");
         option.text = data[i];
         el.add(option);
-        if (data[i] ==this.profile_data["company"]){
+        if (data[i] == this.profile_data["company"]){
           selected=data[i];
         }
         $("#companyselect").val(selected).change();

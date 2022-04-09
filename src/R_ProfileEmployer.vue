@@ -20,7 +20,7 @@
             <template v-slot:cell-value="{ row: kpi }">
               <div
                 v-if="
-                  kpi.key == 'Allowed Countries' ||
+                  kpi.key == 'Disallowed Countries' ||
                   kpi.key == 'Allowed Timezones'
                 "
               >

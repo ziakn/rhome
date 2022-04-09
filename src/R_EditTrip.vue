@@ -75,9 +75,12 @@
             <div class="d-flex flex-center">
                 <!--begin::Wrapper-->
                 <div>
+                    <button type="button" class="btn btn-secondary mx-2" @click="back">
+                        Back
+                    </button>
                     <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
                         <span class="indicator-label">
-                            Submit
+                            Update
                         </span>
                         <span class="indicator-progress">
                             Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
@@ -147,10 +150,19 @@ export default defineComponent({
       this.selectCrossBorderCommute = data["cross_border_commute"];
       this.selectDestinationBefore = data["destination_before"];
       this.selectOtherCountry = data["other_country"];
+
+      var end = Date.parse(data["end_date"]);
+      var start = Date.parse(data["start_date"]);
+      const diffTime = Math.abs(end - start);
+      this.diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
       // @ts-expect-error "stop it."
-      $('#kt_daterangepicker_1').data('daterangepicker').setStartDate(data["start_date"]); // eslint-disable-line
+      $('#kt_daterangepicker_1').data('daterangepicker').setStartDate(new Date(data["start_date"])); // eslint-disable-line
       // @ts-expect-error "stop it."
-      $('#kt_daterangepicker_1').data('daterangepicker').setEndDate(data["end_date"]); // eslint-disable-line
+      $('#kt_daterangepicker_1').data('daterangepicker').setEndDate(new Date(data["end_date"])); // eslint-disable-line
+
+      this.startDate = data["start_date"];
+      this.endDate = data["end_date"];
     });
 
     useUserService.getUserData().then((data) => {
@@ -177,7 +189,8 @@ export default defineComponent({
   methods: {
     submit() {
       var that = this;
-      useUserService.createTrip({
+      useUserService.updateTrip({
+        "id": this.id_,
         "start_date": this.startDate,
         "end_date": this.endDate,
         "duration": this.diffDays,
@@ -202,7 +215,7 @@ export default defineComponent({
           });
         } else {
           Swal.fire({
-            text: "Successfully added trip!",
+            text: "Successfully updated trip!",
             icon: "success",
             buttonsStyling: false,
             confirmButtonText: "Ok, got it!",
@@ -215,6 +228,9 @@ export default defineComponent({
           });
         }
       });
+    },
+    back() {
+      this.router.push({ name: "dashboard" });
     }
   },
   setup() {

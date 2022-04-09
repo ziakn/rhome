@@ -96,11 +96,11 @@
                     </td>
 
                     <td class="text-end">
-                      <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
+                      <router-link :to="'/edit_trip/' + item.id" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
                         <span class="svg-icon svg-icon-3">
                           <inline-svg src="media/icons/duotune/art/art005.svg" />
                         </span>
-                      </a>
+                      </router-link>
 
                       <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
                         <span class="svg-icon svg-icon-3">
@@ -116,6 +116,26 @@
             <!--end::Table-->
           </div>
           <!--end::Table container-->
+
+
+<div class="form-check form-check-custom form-check-solid">
+    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked="1" disabled style="opacity: 1" />
+    <label class="form-check-label" for="flexCheckChecked" style="opacity: 1">
+        Checked checkbox
+    </label>
+</div>
+
+<div class="form-check form-check-custom form-check-solid form-check-success">
+    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
+</div>
+
+<div class="form-check form-check-custom form-check-solid form-check-warning">
+    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
+</div>
+
+<div class="form-check form-check-custom form-check-solid form-check-danger">
+    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
+</div>
 
 
         <router-link to="/create_trip">

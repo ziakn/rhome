@@ -109,7 +109,7 @@
                 <!--begin::Step 1-->
                 <div class="flex-column current" data-kt-stepper-element="content">
 
-                    <!--<select class="form-select form-select-solid" name="allowed_countries" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
+                    <!--<select class="form-select form-select-solid" name="disallowed_countries" data-control="select2" data-placeholder="Select an option" data-allow-clear="true" multiple="multiple">
                         <option></option>
                         <option value="eu">EU</option>
                         <option value="asia">Asia</option>
@@ -196,14 +196,30 @@
                     </div>
 
                     <div class="fv-row mb-10">
-                        <label class="form-label">Allowed countries</label>
-                        <el-select v-model="selectValCountries" placeholder="Select allowed countries..." name="allowed_countries" multiple="multiple" style="width: 100%;">
-                          <el-option label="EU" value="eu">EU</el-option>
+                        <label class="form-label">Disallowed countries</label>
+
+                        <select
+                          class="form-control form-select form-control-solid"
+                          name="disallowed_countries"
+                          data-control="select2"
+                          data-placeholder="Select disallowed countries..."
+                          id="countryselect"
+                          multiple="multiple"
+                        >
+                          <option></option>
+                        </select>
+
+
+
+                        <!--<el-select v-model="selectValCountries" placeholder="Select disallowed countries..." name="disallowed_countries" multiple="multiple" style="width: 100%;">
+                            <el-option v-for="country in countries" :key="country" :label="country" :value="country">{{ country }}</el-option>
+                        -->
+                          <!--<el-option label="EU" value="eu">EU</el-option>
                           <el-option label="Asia" value="asia">Asia</el-option>
                           <el-option label="Africa" value="africa">Afria</el-option>
                           <el-option label="US" value="us">US</el-option>
-                          <el-option label="World" value="world">World</el-option>
-                        </el-select>
+                          <el-option label="World" value="world">World</el-option>-->
+                        <!--</el-select>-->
                     </div>
 
                     <div class="fv-row mb-10">
@@ -233,7 +249,7 @@
                         {{ kpi.key }}
                       </template>
                       <template v-slot:cell-value="{ row: kpi }">
-                          <div v-if="kpi.key == 'Allowed Countries' || kpi.key == 'Allowed Timezones'">
+                          <div v-if="kpi.key == 'Allowed Countries' || kpi.key == 'Allowed Timezones' || kpi.key == 'Disallowed Countries'">
                               <span v-for="tag in kpi.value" :key="tag" class="badge badge-primary badge-lg mx-1 my-1">{{ tag }}</span>
                           </div>
                           <div v-else>
@@ -308,6 +324,9 @@ import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
+import $ from 'jquery';
+import select2 from 'select2'
+
 
 export default defineComponent({
   name: "onboarding_employer",
@@ -316,6 +335,7 @@ export default defineComponent({
   },
   data() {
     return {
+      countries: [],
       comments: "",
       userService: null,
       selectValCountries: null,
@@ -345,6 +365,21 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+      this.userService.getCountries().then((data) => {
+        var el = document.querySelector("#countryselect");
+        for (var i in data) {
+          var option = document.createElement("option");
+          option.text = data[i];
+          el.add(option);
+        }
+      });
+
+      // this.userService.getCountries().then((resp) => {
+      //   this.countries = resp;
+      // });
+
+      $('#countryselect').select2();
+
       var element = document.querySelector("#kt_stepper_example_basic");
       // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
       this.stepper = new StepperComponent(element, defaultStepperOptions);
@@ -359,12 +394,15 @@ export default defineComponent({
           // that.tableData1 = [];
           that.tableData1.length = 0;
           that.data.length = 0;
+          var foundSelect2 = false;
           for (var pair of formData.entries()) {
             console.log(pair[0] + ': ' + pair[1]);
 
-            if (pair[0] == "allowed_countries") {
-              that.data[pair[0]] = that.selectValCountries;
+            if (pair[0] == "disallowed_countries") {
+              // that.data[pair[0]] = that.selectValCountries;
+              that.data[pair[0]] = $("#countryselect").select2("val");
             } else if (pair[0] == "allowed_timezones") {
+                console.log(that.selectValTimezones);
               that.data[pair[0]] = that.selectValTimezones;
             } else if (pair[0] == "comments") {
               that.data["comment"] = that.comments;
@@ -373,8 +411,15 @@ export default defineComponent({
             }
 
             console.log(that.data[pair[0]]);
-            if (pair[0] != "password" && pair[0] != "comments") {
+            if (pair[0] == "disallowed_countries" && !foundSelect2) {
               that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+            }
+            if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
+              that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+            }
+
+            if (pair[0] == "disallowed_countries") {
+              foundSelect2 = true;
             }
           }
           console.log(that.data);

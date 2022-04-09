@@ -31,6 +31,16 @@ class UserService {
     return userData;
   }
 
+  getCountries() {
+    return fetch(
+      IP + '/countries',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
   createCompany(data) {
     const requestOptions = {
       method: "POST",
@@ -64,6 +74,18 @@ class UserService {
       credentials: "include",
     };
     return fetch(IP + "/trips/create", requestOptions)
+      .then((res) => res.json());
+  }
+
+  updateTrip(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/update", requestOptions)
       .then((res) => res.json());
   }
 
