@@ -14,7 +14,6 @@ var userData = null;
 //export default class UserService {
 class UserService {
 
-
   isAuthenticated() {
     if (firstRun) {
       firstRun = false;
@@ -117,6 +116,28 @@ class UserService {
         credentials: 'include'
       }
     ).then(res => res.json());
+  }
+
+  getRequest(id_) {
+    return fetch(
+      IP + '/requests/get/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
+  updateRequestStatus(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/requests/setstatus", requestOptions)
+      .then((res) => res.json());
   }
 
   logoutUser() {

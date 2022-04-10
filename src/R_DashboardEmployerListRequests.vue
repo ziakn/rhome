@@ -6,7 +6,7 @@
         <!--begin::Header-->
         <div class="card-header border-0 pt-5">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Trip Requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">Trip requests</span>
 
             <span class="text-muted mt-1 fw-bold fs-7">In total {{ tableData1.length }} requests</span>
           </h3>
@@ -73,7 +73,7 @@
                     </td>
 
                     <td>
-                        -
+                      {{ item.status }}
                     </td>
 
                     <td>
@@ -124,7 +124,9 @@
                           <inline-svg src="media/icons/duotune/general/gen027.svg" />
                         </span>
                       </a>-->
-                      <a href="#" class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">Approve</a>
+                      <router-link :to="'/approve_request/' + item.id" class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">
+                        Approve
+                      </router-link>
                     </td>
                   </tr>
                 </template>

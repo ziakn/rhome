@@ -48,6 +48,12 @@ const routes: Array<RouteRecordRaw> = [
         props: true
       },
       {
+        path: '/approve_request/:id_',
+        name: 'approve_request',
+        component: () => import("@/R_ApproveRequest.vue"),
+        props: true
+      },
+      {
         path: "/about",
         name: "about",
         component: () => import("@/R_About.vue"),
