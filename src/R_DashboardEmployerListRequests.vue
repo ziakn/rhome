@@ -139,28 +139,7 @@
         </div>
         <!--begin::Body-->
 
-
       </div>
-
-<div class="form-check form-check-custom form-check-solid">
-    <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" checked="1" disabled style="opacity: 1" />
-    <label class="form-check-label" for="flexCheckChecked" style="opacity: 1">
-        Checked checkbox
-    </label>
-</div>
-
-<div class="form-check form-check-custom form-check-solid form-check-success">
-    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
-</div>
-
-<div class="form-check form-check-custom form-check-solid form-check-warning">
-    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
-</div>
-
-<div class="form-check form-check-custom form-check-solid form-check-danger">
-    <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
-</div>
-
 
       <div class="text-center px-5">
         <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />

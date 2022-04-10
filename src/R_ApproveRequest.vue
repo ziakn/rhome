@@ -428,6 +428,7 @@ export default defineComponent({
       this.router.push({ name: "dashboard" });
     },
     setStatus(status_) {
+      var that = this;
       useUserService.updateRequestStatus({"status": status_, "id": this.id_}).then((data) => {
         Swal.fire({
           text: "Successfully updated request status!",
@@ -438,7 +439,7 @@ export default defineComponent({
             confirmButton: "btn fw-bold btn-light-primary",
           },
         }).then(function () {
-          this.router.push({ name: "dashboard" });
+          that.router.push({ name: "dashboard" });
         });
       });
     },
