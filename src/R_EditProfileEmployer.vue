@@ -155,7 +155,7 @@ import { useRouter } from "vue-router";
 import $ from "jquery";
 
 export default defineComponent({
-  name: "profile_employer",
+  name: "edit_profile_employer",
   components: {},
   data() {
     return {
