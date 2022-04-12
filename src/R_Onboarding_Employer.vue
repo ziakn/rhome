@@ -99,11 +99,11 @@
         <!--begin::Form-->
         <Form
           :validation-schema="currentSchema"
-          v-slot="{ handleSubmit }"
+          v-slot="{ meta }"
           class="form w-lg-500px mx-auto"
           id="kt_stepper_example_basic_form"
         >
-          <p v-if="hs">{{ handleSubmit }}</p>
+          <!-- <p v-if="hs">{{ handleSubmit }}</p> -->
           <!--begin::Group-->
           <div class="mb-5">
             <!--begin::Step 1-->
@@ -201,13 +201,13 @@
                   name="name"
                   placeholder=""
                 />
-              </div>
-
-              <div class="fv-plugins-message-container">
-                <div class="fv-help-block">
-                  <ErrorMessage name="name" />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="name" />
+                  </div>
                 </div>
               </div>
+
               <div class="fv-row mb-10">
                 <label class="form-label">Legal Company Address *</label>
                 <Field
@@ -216,13 +216,13 @@
                   name="address"
                   placeholder=""
                 />
-              </div>
-
-              <div class="fv-plugins-message-container">
-                <div class="fv-help-block">
-                  <ErrorMessage name="address" />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="address" />
+                  </div>
                 </div>
               </div>
+
               <div class="fv-row mb-10">
                 <label class="form-label">Industry</label>
                 <Field
@@ -231,13 +231,13 @@
                   name="industry"
                   placeholder=""
                 />
-              </div>
-
-              <div class="fv-plugins-message-container">
-                <div class="fv-help-block">
-                  <ErrorMessage name="industry" />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="industry" />
+                  </div>
                 </div>
               </div>
+
               <div class="fv-row mb-10">
                 <label class="form-label">Number of Employees</label>
                 <Field
@@ -247,10 +247,10 @@
                   placeholder=""
                   @keydown.enter="goNext"
                 />
-              </div>
-              <div class="fv-plugins-message-container">
-                <div class="fv-help-block">
-                  <ErrorMessage name="employees" />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="employees" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -273,11 +273,10 @@
                   name="allowed_days"
                   placeholder=""
                 />
-              </div>
-
-              <div class="fv-plugins-message-container">
-                <div class="fv-help-block">
-                  <ErrorMessage name="allowed_days" />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="allowed_days" />
+                  </div>
                 </div>
               </div>
 
@@ -327,10 +326,10 @@
                   placeholder=""
                   @keydown.enter="goNext"
                 />
-              </div>
-              <div class="fv-plugins-message-container">
-                <div class="fv-help-block">
-                  <ErrorMessage name="alloed_coming_home_span" />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="alloed_coming_home_span" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -399,6 +398,7 @@
                 type="button"
                 class="btn btn-light btn-active-light-primary"
                 data-kt-stepper-action="previous"
+                @click="prev_step"
               >
                 Back
               </button>
@@ -426,6 +426,8 @@
                 type="button"
                 class="btn btn-primary"
                 data-kt-stepper-action="next"
+                :disabled="!(meta.dirty && meta.valid)"
+                @click="next_step"
               >
                 Continue
               </button>
@@ -443,7 +445,7 @@
 
 <script lang="js">
 import { defaultStepperOptions, StepperComponent } from "@/assets/ts/components/_StepperComponent";
-import { defineComponent,computed } from "vue";
+import { defineComponent,computed,ref } from "vue";
 // import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
@@ -463,7 +465,8 @@ export default defineComponent({
     Form,
   },
   data() {
-    const signup =[ 
+    const step = ref(0);
+    const schemas =[ 
       yup.object({
       email: yup.string().required().email().label("Email"),
       password: yup.string().required().min(8).label("Email"),
@@ -473,18 +476,30 @@ export default defineComponent({
       address: yup.string().required().label("Address"),
       industry: yup.string().required().label("Industry"),
       employees: yup.string().required().label("Number of employees"),
+    }),
+    yup.object({
+      allowed_days: yup.string().required().label("Allowed Remote days"),
+      allowed_coming_home_span: yup.string().required().label("Allowed Coming Home Span"),
     })
     ]
     
     const currentSchema = computed(() => {
-      return this.signup[this.step];
+      return schemas[step.value];
     });
-    
+    function next_step() {
+      step.value ++
+    }
+    function prev_step() {
+      if(!(step.value<=0))
+      {step.value --}
+    }
     return {
-      step:0,
-      signup,
+      step,
+      schemas,
       currentSchema,
-      hs:false,
+      next_step,
+      prev_step,
+      // hs:false,
       userService: null,
       comment: "",
       selectValCountries: null,
@@ -522,7 +537,6 @@ export default defineComponent({
       this.stepper = new StepperComponent(element, defaultStepperOptions);
       var that = this;
       this.stepper.on("kt.stepper.next", function (stepper_) {
-        this.step=that.stepper.currentStepIndex-1
         that.stepper.goNext();
         if (that.stepper.currentStepIndex == 4) {
           // Save on remote
