@@ -1,0 +1,187 @@
+<template>
+  <div class="card">
+    <div class="card-body p-0">
+      <div class="card-px text-center py-20 my-10">
+
+        <!--begin::Header-->
+        <div class="card-header border-0 pt-5">
+          <h3 class="card-title align-items-start flex-column">
+            <span class="card-label fw-bolder fs-3 mb-1">Trip requests</span>
+
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ tableData1.length }} requests</span>
+          </h3>
+          <div class="card-toolbar">
+            <!--begin::Menu-->
+            <!--<button
+              type="button"
+              class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary"
+              data-kt-menu-trigger="click"
+              data-kt-menu-placement="bottom-end"
+              data-kt-menu-flip="top-end"
+            >
+              <span class="svg-icon svg-icon-2">
+                <inline-svg src="media/icons/duotune/general/gen024.svg" />
+              </span>
+            </button>
+            <Dropdown2></Dropdown2>-->
+            <!--end::Menu-->
+          </div>
+        </div>
+        <!--end::Header-->
+
+        <!--begin::Body-->
+        <div class="card-body py-3">
+          <!--begin::Table container-->
+          <div class="table-responsive">
+            <!--begin::Table-->
+            <table
+              class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+            >
+              <!--begin::Table head-->
+              <thead>
+                <tr class="fw-bolder text-muted">
+                  <th class="w-25px">
+                    <div class="form-check form-check-sm form-check-custom form-check-solid" >
+                      <input class="form-check-input" type="checkbox" @change=" checkedRows = checkedRows.length === 6 ? [] : [0, 1, 2, 3, 4, 5] " />
+                    </div>
+                  </th>
+                  <th class="min-w-150px">Name</th>
+                  <th class="min-w-140px">Status</th>
+                  <th class="min-w-120px">Destination</th>
+                  <th class="min-w-120px">Days</th>
+                  <th class="min-w-120px">Risk</th>
+                  <th class="min-w-100px text-end"></th>
+                </tr>
+              </thead>
+              <!--end::Table head-->
+
+              <!--begin::Table body-->
+              <tbody>
+                <template v-for="(item, index) in this.tableData1" :key="index">
+                  <tr>
+                    <td>
+                      <div class="form-check form-check-sm form-check-custom form-check-solid" >
+                        <input class="form-check-input widget-13-check" type="checkbox" :value="index" v-model="checkedRows" />
+                      </div>
+                    </td>
+
+                    <td>
+                      <router-link :to="'/profile_employee/' + item.employee_details.id" class="text-dark fw-bolder text-hover-primary fs-6">
+                        {{ item.employee_details.name }}
+                      </router-link>
+                      <!--<a href="#" class="text-dark fw-bolder text-hover-primary fs-6" >{{ item.name }}</a >-->
+                    </td>
+
+                    <td>
+                      {{ item.status }}
+                    </td>
+
+                    <td>
+                      {{ item.destination_country }}
+                      <span class="text-muted fw-bold text-muted d-block fs-7">{{ item.destination_region }}</span >
+                    </td>
+
+                    <td>
+                      {{ Math.ceil((Date.parse(item.end_date) - Date.parse(item.start_date)) / (1000 * 60 * 60 * 24)) }} 
+                    </td>
+
+                    <td class="text-dark fw-bolder fs-6">
+                      
+                        <div v-if="item.verdict == 'GREEN'" class="form-check form-check-custom form-check-solid form-check-success" style="display:inline-flex">
+                            <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
+                        </div>
+
+                        <div v-if="item.verdict == 'ORANGE'" class="form-check form-check-custom form-check-solid form-check-warning" style="display:inline-flex">
+                            <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
+                        </div>
+
+                        <div v-if="item.verdict == 'RED'" class="form-check form-check-custom form-check-solid form-check-danger" style="display:inline-flex">
+                            <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked" readonly />
+                        </div>
+
+                      <!--{{ item.verdict }}-->
+                    </td>
+
+                    <!--<td>
+                      <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
+                    </td>-->
+
+                    <td class="text-end">
+                      <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
+                        <span class="svg-icon svg-icon-3">
+                          <inline-svg src="media/icons/duotune/general/gen019.svg" />
+                        </span>
+                      </a>
+
+                      <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
+                        <span class="svg-icon svg-icon-3">
+                          <inline-svg src="media/icons/duotune/art/art005.svg" />
+                        </span>
+                      </a>
+
+                      <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
+                        <span class="svg-icon svg-icon-3">
+                          <inline-svg src="media/icons/duotune/general/gen027.svg" />
+                        </span>
+                      </a>-->
+                      <router-link :to="'/approve_request/' + item.id" class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">
+                        Approve
+                      </router-link>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+              <!--end::Table body-->
+            </table>
+            <!--end::Table-->
+          </div>
+          <!--end::Table container-->
+        </div>
+        <!--begin::Body-->
+
+      </div>
+
+      <div class="text-center px-5">
+        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
+      </div>
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import { defineComponent, onMounted } from "vue";
+import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
+import { getIllustrationsPath } from "@/core/helpers/assets";
+// import Dropdown2 from "@/components/dropdown/Dropdown2.vue";
+import useUserService from "@/r_services/RService.js";
+// import Datatable from "@/components/kt-datatable/KTDatatable.vue";
+
+export default defineComponent({
+  name: "dashboard_employer",
+  components: {
+    // Datatable,
+    // Dropdown2
+  },
+  mounted() {
+    useUserService.getAllRequests().then((data) => {
+      console.log(data);
+      this.tableData1 = data;
+    });
+  },
+  data() {
+    return {
+      checkedRows: [],
+      tableData1: [],
+    }
+  },
+  setup() {
+    onMounted(() => {
+      setCurrentPageBreadcrumbs("Requests Overview", []);
+    });
+
+    return {
+      getIllustrationsPath,
+    };
+  },
+});
+</script>

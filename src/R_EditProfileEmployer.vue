@@ -60,20 +60,17 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Allowed countries</label>
-              <el-select
-                v-model="selectValCountries"
-                id="selectValCountries"
-                name="allowed_countries"
+              <label class="form-label">Disallowed countries</label>
+              <select
+                class="form-control form-select form-control-solid"
+                name="disallowed_countries"
+                data-control="select2"
+                data-placeholder="Select disallowed countries..."
+                id="countryselect"
                 multiple="multiple"
-                style="width: 100%"
               >
-                <el-option label="EU" value="eu">EU</el-option>
-                <el-option label="Asia" value="asia">Asia</el-option>
-                <el-option label="Africa" value="africa">Afria</el-option>
-                <el-option label="US" value="us">US</el-option>
-                <el-option label="World" value="world">World</el-option>
-              </el-select>
+                <option></option>
+              </select>
             </div>
 
             <div class="fv-row mb-10">
@@ -153,6 +150,7 @@ import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
 import $ from "jquery";
+import select2 from 'select2'
 
 export default defineComponent({
   name: "edit_profile_employer",
@@ -193,15 +191,28 @@ export default defineComponent({
           this.profile_data[key] = val;
         }
       }
-      // this.selectValCountries=data["allowed_countries"]
-      // this.selectValTimezones=data["allowed_timezones"]
+      // this.selectValCountries=data["disallowed_countries"]
+      this.selectValTimezones = JSON.parse(data["allowed_timezones"]);
       console.log(this.selectValTimezones)
       // this.selectValCountries.change()
-      // $("#selectValCountries").val(data["allowed_countries"]).change()
+      // $("#selectValCountries").val(data["disallowed_countries"]).change()
       // $("#selectValTimezones").val(data["allowed_timezones"]).change()
       this.comment=data["comment"]
 
       setCurrentPageBreadcrumbs(data["name"], ["Employer"]);
+
+      this.userService.getCountries().then((data2) => {
+        var el = document.querySelector("#countryselect");
+        for (var i in data2) {
+          var option = document.createElement("option");
+          option.text = data2[i];
+          el.add(option);
+        }
+        $('#countryselect').select2();
+          console.log("AAAAAAAAAAAAAAAAAAAAAA");
+          console.log(JSON.parse(data["disallowed_countries"]));
+        $("#countryselect").val(JSON.parse(data["disallowed_countries"])).change();
+      });
     });
   },
   methods: {
@@ -212,8 +223,8 @@ export default defineComponent({
           for (var pair of formData.entries()) {
             console.log(pair[0] + ': ' + pair[1]);
 
-            if (pair[0] == "allowed_countries") {
-              that.data[pair[0]] = that.selectValCountries;
+            if (pair[0] == "disallowed_countries") {
+              that.data[pair[0]] = $("#countryselect").select2("val");
             } else if (pair[0] == "allowed_timezones") {
               that.data[pair[0]] = that.selectValTimezones;
             } else if (pair[0] == "comments") {

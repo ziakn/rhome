@@ -66,7 +66,10 @@
                 </td>
 
                 <td>
-                  <a href="#" class="text-dark fw-bolder text-hover-primary fs-6" >{{ item.name }}</a >
+                  <router-link :to="'/profile_employee/' + item.id" class="text-dark fw-bolder text-hover-primary fs-6">
+                    {{ item.name }}
+                  </router-link>
+                  <!--<a href="#" class="text-dark fw-bolder text-hover-primary fs-6" >{{ item.name }}</a >-->
                 </td>
 
                 <td>

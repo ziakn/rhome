@@ -147,7 +147,7 @@ $select2-clear-right: $form-select-indicator-padding;  //$form-select-padding-x 
 					background-position: center;
 					background-color: transparent;
 					opacity: 0.5;
-					border: 0;
+					border: none!important;
 					transition: $transition-link;
 					top: 50%;
 
@@ -313,4 +313,44 @@ $select2-clear-right: $form-select-indicator-padding;  //$form-select-padding-x 
 	.form-select {
 		padding-top: $form-floating-input-padding-t;
 	}	
+}
+
+
+
+.select2-selection__choice__remove {
+    display: block;
+    position: absolute;
+    transform: translateY(-50%);
+    background-image: escape-svg($select2-clear-bg)!important;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+    opacity: 0.5!important;
+    border: none!important;
+    transition: $transition-link!important;
+    top: 50%!important;
+    height: 100%;
+    left: 8px!important;
+
+    span  {
+        display: none;
+    }					
+
+    &:hover {
+        opacity: 1!important;
+        background-image: escape-svg($select2-clear-bg-hover)!important;
+        transition: $transition-link!important;
+    }
+}
+.select2-selection__choice__display {
+    font-size: small;
+    font-weight: 400!important;
+}
+
+.select2-selection__choice {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    background-color: $gray-300!important;
+    border: none!important;
 }

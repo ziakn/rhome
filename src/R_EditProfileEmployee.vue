@@ -64,6 +64,7 @@
               <label class="form-label"
                 >Do you have signatory rights within your company?</label
               >
+              <br>
 
               <el-select
                 v-model="selectSignatoryRights"
@@ -79,6 +80,7 @@
               <label class="form-label"
                 >Are you in a leadership role? (e.g. Managing Director)</label
               >
+              <br>
 
               <el-select v-model="selectLeadershipRole" name="leadership_role">
                 <el-option label="Yes" value="yes">Yes</el-option>
@@ -225,7 +227,7 @@ export default defineComponent({
         var option = document.createElement("option");
         option.text = data[i];
         el.add(option);
-        if (data[i] ==this.profile_data["company"]){
+        if (data[i] == this.profile_data["company"]){
           selected=data[i];
         }
         $("#companyselect").val(selected).change();

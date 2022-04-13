@@ -173,21 +173,6 @@
                 <!--end::Meter-->
               </div>
               <!--end::Input group-->
-
-              <!-- SWITCH EXAMPLE -->
-
-              <!--begin::Input group-->
-              <!--<div class="fv-row mb-10">
-                        <label class="form-label">Example Label 3</label>
-
-                        <label class="form-check form-switch form-check-custom form-check-solid">
-                            <input class="form-check-input" type="checkbox" checked="checked" value="1"/>
-                            <span class="form-check-label">
-                                Switch
-                            </span>
-                        </label>
-                    </div>-->
-              <!--end::Input group-->
             </div>
             <!--begin::Step 1-->
 
@@ -281,20 +266,18 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Allowed countries</label>
-                <el-select
-                  v-model="selectValCountries"
-                  placeholder="Select allowed countries..."
-                  name="allowed_countries"
+                <label class="form-label">Disallowed countries</label>
+
+                <select
+                  class="form-control form-select form-control-solid"
+                  name="disallowed_countries"
+                  data-control="select2"
+                  data-placeholder="Select disallowed countries..."
+                  id="countryselect"
                   multiple="multiple"
-                  style="width: 100%"
                 >
-                  <el-option label="EU" value="eu">EU</el-option>
-                  <el-option label="Asia" value="asia">Asia</el-option>
-                  <el-option label="Africa" value="africa">Afria</el-option>
-                  <el-option label="US" value="us">US</el-option>
-                  <el-option label="World" value="world">World</el-option>
-                </el-select>
+                  <option></option>
+                </select>
               </div>
 
               <div class="fv-row mb-10">
@@ -353,7 +336,8 @@
                   <div
                     v-if="
                       kpi.key == 'Allowed Countries' ||
-                      kpi.key == 'Allowed Timezones'
+                      kpi.key == 'Allowed Timezones' ||
+                      kpi.key == 'Disallowed Countries'
                     "
                   >
                     <span
@@ -452,6 +436,8 @@ import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
+import $ from 'jquery';
+import select2 from 'select2'
 import { ErrorMessage, Field, Form } from "vee-validate";
 import * as yup from 'yup';
 import { PasswordMeterComponent } from "@/assets/ts/components";
@@ -500,6 +486,7 @@ export default defineComponent({
       next_step,
       prev_step,
       // hs:false,
+      countries: [],
       userService: null,
       comment: "",
       selectValCountries: null,
@@ -530,7 +517,21 @@ export default defineComponent({
   },
   mounted() {
 
-    
+      this.userService.getCountries().then((data) => {
+        var el = document.querySelector("#countryselect");
+        for (var i in data) {
+          var option = document.createElement("option");
+          option.text = data[i];
+          el.add(option);
+        }
+      });
+
+      // this.userService.getCountries().then((resp) => {
+      //   this.countries = resp;
+      // });
+
+      $('#countryselect').select2();
+
       PasswordMeterComponent.bootstrap();
       var element = document.querySelector("#kt_stepper_example_basic");
       // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
@@ -546,12 +547,15 @@ export default defineComponent({
           // that.tableData1 = [];
           that.tableData1.length = 0;
           that.data.length = 0;
+          var foundSelect2 = false;
           for (var pair of formData.entries()) {
             console.log(pair[0] + ': ' + pair[1]);
 
-            if (pair[0] == "allowed_countries") {
-              that.data[pair[0]] = that.selectValCountries;
+            if (pair[0] == "disallowed_countries") {
+              // that.data[pair[0]] = that.selectValCountries;
+              that.data[pair[0]] = $("#countryselect").select2("val");
             } else if (pair[0] == "allowed_timezones") {
+                console.log(that.selectValTimezones);
               that.data[pair[0]] = that.selectValTimezones;
             } else if (pair[0] == "comment") {
               that.data["comment"] = that.comment;
@@ -560,8 +564,15 @@ export default defineComponent({
             }
 
             console.log(that.data[pair[0]]);
-            if (pair[0] != "password" && pair[0] != "comment") {
+            if (pair[0] == "disallowed_countries" && !foundSelect2) {
               that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+            }
+            if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
+              that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+            }
+
+            if (pair[0] == "disallowed_countries") {
+              foundSelect2 = true;
             }
           }
           console.log(that.data);
@@ -572,7 +583,6 @@ export default defineComponent({
         that.stepper.goPrev();
       });
   },
-  
   methods: {
     submit() {
       var that = this;
@@ -604,7 +614,6 @@ export default defineComponent({
       });
     },
     goNext() {
-      
       this.stepper.goNext();
     },
     capitalize(str) {

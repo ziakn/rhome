@@ -27,7 +27,7 @@
             <inline-svg src="/media/icons2/stockholm/Map/Compass.svg" />
           </span>
           <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            0
+            {{ tableData2.length }}
           </div>
           <div :class="`text-inverse-success`" class="fw-bold fs-7">
             Requests
@@ -38,7 +38,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div v-if="this.isEmployer" class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
         <h2 class="fs-2x fw-bolder mb-10">Welcome rhome!</h2>
@@ -46,15 +46,6 @@
         <p class="text-gray-400 fs-5 fw-bold mb-13">
           <span>You support remote work - we think this is awesome.</span>
         </p>
-
-        <!--<button
-          type="button"
-          class="btn btn-primary er fs-6 px-8 py-4"
-          data-bs-toggle="modal"
-          :data-bs-target="`#${modalId}`"
-        >
-          {{ buttonText }}
-        </button>-->
       </div>
 
       <div class="text-center px-5">
@@ -62,6 +53,87 @@
       </div>
     </div>
   </div>
+
+  <div v-if="!this.isEmployer" class="card">
+    <div class="card-body p-0">
+      <div class="card-px text-center py-20 my-10 flex-center">
+        <h2 class="fs-2x fw-bolder mb-10">Welcome rhome!</h2>
+
+
+          <!--begin::Table container-->
+          <div class="table-responsive" v-if="this.tripsData1.length > 0" style="max-width: 700px; margin: 0 auto">
+            <!--begin::Table-->
+            <table
+              class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+            >
+              <!--begin::Table head-->
+              <thead>
+                <tr class="fw-bolder text-muted">
+                  <th class="min-w-150px text-start">Destination</th>
+                  <th class="min-w-140px">Start date</th>
+                  <th class="min-w-120px">End date</th>
+                  <th class="min-w-100px text-end">Actions</th>
+                </tr>
+              </thead>
+              <!--end::Table head-->
+
+              <!--begin::Table body-->
+              <tbody>
+                <template v-for="(item, index) in this.tripsData1" :key="index">
+                  <tr>
+                    <td class="text-start">
+                      <router-link :to="'/trip/' + item.id" class="text-dark fw-bolder text-hover-primary fs-6">
+                        {{ item.destination_country }}, {{ item.destination_region }}
+                      </router-link>
+                    </td>
+
+                    <td>
+                      {{ item.start_date }}
+                    </td>
+
+                    <td>
+                      {{ item.end_date }}
+                    </td>
+
+                    <td class="text-end">
+                      <router-link :to="'/edit_trip/' + item.id" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
+                        <span class="svg-icon svg-icon-3">
+                          <inline-svg src="media/icons/duotune/art/art005.svg" />
+                        </span>
+                      </router-link>
+
+                      <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
+                        <span class="svg-icon svg-icon-3">
+                          <inline-svg src="media/icons/duotune/general/gen027.svg" />
+                        </span>
+                      </a>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+              <!--end::Table body-->
+            </table>
+            <!--end::Table-->
+          </div>
+          <!--end::Table container-->
+
+        <router-link to="/create_trip">
+        <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4" >
+          Create Trip
+        </button>
+        </router-link>
+      </div>
+
+      <div class="text-center px-5">
+        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
+      </div>
+    </div>
+  </div>
+
+
+
+
+
 </template>
 
 <script lang="ts">
@@ -76,6 +148,8 @@ export default defineComponent({
     return {
       isEmployer: true,
       tableData1: [],
+      tableData2: [],
+      tripsData1: [],
     }
   },
   mounted() {
@@ -86,6 +160,18 @@ export default defineComponent({
     useUserService.getAllEmployees().then((data) => {
       that.tableData1 = data;
     });
+    useUserService.getAllRequests().then((data) => {
+      that.tableData2 = data;
+    });
+    useUserService.getTrips().then((data) => {
+      that.tripsData1 = data;
+    });
+    console.log(this.tripsData1);
+  },
+  methods: {
+    createTrip() {
+      // this.router.push({ name: "create_trip" });
+    }
   },
   setup() {
     onMounted(() => {

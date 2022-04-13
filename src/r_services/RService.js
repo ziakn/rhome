@@ -14,7 +14,6 @@ var userData = null;
 //export default class UserService {
 class UserService {
 
-
   isAuthenticated() {
     if (firstRun) {
       firstRun = false;
@@ -29,6 +28,16 @@ class UserService {
       await this.getUser()
     }
     return userData;
+  }
+
+  getCountries() {
+    return fetch(
+      IP + '/countries',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
   }
 
   createCompany(data) {
@@ -52,6 +61,82 @@ class UserService {
       credentials: "include",
     };
     return fetch(IP + "/employees/create", requestOptions)
+      .then((res) => res.json());
+  }
+
+  createTrip(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/create", requestOptions)
+      .then((res) => res.json());
+  }
+
+  updateTrip(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/update", requestOptions)
+      .then((res) => res.json());
+  }
+
+  getTrip(id_) {
+    return fetch(
+      IP + '/trips/get/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
+  getTrips() {
+    return fetch(
+      IP + '/trips/getall',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
+  getAllRequests() {
+    return fetch(
+      IP + '/requests/getall',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
+  getRequest(id_) {
+    return fetch(
+      IP + '/requests/get/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
+  updateRequestStatus(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/requests/setstatus", requestOptions)
       .then((res) => res.json());
   }
 

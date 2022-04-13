@@ -32,6 +32,28 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/R_DashboardEmployerListEmployees.vue"),
       },
       {
+        path: "/list_requests",
+        name: "dashboard_employer_list_requests",
+        component: () => import("@/R_DashboardEmployerListRequests.vue"),
+      },
+      {
+        path: "/create_trip",
+        name: "create_trip",
+        component: () => import("@/R_CreateTrip.vue"),
+      },
+      {
+        path: '/edit_trip/:id_',
+        name: 'edit_trip',
+        component: () => import("@/R_EditTrip.vue"),
+        props: true
+      },
+      {
+        path: '/approve_request/:id_',
+        name: 'approve_request',
+        component: () => import("@/R_ApproveRequest.vue"),
+        props: true
+      },
+      {
         path: "/about",
         name: "about",
         component: () => import("@/R_About.vue"),

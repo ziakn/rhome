@@ -2,8 +2,8 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-        <div>
-          <button type="button" class="btn btn-primary" @click="edit_profile">
+        <div v-if="uid == -1">
+          <button type="button" class="btn btn-primary shadow" @click="edit_profile">
             Edit Profile
           </button>
         </div>

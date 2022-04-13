@@ -12,11 +12,9 @@
       <!--begin::Copyright-->
       <div class="text-dark order-2 order-md-1">
         <span class="text-muted fw-bold me-1">2022 &copy;</span>
-        <a
-          href="https://keenthemes.com/"
-          target="_blank"
+        <span
           class="text-gray-800 text-hover-primary"
-          >rhome</a
+          >rhome</span
         >
       </div>
       <!--end::Copyright-->
@@ -24,11 +22,11 @@
       <!--begin::Menu-->
       <ul class="menu menu-gray-600 menu-hover-primary fw-bold order-1">
         <li class="menu-item">
-          <a href="/#/about" target="_blank" class="menu-link px-2">About</a>
+          <router-link to="/about" class="menu-link px-2">About</router-link>
         </li>
 
         <li class="menu-item">
-          <a href="#" target="_blank" class="menu-link px-2">Support</a>
+          <router-link to="/about" class="menu-link px-2">Support</router-link>
         </li>
       </ul>
       <!--end::Menu-->
