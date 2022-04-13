@@ -78,7 +78,7 @@
         <!--begin::Form-->
         <Form
           class="form w-lg-500px mx-auto"
-          :validation-schema="signup"
+          :validation-schema="currentSchema"
           id="kt_stepper_example_basic_form"
           v-slot="{ meta }"
         >
@@ -99,6 +99,7 @@
                   name="email"
                   placeholder="user@company.com"
                   value=""
+                  required
                 />
 
                 <div class="fv-plugins-message-container">
@@ -123,6 +124,7 @@
                   name="password"
                   placeholder=""
                   value=""
+                  required
                   @keydown.enter="goNext"
                 />
 
@@ -160,13 +162,19 @@
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
                 <label class="form-label">Name</label>
-                <input
+                <Field
                   type="text"
                   class="form-control form-control-solid"
                   name="name"
                   placeholder=""
                   value=""
+                  required
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="name" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
@@ -177,6 +185,7 @@
                   data-control="select2"
                   data-placeholder="Select a company"
                   id="companyselect"
+                  required
                 >
                   <option></option>
                 </select>
@@ -184,37 +193,52 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label">Residency</label>
-                <input
+                <Field
                   type="text"
                   class="form-control form-control-solid"
                   name="residency"
                   placeholder=""
                   value=""
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="residency" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label"
                   >Citizenship (multiple possible)</label
                 >
-                <!--<input type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
-                <input
+                <!--<Field type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
+                <Field
                   class="form-control form-control-solid"
                   value=""
                   id="tagsinput"
                   name="nationality"
                 />
+                <!-- <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="nationality" />
+                  </div>
+                </div> -->
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label">Company Role</label>
-                <input
+                <Field
                   type="text"
                   class="form-control form-control-solid"
                   name="role"
                   placeholder=""
                   value=""
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="role" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
@@ -259,6 +283,11 @@
                   placeholder=""
                   value=""
                 />
+                <!-- <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="countries_home_owner" />
+                  </div>
+                </div> -->
               </div>
 
               <div class="fv-row mb-10">
@@ -266,7 +295,7 @@
                   >Countries you have close bonds with (e.g. family, estate,
                   ...)</label
                 >
-                <input
+                <Field
                   type="text"
                   id="tagsinput3"
                   class="form-control form-control-solid"
@@ -274,6 +303,11 @@
                   placeholder=""
                   value=""
                 />
+                <!-- <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="countries_close_bonds" />
+                  </div>
+                </div> -->
               </div>
             </div>
             <!--begin::Step 1-->
@@ -341,6 +375,7 @@
                 type="button"
                 class="btn btn-light btn-active-light-primary"
                 data-kt-stepper-action="previous"
+                @click="prev_step"
               >
                 Back
               </button>
@@ -369,6 +404,7 @@
                 class="btn btn-primary"
                 :disabled="!(meta.valid && meta.touched)"
                 data-kt-stepper-action="next"
+                @click="next_step"
               >
                 Continue
               </button>
@@ -386,8 +422,8 @@
 
 <script lang="js">
 import { defaultStepperOptions, StepperComponent } from "@/assets/ts/components/_StepperComponent";
-import { defineComponent, onMounted } from "vue";
-import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
+import { defineComponent, onMounted ,ref,computed} from "vue";
+// import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
@@ -409,12 +445,34 @@ export default defineComponent({
     Form,
   },
   data() {
-    const signup = yup.object({
-      email: yup.string().required().email(),
-      password: yup.string().required().min(8),
+    const step = ref(0);
+    const schemas =[ yup.object({
+      email: yup.string().required().email().label("Email"),
+      password: yup.string().required().min(8).label("Password"),
+    }),
+    yup.object({
+      name: yup.string().required().label("Name"),
+      residency: yup.string().required().label("Country of residency"),
+      // nationality:yup.string().required().label("Nationality"),
+      role: yup.string().required().label("Role in the company")
+
+    })]
+    const currentSchema = computed(() => {
+      return schemas[step.value];
     });
+    function next_step() {
+      step.value ++
+    }
+    function prev_step() {
+      if(!(step.value<=0))
+      {step.value --}
+    }
     return {
-      signup,
+      schemas,
+      step,
+      currentSchema,
+      prev_step,
+      next_step,
       comment: "",
       userService: null,
       selectSignatoryRights: null,

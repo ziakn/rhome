@@ -98,11 +98,12 @@
 
         <!--begin::Form-->
         <Form
-          :validation-schema="signup"
+          :validation-schema="currentSchema"
           v-slot="{ meta }"
           class="form w-lg-500px mx-auto"
           id="kt_stepper_example_basic_form"
         >
+          <!-- <p v-if="hs">{{ handleSubmit }}</p> -->
           <!--begin::Group-->
           <div class="mb-5">
             <!--begin::Step 1-->
@@ -119,7 +120,6 @@
                   class="form-control form-control-solid"
                   name="email"
                   placeholder="user@company.com"
-                  value=""
                 />
 
                 <div class="fv-plugins-message-container">
@@ -143,7 +143,6 @@
                   class="form-control form-control-solid"
                   name="password"
                   placeholder=""
-                  value=""
                   @keydown.enter="goNext"
                 />
 
@@ -181,49 +180,66 @@
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
                 <label class="form-label">Legal Company Name *</label>
-                <input
+                <Field
                   type="text"
                   class="form-control form-control-solid"
                   name="name"
                   placeholder=""
-                  value=""
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="name" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label">Legal Company Address *</label>
-                <input
+                <Field
                   type="text"
                   class="form-control form-control-solid"
                   name="address"
                   placeholder=""
-                  value=""
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="address" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label">Industry</label>
-                <input
+                <Field
                   type="text"
                   class="form-control form-control-solid"
                   name="industry"
                   placeholder=""
-                  value=""
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="industry" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label">Number of Employees</label>
-                <input
+                <Field
                   type="number"
                   class="form-control form-control-solid"
                   name="employees"
                   placeholder=""
-                  value=""
                   @keydown.enter="goNext"
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="employees" />
+                  </div>
+                </div>
               </div>
             </div>
+
             <!--begin::Step 1-->
 
             <!--begin::Step 1-->
@@ -236,13 +252,17 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label">Allowed days remote</label>
-                <input
+                <Field
                   type="number"
                   class="form-control form-control-solid"
                   name="allowed_days"
                   placeholder=""
-                  value=""
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="allowed_days" />
+                  </div>
+                </div>
               </div>
 
               <div class="fv-row mb-10">
@@ -282,16 +302,21 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label">Allowed coming home span</label>
-                <input
+                <Field
                   type="number"
                   class="form-control form-control-solid"
                   name="allowed_coming_home_span"
                   placeholder=""
-                  value=""
                   @keydown.enter="goNext"
                 />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="alloed_coming_home_span" />
+                  </div>
+                </div>
               </div>
             </div>
+
             <!--begin::Step 1-->
 
             <!--begin::Step 1-->
@@ -335,10 +360,10 @@
                 >
                 <el-form-item>
                   <el-input
-                    v-model="comments"
+                    v-model="comment"
                     type="textarea"
                     rows="5"
-                    name="comments"
+                    name="comment"
                     placeholder="Write your text here..."
                   />
                 </el-form-item>
@@ -357,6 +382,7 @@
                 type="button"
                 class="btn btn-light btn-active-light-primary"
                 data-kt-stepper-action="previous"
+                @click="prev_step"
               >
                 Back
               </button>
@@ -382,9 +408,10 @@
 
               <button
                 type="button"
-                :disabled="!(meta.valid && meta.touched)"
                 class="btn btn-primary"
                 data-kt-stepper-action="next"
+                :disabled="!(meta.dirty && meta.valid)"
+                @click="next_step"
               >
                 Continue
               </button>
@@ -402,8 +429,8 @@
 
 <script lang="js">
 import { defaultStepperOptions, StepperComponent } from "@/assets/ts/components/_StepperComponent";
-import { defineComponent, onMounted } from "vue";
-import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
+import { defineComponent,computed,ref } from "vue";
+// import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
@@ -424,15 +451,44 @@ export default defineComponent({
     Form,
   },
   data() {
-    const signup = yup.object({
-      email: yup.string().required().email(),
-      password: yup.string().required().min(8),
+    const step = ref(0);
+    const schemas =[ 
+      yup.object({
+      email: yup.string().required().email().label("Email"),
+      password: yup.string().required().min(8).label("Email"),
+    }),
+    yup.object({
+      name: yup.string().required().label("Name"),
+      address: yup.string().required().label("Address"),
+      industry: yup.string().required().label("Industry"),
+      employees: yup.string().required().label("Number of employees"),
+    }),
+    yup.object({
+      allowed_days: yup.string().required().label("Allowed Remote days"),
+      allowed_coming_home_span: yup.string().required().label("Allowed Coming Home Span"),
+    })
+    ]
+    
+    const currentSchema = computed(() => {
+      return schemas[step.value];
     });
+    function next_step() {
+      step.value ++
+    }
+    function prev_step() {
+      if(!(step.value<=0))
+      {step.value --}
+    }
     return {
+      step,
+      schemas,
+      currentSchema,
+      next_step,
+      prev_step,
+      // hs:false,
       countries: [],
-      signup,
-      comments: "",
       userService: null,
+      comment: "",
       selectValCountries: null,
       selectValTimezones: null,
       stepper: null,
@@ -460,6 +516,7 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+
       this.userService.getCountries().then((data) => {
         var el = document.querySelector("#countryselect");
         for (var i in data) {
@@ -500,8 +557,8 @@ export default defineComponent({
             } else if (pair[0] == "allowed_timezones") {
                 console.log(that.selectValTimezones);
               that.data[pair[0]] = that.selectValTimezones;
-            } else if (pair[0] == "comments") {
-              that.data["comment"] = that.comments;
+            } else if (pair[0] == "comment") {
+              that.data["comment"] = that.comment;
             } else {
               that.data[pair[0]] = pair[1];
             }
@@ -526,7 +583,6 @@ export default defineComponent({
         that.stepper.goPrev();
       });
   },
-  
   methods: {
     submit() {
       var that = this;
@@ -565,10 +621,6 @@ export default defineComponent({
     }
   },
   setup() {
-    onMounted(() => {
-      // setCurrentPageBreadcrumbs("Getting Started", []);
-    });
-
     return {
       getIllustrationsPath,
     };

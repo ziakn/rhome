@@ -153,7 +153,7 @@ import $ from "jquery";
 import select2 from 'select2'
 
 export default defineComponent({
-  name: "profile_employer",
+  name: "edit_profile_employer",
   components: {},
   data() {
     return {
