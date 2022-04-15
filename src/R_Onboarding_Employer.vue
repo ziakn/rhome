@@ -209,6 +209,21 @@
               </div>
 
               <div class="fv-row mb-10">
+                <label class="form-label">Country *</label>
+                <Field
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="country"
+                  placeholder=""
+                />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="country" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="fv-row mb-10">
                 <label class="form-label">Industry</label>
                 <Field
                   type="text"
@@ -460,6 +475,7 @@ export default defineComponent({
     yup.object({
       name: yup.string().required().label("Name"),
       address: yup.string().required().label("Address"),
+      country: yup.string().required().label("Country"),
       industry: yup.string().required().label("Industry"),
       employees: yup.string().required().label("Number of employees"),
     }),
