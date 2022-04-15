@@ -77,8 +77,8 @@
                 <h3>Trip information</h3>
                 <p><b>Destination</b>: {{ this.destination_region }}, {{ this.destination_country }} from {{ this.start_date }} to {{ this.end_date}}.</p>
                 <p><b>Amount of days</b>: {{ this.diffDays }}</p>
-                <p><b>Time difference to HQ</b>: TODO</p>
-                <p><b>EU</b>: TODO</p>
+                <p><b>Time difference to HQ</b>: {{ this.tz_diff }}</p>
+                <p><b>EU</b>: {{ this.is_eu }}</p>
 
                 <div id="kt_docs_vistimeline_basic"></div>
 
@@ -201,6 +201,8 @@ export default defineComponent({
     return {
       verdict: "",
       risks: {},
+      tz_diff: "",
+      is_eu: "",
       tableData1: [],
       router: {},
       diffDays: 0,
@@ -263,6 +265,11 @@ export default defineComponent({
       this.selectDestinationBefore = data["destination_before"];
       this.selectOtherCountry = data["other_country"];
       this.risks = data["risks"];
+      this.tz_diff = data["tz_diff"];
+      this.is_eu = "No";
+      if (data["is_eu"]) {
+        this.is_eu = "Yes"
+      }
       this.verdict = data["verdict"];
 
       var that = this;
@@ -297,6 +304,7 @@ export default defineComponent({
                 }
                 var x = projection([xsum / n, ysum / n])![0]; // eslint-disable-line
                 var y = projection([xsum / n, ysum / n])![1] - 1; // eslint-disable-line
+                // @ts-expect-error "stop it."
                 marker_coords.push([x, y]); // eslint-disable-line
                 console.log(x);
                 console.log(y);
@@ -314,21 +322,37 @@ export default defineComponent({
           var x = coord[0];
           var y = coord[1];
           console.log(coord);
-          svg.append("svg:path")
-            .attr("d", d3.geoPath()
-              .projection(projection)
-            )
-            .attr("class", "marker")
-            .attr("d", "M0,0l-8.8-17.7C-12.1-24.3-7.4-32,0-32h0c7.4,0,12.1,7.7,8.8,14.3L0,0z")
-            .attr("transform", "translate(" + x + "," + y + ") scale(0)")
-            .attr("fill", "#F1416C")
-            .attr('stroke', 'white')
-            .attr('stroke-width', '1.1')
-            .transition()
-            .delay(400)
-            .duration(800)
-            //.ease("elastic")
-            .attr("transform", "translate(" + x + "," + y + ") scale(.375)");
+          svg.append('svg:image')
+            .attr('x', x-6)
+            .attr('y', y-10)
+            .attr('width', 12)
+            .attr('height', 12)
+            .attr("xlink:href", "rhome_Logo_Pin_red.png")
+
+          // @ ts-expect-error "stop it."
+          // .attr({
+          //   'xlink:href': 'rhome_Logo_Pin_Verlauf.png', 
+          //   x: x,
+          //   y: y,
+          //   width: 100,
+          //   height: 100
+          // });
+
+          // svg.append("svg:path")
+          //   .attr("d", d3.geoPath()
+          //     .projection(projection)
+          //   )
+          //   .attr("class", "marker")
+          //   .attr("d", "M0,0l-8.8-17.7C-12.1-24.3-7.4-32,0-32h0c7.4,0,12.1,7.7,8.8,14.3L0,0z")
+          //   .attr("transform", "translate(" + x + "," + y + ") scale(0)")
+          //   .attr("fill", "#F1416C")
+          //   .attr('stroke', 'white')
+          //   .attr('stroke-width', '1.1')
+          //   .transition()
+          //   .delay(400)
+          //   .duration(800)
+          //   //.ease("elastic")
+          //   .attr("transform", "translate(" + x + "," + y + ") scale(.375)");
         }
       });
 
@@ -439,7 +463,7 @@ export default defineComponent({
             confirmButton: "btn fw-bold btn-light-primary",
           },
         }).then(function () {
-          that.router.push({ name: "dashboard" });
+          that.router.push({ name: "dashboard_employer_list_requests" });
         });
       });
     },
@@ -452,7 +476,7 @@ export default defineComponent({
   },
   setup() {
     onMounted(() => {
-      setCurrentPageBreadcrumbs("Create Trip", []);
+      setCurrentPageBreadcrumbs("Approve trip request", []);
     });
 
     return {

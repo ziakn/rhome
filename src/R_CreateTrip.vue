@@ -53,19 +53,13 @@
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Have you been to {{ destination_country || 'the destination country' }} before in the last 12 months?</label><br>
-                    <el-select v-model="selectDestinationBefore" placeholder="Select..." name="destination_before">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
-                    </el-select>
+                    <label class="form-label">How many days have you been to {{ destination_country || 'the destination country' }} before in the last 12 months?</label><br>
+                    <input type="number" class="form-control form-control-solid" name="destination_before" v-model="destination_before"/>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Have you been in another country in the last 12 months?</label><br>
-                    <el-select v-model="selectOtherCountry" placeholder="Select..." name="other_country">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
-                    </el-select>
+                    <label class="form-label">How many days have you been in another country in the last 12 months?</label><br>
+                    <input type="number" class="form-control form-control-solid" name="other_country" v-model="other_country"/>
                 </div>
 
             </div>
@@ -152,6 +146,8 @@ export default defineComponent({
       company_country: "",
       destination_country: "",
       destination_region: "",
+      destination_before: "",
+      other_country: "",
       selectClientMeetings: "No",
       selectPlaceTasksPerformance: "No",
       selectCrossBorderCommute: "No",
@@ -173,8 +169,8 @@ export default defineComponent({
         "client_meetings": this.selectClientMeetings,
         "place_tasks_performance": this.selectPlaceTasksPerformance,
         "cross_border_commute": this.selectCrossBorderCommute,
-        "destination_before": this.selectDestinationBefore,
-        "other_country": this.selectOtherCountry
+        "destination_before": this.destination_before,
+        "other_country": this.other_country
       }).then((data) => {
         console.log(data);
         if ("error" in data) {

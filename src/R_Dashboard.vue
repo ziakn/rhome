@@ -102,7 +102,7 @@
                         </span>
                       </router-link>
 
-                      <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
+                      <a href="#" @click="deleteTrip(item.id)" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
                         <span class="svg-icon svg-icon-3">
                           <inline-svg src="media/icons/duotune/general/gen027.svg" />
                         </span>
@@ -129,8 +129,6 @@
       </div>
     </div>
   </div>
-
-
 
 
 
@@ -169,7 +167,16 @@ export default defineComponent({
     console.log(this.tripsData1);
   },
   methods: {
-    createTrip() {
+    deleteTrip(id_) {
+      var that = this;
+      useUserService.deleteTrip(id_).then((data) => {
+        for (var idx in that.tripsData1) {
+          if (that.tripsData1[idx]["id"] == id_) {
+            that.tripsData1.splice(idx, 1);
+            break;
+          }
+        }
+      });
       // this.router.push({ name: "create_trip" });
     }
   },

@@ -89,6 +89,18 @@
             </div>
 
             <div class="fv-row mb-10">
+              <label class="form-label"
+                >Are you in a sales role?</label
+              >
+              <br>
+
+              <el-select v-model="selectSalesRole" name="sales_role">
+                <el-option label="Yes" value="yes">Yes</el-option>
+                <el-option label="No" value="no">No</el-option>
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
               <label class="form-label">Countries where you own property</label>
               <input
                 type="text"
@@ -179,6 +191,7 @@ export default defineComponent({
       userService: null,
       selectSignatoryRights: null,
       selectLeadershipRole: null,
+      selectSalesRole: null,
       router: null,
       data: {},
       tagify: null,
@@ -213,9 +226,10 @@ export default defineComponent({
           this.profile_data[key] = val;
         }
       }
-      this.selectSignatoryRights=data["signatory_rights"]
-      this.selectLeadershipRole=data["leadership_role"]
-      this.comment=data["comment"]
+      this.selectSignatoryRights = data["signatory_rights"]
+      this.selectLeadershipRole = data["leadership_role"]
+      this.selectSalesRole = data["sales_role"]
+      this.comment = data["comment"]
       setCurrentPageBreadcrumbs(data["name"], ["Employee"]);
     });
     console.log(this.profile_data);

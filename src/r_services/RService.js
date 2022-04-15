@@ -98,6 +98,16 @@ class UserService {
     ).then(res => res.json());
   }
 
+  deleteTrip(id_) {
+    return fetch(
+      IP + '/trips/delete/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
   getTrips() {
     return fetch(
       IP + '/trips/getall',

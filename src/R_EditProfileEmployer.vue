@@ -82,11 +82,17 @@
                 multiple="multiple"
                 style="width: 100%"
               >
+                <el-option label="±1" value="±1">±1</el-option>
                 <el-option label="±2" value="±2">±2</el-option>
+                <el-option label="±3" value="±3">±3</el-option>
                 <el-option label="±4" value="±4">±4</el-option>
+                <el-option label="±5" value="±5">±5</el-option>
                 <el-option label="±6" value="±6">±6</el-option>
+                <el-option label="±7" value="±7">±7</el-option>
                 <el-option label="±8" value="±8">±8</el-option>
+                <el-option label="±9" value="±9">±9</el-option>
                 <el-option label="±10" value="±10">±10</el-option>
+                <el-option label="±11" value="±11">±10</el-option>
                 <el-option label="No preference" value="No preference"
                   >No preference</el-option
                 >
