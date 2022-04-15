@@ -327,7 +327,7 @@ export default defineComponent({
             .attr('y', y-10)
             .attr('width', 12)
             .attr('height', 12)
-            .attr("xlink:href", "rhome_Logo_Pin_red.png")
+            .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")
 
           // @ ts-expect-error "stop it."
           // .attr({

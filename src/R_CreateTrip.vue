@@ -20,11 +20,22 @@
 
                 <div class="fv-row mb-10">
                     <label class="form-label">Destination country</label>
-                    <input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>
+                    <!--<input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>-->
+
+                    <select
+                      class="form-control form-select form-control-solid"
+                      name="destination_country"
+                      data-control="select2"
+                      data-placeholder="Select country..."
+                      id="countryselect"
+                      v-model="destination_country"
+                    >
+                      <option></option>
+                    </select>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Destination region</label>
+                    <label class="form-label">Destination region or city</label>
                     <input type="text" class="form-control form-control-solid" name="destination_region" v-model="destination_region"/>
                 </div>
 
@@ -93,7 +104,7 @@
   </div>
 </template>
 
-<script lang="ts">
+<script>
 /* global $ */
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
@@ -101,8 +112,8 @@ import { getIllustrationsPath } from "@/core/helpers/assets";
 import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
-// import $ from 'jquery';
-// require('../public/daterangepicker.min.js');
+import $ from 'jquery';
+import select2 from 'select2';
 
 export default defineComponent({
   name: "create_trip",
@@ -113,6 +124,17 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    useUserService.getCountries().then((data) => {
+      var el = document.querySelector("#countryselect");
+      for (var i in data) {
+        var option = document.createElement("option");
+        option.text = data[i];
+        el.add(option);
+      }
+    });
+
+    $('#countryselect').select2();
+
     useUserService.getUserData().then((data) => {
       this.company_country = data["company_details"]["country"];
     });

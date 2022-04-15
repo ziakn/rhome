@@ -119,9 +119,9 @@
           <!--end::Table container-->
 
         <router-link to="/create_trip">
-        <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow" >
-          Create Trip
-        </button>
+          <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow mt-8 mb-4" >
+            Create Trip
+          </button>
         </router-link>
       </div>
     </div>

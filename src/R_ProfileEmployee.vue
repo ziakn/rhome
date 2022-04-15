@@ -93,6 +93,7 @@ export default defineComponent({
         if (
           key != "password" &&
           key != "comments" &&
+          key != "company_details" &&
           key != "id" &&
           key != "ts"
         ) {

@@ -214,6 +214,7 @@ export default defineComponent({
           key != "password" &&
           key != "comment" &&
           key != "id" &&
+          key != "company_details" &&
           key != "ts"
         ) {
           this.profile_data[key] = val;
