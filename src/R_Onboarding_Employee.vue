@@ -86,6 +86,7 @@
           <div class="mb-5">
             <!--begin::Step 1-->
             <div class="flex-column current" data-kt-stepper-element="content">
+              {{ company }}
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
@@ -179,6 +180,22 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label">Company you work for</label>
+                <Field
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="company"
+                  placeholder=""
+                  :value="company"
+                  id="company_input"
+                />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="company" />
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="fv-row mb-10">
+                <label class="form-label">Company you work for</label>
                 <select
                   class="form-control form-select form-control-solid"
                   name="company"
@@ -189,7 +206,7 @@
                 >
                   <option></option>
                 </select>
-              </div>
+              </div> -->
 
               <div class="fv-row mb-10">
                 <label class="form-label">Residency</label>
@@ -444,6 +461,7 @@ export default defineComponent({
     Field, 
     Form,
   },
+  props:['company'],
   data() {
     const step = ref(0);
     const schemas =[ yup.object({
@@ -453,6 +471,7 @@ export default defineComponent({
     yup.object({
       name: yup.string().required().label("Name"),
       residency: yup.string().required().label("Country of residency"),
+      company: yup.string().required().label("Company"),
       // nationality:yup.string().required().label("Nationality"),
       role: yup.string().required().label("Role in the company")
 
@@ -473,6 +492,7 @@ export default defineComponent({
       currentSchema,
       prev_step,
       next_step,
+      // disabled_input:false,
       comment: "",
       userService: null,
       selectSignatoryRights: null,
@@ -502,7 +522,9 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
-    
+    if(this.company){
+      document.getElementById("company_input").disabled = true;
+    }
       PasswordMeterComponent.bootstrap();
     this.userService.getCompanies().then((data) => {
       console.log(data);

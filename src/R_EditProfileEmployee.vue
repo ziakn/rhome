@@ -17,6 +17,17 @@
 
             <div class="fv-row mb-10">
               <label class="form-label">Company you work for</label>
+              <input
+                type="text"
+                class="form-control form-control-solid"
+                name="company"
+                placeholder=""
+                :value="profile_data.company"
+                disabled
+              />
+            </div>
+            <!-- <div class="fv-row mb-10">
+              <label class="form-label">Company you work for</label>
               <select
                 class="form-control form-select form-control-solid"
                 name="company"
@@ -25,7 +36,7 @@
               >
                 <option></option>
               </select>
-            </div>
+            </div> -->
 
             <div class="fv-row mb-10">
               <label class="form-label">Residency</label>
@@ -64,7 +75,7 @@
               <label class="form-label"
                 >Do you have signatory rights within your company?</label
               >
-              <br>
+              <br />
 
               <el-select
                 v-model="selectSignatoryRights"
@@ -80,7 +91,7 @@
               <label class="form-label"
                 >Are you in a leadership role? (e.g. Managing Director)</label
               >
-              <br>
+              <br />
 
               <el-select v-model="selectLeadershipRole" name="leadership_role">
                 <el-option label="Yes" value="yes">Yes</el-option>
@@ -164,7 +175,7 @@ import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
 import Tagify from "@yaireo/tagify";
 import $ from "jquery";
-import select2 from "select2";
+// import select2 from "select2";
 // import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 
 export default defineComponent({
@@ -219,21 +230,21 @@ export default defineComponent({
       setCurrentPageBreadcrumbs(data["name"], ["Employee"]);
     });
     console.log(this.profile_data);
-    var selected=0
-    this.userService.getCompanies().then((data) => {
-      console.log(data);
-      var el = document.querySelector("#companyselect");
-      for (var i in data) {
-        var option = document.createElement("option");
-        option.text = data[i];
-        el.add(option);
-        if (data[i] == this.profile_data["company"]){
-          selected=data[i];
-        }
-        $("#companyselect").val(selected).change();
-      }
-    });
-    $("#companyselect").select2();
+    // var selected=0
+    // this.userService.getCompanies().then((data) => {
+    //   console.log(data);
+    //   var el = document.querySelector("#companyselect");
+    //   for (var i in data) {
+    //     var option = document.createElement("option");
+    //     option.text = data[i];
+    //     el.add(option);
+    //     if (data[i] == this.profile_data["company"]){
+    //       selected=data[i];
+    //     }
+    //     $("#companyselect").val(selected).change();
+    //   }
+    // });
+    // $("#companyselect").select2();
 
     var inputElm = document.querySelector("#tagsinput");
     this.tagify = new Tagify(inputElm);

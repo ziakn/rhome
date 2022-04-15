@@ -261,6 +261,18 @@ class UserService {
       .then((res) => res.json());
   }
 
+  inviteEmployee(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/companies/invite_employee", requestOptions)
+      .then((res) => res.json());
+  }
+
   // ----
 
   getColorsCookie() {

@@ -18,6 +18,13 @@
 
     <!--begin::Menu item-->
     <div class="menu-item px-3">
+      <router-link to="/invite_employee" class="menu-link px-3">
+        Send Invite
+      </router-link>
+    </div>
+    <!--end::Menu item-->
+    <!--begin::Menu item-->
+    <div class="menu-item px-3">
       <a href="#" class="menu-link px-3"> New Ticket </a>
     </div>
     <!--end::Menu item-->
