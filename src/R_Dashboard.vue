@@ -47,10 +47,6 @@
           <span>You support remote work - we think this is awesome.</span>
         </p>
       </div>
-
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
-      </div>
     </div>
   </div>
 
@@ -72,6 +68,7 @@
                   <th class="min-w-150px text-start">Destination</th>
                   <th class="min-w-140px">Start date</th>
                   <th class="min-w-120px">End date</th>
+                  <th class="min-w-140px">Status</th>
                   <th class="min-w-100px text-end">Actions</th>
                 </tr>
               </thead>
@@ -93,6 +90,10 @@
 
                     <td>
                       {{ item.end_date }}
+                    </td>
+
+                    <td>
+                      {{ item.status }}
                     </td>
 
                     <td class="text-end">
@@ -118,14 +119,10 @@
           <!--end::Table container-->
 
         <router-link to="/create_trip">
-        <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4" >
+        <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow" >
           Create Trip
         </button>
         </router-link>
-      </div>
-
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
       </div>
     </div>
   </div>

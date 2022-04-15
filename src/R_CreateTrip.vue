@@ -89,9 +89,6 @@
 
       </div>
 
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
-      </div>
     </div>
   </div>
 </template>
