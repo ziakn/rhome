@@ -290,6 +290,21 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label"
+                  >Are you in a sales role?</label
+                ><br>
+
+                <el-select
+                  v-model="selectSalesRole"
+                  placeholder="Select..."
+                  name="sales_role"
+                >
+                  <el-option label="Yes" value="yes">Yes</el-option>
+                  <el-option label="No" value="no">No</el-option>
+                </el-select>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label"
                   >Countries where you own property</label
                 >
                 <input
@@ -497,6 +512,7 @@ export default defineComponent({
       userService: null,
       selectSignatoryRights: null,
       selectLeadershipRole: null,
+      selectSalesRole: null,
       stepper: null,
       router: null,
       tableHeader: [

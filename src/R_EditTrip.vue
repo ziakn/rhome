@@ -20,7 +20,16 @@
 
                 <div class="fv-row mb-10">
                     <label class="form-label">Destination country</label>
-                    <input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>
+                    <select
+                      class="form-control form-select form-control-solid"
+                      name="destination_country"
+                      data-control="select2"
+                      data-placeholder="Select country..."
+                      id="countryselect"
+                      v-model="destination_country"
+                    >
+                      <option></option>
+                    </select>
                 </div>
 
                 <div class="fv-row mb-10">
@@ -53,19 +62,12 @@
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Have you been to {{ destination_country || 'the destination country' }} before in the last 12 months?</label><br>
-                    <el-select v-model="selectDestinationBefore" placeholder="Select..." name="destination_before">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
-                    </el-select>
+                    <label class="form-label">How many days have you been to {{ destination_country || 'the destination country' }} before in the last 12 months?</label><br>
+                    <input type="number" class="form-control form-control-solid" name="destination_before" v-model="destination_before"/>
                 </div>
-
                 <div class="fv-row mb-10">
-                    <label class="form-label">Have you been in another country in the last 12 months?</label><br>
-                    <el-select v-model="selectOtherCountry" placeholder="Select..." name="other_country">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
-                    </el-select>
+                    <label class="form-label">How many days have you been in another country in the last 12 months?</label><br>
+                    <input type="number" class="form-control form-control-solid" name="other_country" v-model="other_country"/>
                 </div>
 
             </div>
@@ -94,15 +96,11 @@
         <!--end::Form-->
 
       </div>
-
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
-      </div>
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
@@ -110,6 +108,7 @@ import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 // import $ from 'jquery';
+// import select2 from 'select2';
 
 export default defineComponent({
   name: "create_trip",
@@ -120,6 +119,8 @@ export default defineComponent({
       company_country: "",
       destination_country: "",
       destination_region: "",
+      destination_before: "",
+      other_country: "",
       selectClientMeetings: "No",
       selectPlaceTasksPerformance: "No",
       selectCrossBorderCommute: "No",
@@ -141,15 +142,28 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    useUserService.getCountries().then((data) => {
+      var el = document.querySelector("#countryselect");
+      for (var i in data) {
+        var option = document.createElement("option");
+        option.text = data[i];
+        el.add(option);
+      }
+    });
+
     useUserService.getTrip(this.id_).then((data) => {
+      // @ts-expect-error "stop it."
+      $('#countryselect').select2(); // eslint-disable-line
+      $("#countryselect").val(data["destination_country"]).change(); // eslint-disable-line
+
       this.company_country = data["company_country"];
       this.destination_country = data["destination_country"];
       this.destination_region = data["destination_region"];
       this.selectClientMeetings = data["client_meetings"];
       this.selectPlaceTasksPerformance = data["place_tasks_performance"];
       this.selectCrossBorderCommute = data["cross_border_commute"];
-      this.selectDestinationBefore = data["destination_before"];
-      this.selectOtherCountry = data["other_country"];
+      this.destination_before = data["destination_before"];
+      this.other_country = data["other_country"];
 
       var end = Date.parse(data["end_date"]);
       var start = Date.parse(data["start_date"]);
@@ -199,8 +213,8 @@ export default defineComponent({
         "client_meetings": this.selectClientMeetings,
         "place_tasks_performance": this.selectPlaceTasksPerformance,
         "cross_border_commute": this.selectCrossBorderCommute,
-        "destination_before": this.selectDestinationBefore,
-        "other_country": this.selectOtherCountry
+        "destination_before": this.destination_before,
+        "other_country": this.other_country,
       }).then((data) => {
         console.log(data);
         if ("error" in data) {

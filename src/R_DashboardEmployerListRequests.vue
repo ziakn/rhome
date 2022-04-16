@@ -37,6 +37,8 @@
             <table
               class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
             >
+
+
               <!--begin::Table head-->
               <thead>
                 <tr class="fw-bolder text-muted">
@@ -57,6 +59,15 @@
 
               <!--begin::Table body-->
               <tbody>
+
+                  <tr v-if="this.loading" style="position: relative; height:50px;">
+                    <div style="position: absolute; left:50%">
+                      <div class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                      </div>
+                    </div>
+                  </tr>
+
                 <template v-for="(item, index) in this.tableData1" :key="index">
                   <tr>
                     <td>
@@ -141,9 +152,6 @@
 
       </div>
 
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
-      </div>
     </div>
   </div>
 </template>
@@ -165,11 +173,13 @@ export default defineComponent({
   mounted() {
     useUserService.getAllRequests().then((data) => {
       console.log(data);
+      this.loading = false;
       this.tableData1 = data;
     });
   },
   data() {
     return {
+      loading: true,
       checkedRows: [],
       tableData1: [],
     }

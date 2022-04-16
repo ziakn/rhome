@@ -47,10 +47,6 @@
           <span>You support remote work - we think this is awesome.</span>
         </p>
       </div>
-
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
-      </div>
     </div>
   </div>
 
@@ -72,6 +68,7 @@
                   <th class="min-w-150px text-start">Destination</th>
                   <th class="min-w-140px">Start date</th>
                   <th class="min-w-120px">End date</th>
+                  <th class="min-w-140px">Status</th>
                   <th class="min-w-100px text-end">Actions</th>
                 </tr>
               </thead>
@@ -95,6 +92,10 @@
                       {{ item.end_date }}
                     </td>
 
+                    <td>
+                      {{ item.status }}
+                    </td>
+
                     <td class="text-end">
                       <router-link :to="'/edit_trip/' + item.id" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
                         <span class="svg-icon svg-icon-3">
@@ -102,7 +103,7 @@
                         </span>
                       </router-link>
 
-                      <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
+                      <a href="#" @click="deleteTrip(item.id)" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
                         <span class="svg-icon svg-icon-3">
                           <inline-svg src="media/icons/duotune/general/gen027.svg" />
                         </span>
@@ -118,19 +119,13 @@
           <!--end::Table container-->
 
         <router-link to="/create_trip">
-        <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4" >
-          Create Trip
-        </button>
+          <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow mt-8 mb-4" >
+            Create Trip
+          </button>
         </router-link>
-      </div>
-
-      <div class="text-center px-5">
-        <img src="/media/illustrations/dozzy-1/10.png" alt="" class="mw-100 mh-300px" />
       </div>
     </div>
   </div>
-
-
 
 
 
@@ -169,7 +164,16 @@ export default defineComponent({
     console.log(this.tripsData1);
   },
   methods: {
-    createTrip() {
+    deleteTrip(id_) {
+      var that = this;
+      useUserService.deleteTrip(id_).then((data) => {
+        for (var idx in that.tripsData1) {
+          if (that.tripsData1[idx]["id"] == id_) {
+            that.tripsData1.splice(idx, 1);
+            break;
+          }
+        }
+      });
       // this.router.push({ name: "create_trip" });
     }
   },

@@ -53,6 +53,12 @@ const routes: Array<RouteRecordRaw> = [
         props: true
       },
       {
+        path: '/trip/:id_',
+        name: 'trip',
+        component: () => import("@/R_Trip.vue"),
+        props: true
+      },
+      {
         path: '/approve_request/:id_',
         name: 'approve_request',
         component: () => import("@/R_ApproveRequest.vue"),
