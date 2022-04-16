@@ -140,7 +140,7 @@ export default defineComponent({
           console.log(coord);
           svg.append('svg:image')
             .attr('x', x-6)
-            .attr('y', y-10)
+            .attr('y', y-11)
             .attr('width', 12)
             .attr('height', 12)
             .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")

@@ -194,6 +194,19 @@
               </div>
 
               <div class="fv-row mb-10">
+                <label class="form-label">Country the company is registered in *</label>
+                <select
+                  class="form-control form-select form-control-solid"
+                  name="country"
+                  data-control="select2"
+                  data-placeholder="Select country..."
+                  id="countryselect2"
+                >
+                  <option></option>
+                </select>
+              </div>
+
+              <div class="fv-row mb-10">
                 <label class="form-label">Legal Company Address *</label>
                 <Field
                   type="text"
@@ -209,7 +222,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Industry</label>
+                <label class="form-label">Industry *</label>
                 <Field
                   type="text"
                   class="form-control form-control-solid"
@@ -224,7 +237,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Number of Employees</label>
+                <label class="form-label">Number of Employees *</label>
                 <Field
                   type="number"
                   class="form-control form-control-solid"
@@ -266,7 +279,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Disallowed countries</label>
+                <label class="form-label">Countries employees are not allowed to work from</label>
 
                 <select
                   class="form-control form-select form-control-solid"
@@ -307,7 +320,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Allowed coming home span</label>
+                <label class="form-label">Allowed coming home span (e.g. max. 24 hours to return to office)</label>
                 <Field
                   type="number"
                   class="form-control form-control-solid"
@@ -320,6 +333,19 @@
                     <ErrorMessage name="alloed_coming_home_span" />
                   </div>
                 </div>
+              </div>
+
+              <div class="d-flex flex-column mb-8 mt-5">
+                <label class="fs-6 fw-bold mb-2"
+                  >Any other rules?</label
+                >
+                <el-input
+                  v-model="other_rules"
+                  type="textarea"
+                  rows="5"
+                  name="other_rules"
+                  placeholder="Write your text here..."
+                />
               </div>
             </div>
 
@@ -364,15 +390,13 @@
                 <label class="fs-6 fw-bold mb-2"
                   >Anything else we should know?</label
                 >
-                <el-form-item>
-                  <el-input
-                    v-model="comment"
-                    type="textarea"
-                    rows="5"
-                    name="comment"
-                    placeholder="Write your text here..."
-                  />
-                </el-form-item>
+                <el-input
+                  v-model="comment"
+                  type="textarea"
+                  rows="5"
+                  name="comment"
+                  placeholder="Write your text here..."
+                />
               </div>
               <!--end::Input group-->
             </div>
@@ -495,6 +519,7 @@ export default defineComponent({
       countries: [],
       userService: null,
       comment: "",
+      other_rules: "",
       selectValCountries: null,
       selectValTimezones: null,
       stepper: null,
@@ -525,10 +550,15 @@ export default defineComponent({
 
       this.userService.getCountries().then((data) => {
         var el = document.querySelector("#countryselect");
+        var el2 = document.querySelector("#countryselect2");
         for (var i in data) {
           var option = document.createElement("option");
           option.text = data[i];
           el.add(option);
+
+          var option2 = document.createElement("option");
+          option2.text = data[i];
+          el2.add(option2);
         }
       });
 
@@ -537,6 +567,7 @@ export default defineComponent({
       // });
 
       $('#countryselect').select2();
+      $('#countryselect2').select2();
 
       PasswordMeterComponent.bootstrap();
       var element = document.querySelector("#kt_stepper_example_basic");
@@ -565,6 +596,8 @@ export default defineComponent({
               that.data[pair[0]] = that.selectValTimezones;
             } else if (pair[0] == "comment") {
               that.data["comment"] = that.comment;
+            } else if (pair[0] == "other_rules") {
+              that.data["other_rules"] = that.other_rules;
             } else {
               that.data[pair[0]] = pair[1];
             }
@@ -581,6 +614,12 @@ export default defineComponent({
               foundSelect2 = true;
             }
           }
+
+          if (!("disallowed_countries" in that.data)) {
+            that.data["disallowed_countries"] = [];
+            that.tableData1.push({"key": "Disallowed Countries", "value": []});
+          }
+
           console.log(that.data);
           console.log(that.tableData1);
         }
