@@ -37,6 +37,11 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/R_DashboardEmployerListRequests.vue"),
       },
       {
+        path: "/invite_employee",
+        name: "invite_employee",
+        component: () => import("@/R_InviteEmployee.vue"),
+      },
+      {
         path: "/create_trip",
         name: "create_trip",
         component: () => import("@/R_CreateTrip.vue"),
@@ -82,6 +87,13 @@ const routes: Array<RouteRecordRaw> = [
         name: "onboarding_employee",
         component: () =>
           import("@/R_Onboarding_Employee.vue"),
+      },
+      {
+        path: "/onboarding_employee/:company",
+        name: "onboarding_employee_2",
+        component: () =>
+          import("@/R_Onboarding_Employee.vue"),
+          props: true
       },
     ],
   },
