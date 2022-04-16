@@ -139,11 +139,11 @@
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
-    <!--<div class="menu-item px-5">
-      <router-link to="/pages/profile/overview" class="menu-link px-5">
-        My Statements
+    <div v-if="this.userData['type'] == 'company'" class="menu-item px-5 my-1">
+      <router-link to="/invite_employee" class="menu-link px-5">
+        Invite Employee
       </router-link>
-    </div>-->
+    </div>
     <!--end::Menu item-->
 
     <!--begin::Menu separator-->

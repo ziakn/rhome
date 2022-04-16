@@ -22,7 +22,7 @@
             <inline-svg src="media/icons/duotune/general/gen025.svg" />
           </span>
         </div>
-        <KTQuickLinksMenu></KTQuickLinksMenu>
+        <!--<KTQuickLinksMenu></KTQuickLinksMenu>-->
         <!--end::Menu-->
       </div>
       <!--end::Quick links-->
@@ -59,14 +59,14 @@
 import { defineComponent } from "vue";
 import KTSearch from "@/layout/header/partials/Search.vue";
 import KTNotificationsMenu from "@/layout/header/partials/NotificationsMenu.vue";
-import KTQuickLinksMenu from "@/layout/header/partials/QuickLinksMenu.vue";
+// import KTQuickLinksMenu from "@/layout/header/partials/QuickLinksMenu.vue";
 import KTUserMenu from "@/layout/header/partials/UserMenu.vue";
 
 export default defineComponent({
   name: "topbar",
   components: {
     //KTNotificationsMenu,
-    KTQuickLinksMenu,
+    //KTQuickLinksMenu,
     KTUserMenu,
     //KTSearch,
   },

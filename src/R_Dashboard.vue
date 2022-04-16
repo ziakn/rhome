@@ -50,11 +50,52 @@
     </div>
   </div>
 
+<div class="modal fade" tabindex="-1" id="kt_modal_1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Invite your company</h5>
+                <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="svg-icon svg-icon-2x"></span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="fv-row mb-10">
+                    <label class="form-label">Enter the E-Mail address of your HR manager or general manager.</label><br>
+                    <input v-model="invite_mail" type="email" class="form-control form-control-solid" placeholder="E-Mail address"/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button @click="send_invite" type="button" class="btn btn-primary">Send Invite</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
   <div v-if="!this.isEmployer" class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
         <h2 class="fs-2x fw-bolder mb-10">Welcome rhome!</h2>
 
+        <div v-if="company_missing" class="alert alert-dismissible bg-light-danger border border-danger border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
+            <span class="svg-icon svg-icon-2hx svg-icon-danger me-4 mb-5 mb-sm-0">
+                <inline-svg src="media/icons/duotune/general/gen048.svg" />
+            </span>
+            <div class="d-flex flex-column pe-0 pe-sm-10">
+                <span>
+                    Note: Your company does not exist in our database.
+                    <button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
+                      data-bs-toggle="modal" data-bs-target="#kt_modal_1"
+                    >
+                      Invite them!
+                    </button>
+                </span>
+            </div>
+            <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
+                <i class="bi bi-x fs-1 text-danger"></i>
+            </button>
+        </div>
 
           <!--begin::Table container-->
           <div class="table-responsive" v-if="this.tripsData1.length > 0" style="max-width: 700px; margin: 0 auto">
@@ -127,15 +168,15 @@
     </div>
   </div>
 
-
-
 </template>
 
-<script lang="ts">
+<script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
+import * as bootstrap from "bootstrap";
+import Swal from "sweetalert2/dist/sweetalert2.min.js";
 
 export default defineComponent({
   name: "getting-started",
@@ -145,12 +186,18 @@ export default defineComponent({
       tableData1: [],
       tableData2: [],
       tripsData1: [],
+      company_missing: false,
+      invite_mail: "",
+      modal: null,
     }
   },
   mounted() {
+    this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
     useUserService.getUserData().then((data) => {
+      console.log(data);
       that.isEmployer = data["type"] == "company";
+      this.company_missing = data["company_details"] == null;
     });
     useUserService.getAllEmployees().then((data) => {
       that.tableData1 = data;
@@ -164,6 +211,21 @@ export default defineComponent({
     console.log(this.tripsData1);
   },
   methods: {
+    send_invite() {
+      this.modal.hide();
+      useUserService.sendInvite({"email": this.invite_mail}).then((data) => {
+        Swal.fire({
+          text: "Successfully invited your employer!",
+          icon: "success",
+          buttonsStyling: false,
+          confirmButtonText: "Ok, got it!",
+          customClass: {
+            confirmButton: "btn fw-bold btn-light-primary",
+          },
+        });
+        this.company_missing = false;
+      });
+    },
     deleteTrip(id_) {
       var that = this;
       useUserService.deleteTrip(id_).then((data) => {

@@ -1,7 +1,12 @@
 <template>
   <div class="card">
+
+    <router-link to="/invite_employee" class="btn btn-primary shadow mx-5 my-5" style="position: absolute;right:5px">
+      Invite employee
+    </router-link>
+
     <div class="card-body p-0">
-      <div class="card-px text-center py-20 my-10">
+      <div class="card-px text-center pt-20 mt-10">
 
 <!--begin::Header-->
     <div class="card-header border-0 pt-5">
@@ -142,19 +147,25 @@
   </template>
 </Datatable>-->
 
-
       </div>
+
+
+      <div class="d-flex flex-column flex-row-fluid">
+        <svg id="mapviz"></svg>
+      </div>
+
 
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import Dropdown2 from "@/components/dropdown/Dropdown2.vue";
 import useUserService from "@/r_services/RService.js";
+import * as d3 from "d3";
 // import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 
 export default defineComponent({
@@ -167,6 +178,80 @@ export default defineComponent({
     useUserService.getAllEmployees().then((data) => {
       console.log(data);
       this.tableData1 = data;
+    });
+
+    const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = +svg.attr("height");
+    const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
+
+    useUserService.getAllRequests().then((data) => {
+      console.log(data);
+      var countries = [];
+      data.forEach((item) => {
+        countries.push(item["destination_country"]);
+      });
+      var company_country = data[0]["company_details"]["country"];
+      countries.push(company_country);
+
+      console.log(countries);
+
+      var that = this;
+      d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
+        let topo = loadData; // eslint-disable-line
+        var marker_coords = [];
+        svg.append("g")
+          .selectAll("path")
+          .data(topo.features)
+          .join("path")
+          .attr("d", d3.geoPath().projection(projection))
+          .attr("fill", function (d) {
+            for (var country of countries) {
+              console.log(d.properties["name"], country);
+              if (d.properties["name"] == country) {
+                var xsum = 0;
+                var ysum = 0;
+                var n = 0;
+                var coords = [];
+                if (d.geometry.type == "Polygon") {
+                  coords = d.geometry.coordinates[0];
+                } else {
+                  coords = d.geometry.coordinates[0][0];
+                }
+                for (var tuple_idx in coords) {
+                  var tuple = coords[tuple_idx];
+                  xsum += tuple[0];
+                  ysum += tuple[1];
+                  n += 1;
+                }
+                var x = projection([xsum / n, ysum / n])[0]; // eslint-disable-line
+                var y = projection([xsum / n, ysum / n])[1] - 1; // eslint-disable-line
+                // @ts-expect-error "stop it."
+                marker_coords.push([x, y]); // eslint-disable-line
+                console.log(x);
+                console.log(y);
+                if (country == company_country) {
+                  return "#50CD89";
+                }
+                return "#2378ae";
+              }
+            }
+            return "#eef1fc";
+          })
+          .attr('stroke', '#2378ae')
+          .attr('stroke-width', '0.1');
+
+        for (var idx in marker_coords) {
+          var coord = marker_coords[idx];
+          var x = coord[0];
+          var y = coord[1];
+          console.log(coord);
+          svg.append('svg:image')
+            .attr('x', x-6)
+            .attr('y', y-11)
+            .attr('width', 12)
+            .attr('height', 12)
+            .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")
+        }
+      });
     });
   },
   data() {

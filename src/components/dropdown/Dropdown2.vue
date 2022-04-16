@@ -19,63 +19,8 @@
     <!--begin::Menu item-->
     <div class="menu-item px-3">
       <router-link to="/invite_employee" class="menu-link px-3">
-        Send Invite
+        Invite employee
       </router-link>
-    </div>
-    <!--end::Menu item-->
-    <!--begin::Menu item-->
-    <div class="menu-item px-3">
-      <a href="#" class="menu-link px-3"> New Ticket </a>
-    </div>
-    <!--end::Menu item-->
-
-    <!--begin::Menu item-->
-    <div class="menu-item px-3">
-      <a href="#" class="menu-link px-3"> New Customer </a>
-    </div>
-    <!--end::Menu item-->
-
-    <!--begin::Menu item-->
-    <div
-      class="menu-item px-3"
-      data-kt-menu-trigger="hover"
-      data-kt-menu-placement="right-start"
-      data-kt-menu-flip="left-start, top"
-    >
-      <!--begin::Menu item-->
-      <a href="#" class="menu-link px-3">
-        <span class="menu-title">New Group</span>
-        <span class="menu-arrow"></span>
-      </a>
-      <!--end::Menu item-->
-
-      <!--begin::Menu sub-->
-      <div class="menu-sub menu-sub-dropdown w-175px py-4">
-        <!--begin::Menu item-->
-        <div class="menu-item px-3">
-          <a href="#" class="menu-link px-3"> Admin Group </a>
-        </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
-        <div class="menu-item px-3">
-          <a href="#" class="menu-link px-3"> Staff Group </a>
-        </div>
-        <!--end::Menu item-->
-
-        <!--begin::Menu item-->
-        <div class="menu-item px-3">
-          <a href="#" class="menu-link px-3"> Member Group </a>
-        </div>
-        <!--end::Menu item-->
-      </div>
-      <!--end::Menu sub-->
-    </div>
-    <!--end::Menu item-->
-
-    <!--begin::Menu item-->
-    <div class="menu-item px-3">
-      <a href="#" class="menu-link px-3"> New Contact </a>
     </div>
     <!--end::Menu item-->
 
@@ -86,7 +31,7 @@
     <!--begin::Menu item-->
     <div class="menu-item px-3">
       <div class="menu-content px-3 py-3">
-        <a class="btn btn-primary btn-sm px-4" href="#"> Generate Reports </a>
+        <a class="btn btn-primary btn-sm px-4" href="#"> Delete selected employees </a>
       </div>
     </div>
     <!--end::Menu item-->

@@ -136,7 +136,7 @@
                         </span>
                       </a>-->
                       <router-link :to="'/approve_request/' + item.id" class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">
-                        Approve
+                        More
                       </router-link>
                     </td>
                   </tr>

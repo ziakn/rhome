@@ -69,6 +69,14 @@
         }
     }
 
+    &.form-check-secondary {
+        .form-check-input {
+            &:checked {
+                background-color: $secondary;
+            }
+        }
+    }
+
     // Danger state
     &.form-check-danger {
         .form-check-input {

@@ -1,6 +1,17 @@
 <template>
   <div class="card">
     <div class="card-body p-0">
+
+      <div class="card-px text-center pt-5 mt-10">
+        <div style="display:inline-block;text-align:left">
+            Invite an employee of your organization to join rhome.<br>
+            After a successful signup, the employee will show up in the 
+          <router-link to="/list_employees" class="link-primary fw-bolder">
+            general list of employees
+          </router-link>.
+        </div>
+      </div>
+
       <div class="card-px text-center py-20 my-10">
         <div style="display: inline-block; text-align: left">
           <form action="" method="post" id="SendInvite">
@@ -41,13 +52,6 @@
         </div>
       </div>
 
-      <div class="text-center px-5">
-        <img
-          src="/media/illustrations/dozzy-1/10.png"
-          alt=""
-          class="mw-100 mh-300px"
-        />
-      </div>
     </div>
   </div>
 </template>
@@ -97,7 +101,7 @@ export default defineComponent({
           console.log(pair[0] + ': ' + pair[1]);
           that.data[pair[0]] = pair[1];
         }
-        that.data['company_name']=that.company_name;
+        that.data['company_name'] = that.company_name;
         console.log(that.data);
         this.userService.inviteEmployee(this.data).then((resp) => {
         if ("error" in resp) {

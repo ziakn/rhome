@@ -86,7 +86,14 @@
           <div class="mb-5">
             <!--begin::Step 1-->
             <div class="flex-column current" data-kt-stepper-element="content">
-              {{ company }}
+
+              <span v-if="company" class="d-inline-block position-relative mb-10">
+                <span class="d-inline-block mb-1 fs-2 fw-bolder">
+                  {{ company }}
+                </span>
+                <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
+              </span>
+
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
@@ -383,15 +390,13 @@
                 <label class="fs-6 fw-bold mb-2"
                   >Anything else we should know?</label
                 >
-                <el-form-item>
-                  <el-input
-                    v-model="comment"
-                    type="textarea"
-                    rows="5"
-                    name="comment"
-                    placeholder="Write your text here..."
-                  />
-                </el-form-item>
+                <el-input
+                  v-model="comment"
+                  type="textarea"
+                  rows="5"
+                  name="comment"
+                  placeholder="Write your text here..."
+                />
               </div>
               <!--end::Input group-->
             </div>
@@ -541,7 +546,7 @@ export default defineComponent({
     if(this.company){
       document.getElementById("company_input").disabled = true;
     }
-      PasswordMeterComponent.bootstrap();
+    PasswordMeterComponent.bootstrap();
     this.userService.getCompanies().then((data) => {
       console.log(data);
       var el = document.querySelector("#companyselect");
@@ -554,56 +559,58 @@ export default defineComponent({
     $('#companyselect').select2();
     //select2(document.querySelector('#companyselect'));
 
-      var inputElm = document.querySelector("#tagsinput");
-      var tagify = new Tagify(inputElm);
+    var inputElm = document.querySelector("#tagsinput");
+    var tagify = new Tagify(inputElm);
 
-      var inputElm2 = document.querySelector("#tagsinput2");
-      var tagify2 = new Tagify(inputElm2);
+    var inputElm2 = document.querySelector("#tagsinput2");
+    var tagify2 = new Tagify(inputElm2);
 
-      var inputElm3 = document.querySelector("#tagsinput3");
-      var tagify3 = new Tagify(inputElm3);
+    var inputElm3 = document.querySelector("#tagsinput3");
+    var tagify3 = new Tagify(inputElm3);
 
-      var element = document.querySelector("#kt_stepper_example_basic");
-      // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
-      this.stepper = new StepperComponent(element, defaultStepperOptions);
-      var that = this;
-      this.stepper.on("kt.stepper.next", function (stepper_) {
-        that.stepper.goNext();
-        if (that.stepper.currentStepIndex == 3) {
-          // Save on remote
-          // var el = document.querySelector("#kt_stepper_example_basic_form");
-          console.log(document.forms[0]);
-          const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
-          // that.tableData1 = [];
-          that.tableData1.length = 0;
-          that.data.length = 0;
-          for (var pair of formData.entries()) {
-            console.log(pair[0] + ': ' + pair[1]);
+    var element = document.querySelector("#kt_stepper_example_basic");
+    // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
+    this.stepper = new StepperComponent(element, defaultStepperOptions);
+    var that = this;
+    this.stepper.on("kt.stepper.next", function (stepper_) {
+      that.stepper.goNext();
+      if (that.stepper.currentStepIndex == 3) {
+        // Save on remote
+        // var el = document.querySelector("#kt_stepper_example_basic_form");
+        console.log(document.forms[0]);
+        const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
+        // that.tableData1 = [];
+        that.tableData1.length = 0;
+        that.data.length = 0;
+        for (var pair of formData.entries()) {
+          console.log(pair[0] + ': ' + pair[1]);
 
-            if (pair[0] == "nationality") {
-              that.data[pair[0]] = tagify.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "countries_home_owner") {
-              that.data[pair[0]] = tagify2.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "countries_close_bonds") {
-              that.data[pair[0]] = tagify3.value.map((tag) => tag["value"]);
-            } else if (pair[0] == "comment") {
-              that.data[pair[0]] = that.comment;
-            } else {
-              that.data[pair[0]] = pair[1];
-            }
-
-            console.log(that.data[pair[0]]);
-            if (pair[0] != "password" && pair[0] != "comment") {
-              that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-            }
+          if (pair[0] == "nationality") {
+            that.data[pair[0]] = tagify.value.map((tag) => tag["value"]);
+          } else if (pair[0] == "countries_home_owner") {
+            that.data[pair[0]] = tagify2.value.map((tag) => tag["value"]);
+          } else if (pair[0] == "countries_close_bonds") {
+            that.data[pair[0]] = tagify3.value.map((tag) => tag["value"]);
+          } else if (pair[0] == "comment") {
+            that.data[pair[0]] = that.comment;
+          } else {
+            that.data[pair[0]] = pair[1];
           }
-          console.log(that.data);
-          console.log(that.tableData1);
+
+          console.log(that.data[pair[0]]);
+          if (pair[0] != "password" && pair[0] != "comment") {
+            that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+          }
         }
-      });
-      this.stepper.on("kt.stepper.previous", function (stepper_) {
-        that.stepper.goPrev();
-      });
+        that.data["company"] = that.company;
+        that.tableData1.push({"key": "Company", "value": that.company});
+        console.log(that.data);
+        console.log(that.tableData1);
+      }
+    });
+    this.stepper.on("kt.stepper.previous", function (stepper_) {
+      that.stepper.goPrev();
+    });
   },
   methods: {
     submit() {

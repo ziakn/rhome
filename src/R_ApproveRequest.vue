@@ -3,10 +3,18 @@
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
         <!--begin::Header-->
-        <div class="card-header border-0 pt-5">
-          <h3 class="card-title align-items-start flex-column">
+        <div class="card-header border-0 pt-5" style="min-height:30px">
+
+            <span class="d-inline-block position-relative ms-0">
+                <span class="d-inline-block mb-1 fs-2 fw-bolder">
+                    Trip Request
+                </span>
+                <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
+            </span>
+
+          <!--<h3 class="card-title align-items-start flex-column">
             <span class="card-label fw-bolder fs-3 mb-1">Trip request</span>
-          </h3>
+          </h3>-->
         </div>
         <!--end::Header-->
 
@@ -98,7 +106,26 @@
 
             <br /><br />
             <h3>Assessment</h3>
-            <p><b>Internal policy</b></p>
+            <p style="position:relative" class="mt-6">
+                <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                    <a class=""
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                      tabindex="0"
+                      data-bs-trigger="focus"
+                      title="More on the assessment"
+                      data-bs-content="This section verifies that the destination fulfills internal policy rules. In general, having multiple nationalities is an orange case. Having signatory rights, a leadership position or a sales role is always a red case that has to be assessed in-depth. Further, it is checked whether the country is allowed in case the company does not allow certain destinations."
+                    >
+                      More
+                    </a>
+                    <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
+                      data-bs-content="CONTENT"
+                    >
+                      More
+                    </button>-->
+                </span>
+                <b>Internal policy</b>
+            </p>
             <!--begin::Table container-->
             <div class="table-responsive">
               <!--begin::Table-->
@@ -125,7 +152,26 @@
             </div>
             <!--end::Table container-->
 
-            <p><b>Compliance risks</b></p>
+            <p style="position:relative" class="mt-6">
+                <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                    <a class=""
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                      tabindex="0"
+                      data-bs-trigger="focus"
+                      title="More on the assessment"
+                      data-bs-content="This section verifies that the destination fulfills compliance rules. Firstly, not having the destination country in our database is a red case that requires manual review. Secondly, having client meetings and tasks in the destination countries is a potential issue."
+                    >
+                      More
+                    </a>
+                    <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
+                      data-bs-content="CONTENT"
+                    >
+                      More
+                    </button>-->
+                </span>
+                <b>Compliance risks</b>
+            </p>
             <!--begin::Table container-->
             <div class="table-responsive">
               <!--begin::Table-->
@@ -152,7 +198,26 @@
             </div>
             <!--end::Table container-->
 
-            <p><b>Social security</b></p>
+            <p style="position:relative" class="mt-6">
+                <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                    <a class=""
+                      tabindex="0"
+                      data-bs-trigger="focus"
+                      title="More on the assessment"
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                      data-bs-content="This section verifies that the destination fulfills rules in the context of social security. For instance, having been in the destination (or a different) country in the last 12 months for a certain time period is a potential risk that needs to be reviewed. Having a cross-border commute also needs to be checked in terms of social security rules that may apply."
+                    >
+                      More
+                    </a>
+                    <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
+                      data-bs-content="CONTENT"
+                    >
+                      More
+                    </button>-->
+                </span>
+                <b>Social security</b>
+            </p>
             <!--begin::Table container-->
             <div class="table-responsive">
               <!--begin::Table-->
@@ -225,6 +290,21 @@
           </button>
         </div>
 
+        <div class="alert alert-dismissible bg-light-primary border border-primary border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
+            <span class="svg-icon svg-icon-2hx svg-icon-primary me-4 mb-5 mb-sm-0">
+                <inline-svg src="media/icons/duotune/general/gen048.svg" />
+            </span>
+            <div class="d-flex flex-column pe-0 pe-sm-10">
+                <h5 class="mb-1">IMPORTANT NOTICE</h5>
+                <span>
+                    Rhome does not provide legal or tax advice. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.
+                </span>
+            </div>
+            <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
+                <i class="bi bi-x fs-1 text-primary"></i>
+            </button>
+        </div>
+
         <div class="w-lg-500px"></div>
         <!-- w-large -->
       </div>
@@ -242,6 +322,7 @@ import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { Timeline } from "vis-timeline/standalone";
 import Ampel from "@/Ampel.vue";
 import * as d3 from "d3";
+import * as bootstrap from "bootstrap";
 // import $ from 'jquery';
 
 export default defineComponent({
@@ -300,6 +381,16 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    var kt_container2 = document.getElementById("kt_docs_vistimeline_basic");
+    if (kt_container2 != null) {
+      kt_container2.innerHTML = "";
+    }
+
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Popover(tooltipTriggerEl, {trigger: "focus"})
+    });
+
     const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = +svg.attr("height");
     const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
@@ -409,26 +500,29 @@ export default defineComponent({
       this.tableData1 = [data];
       this.table_internal_policy.length = 0;
       this.table_internal_policy.push.apply(this.table_internal_policy, [
-        { "key": "Nationality", "value": this.risks['3.2'] },
-        { "key": "Have signatory rights?", "value": this.risks['3.4'] },
-        { "key": "Have leadership role?", "value": this.risks['3.5'] },
-        { "key": "Have sales role?", "value": this.risks['3.6'] },
-        { "key": "Trip duration", "value": this.risks['4.1'] },
-        { "key": "Destination country allowed?", "value": this.risks['4.2'] },
+        { "key": "Nationality/citizenship bears no risk.", "value": this.risks['3.2'] },
+        { "key": "Employee has no signatory rights.", "value": this.risks['3.4'] },
+        { "key": "Employee has no leadership role.", "value": this.risks['3.5'] },
+        { "key": "Employee has no sales role.", "value": this.risks['3.6'] },
+        { "key": "Trip duration does not exceed treshold.", "value": this.risks['4.1'] },
+        { "key": "Destination country is allowed.", "value": this.risks['4.2'] },
+        { "key": "Coming home span is sufficient.", "value": "UNKNOWN" },
       ]);
 
       this.table_compliance_risks.length = 0;
       this.table_compliance_risks.push.apply(this.table_compliance_risks, [
-        { "key": "Destination country in EU/in our database?", "value": this.risks['4.2'] },
-        { "key": "Client meetings in destination country?", "value": this.risks['4.3'] },
-        { "key": "Place of tasks stay in company country?", "value": this.risks['4.4'] },
+        { "key": "The destination country is in the EU/in our database.", "value": this.risks['4.2'] },
+        { "key": "There are no client meetings in the destination country.", "value": this.risks['4.3'] },
+        { "key": "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4'] },
       ]);
 
       this.table_social_security.length = 0;
       this.table_social_security.push.apply(this.table_social_security, [
-        { "key": "Cross-border commute?", "value": this.risks['4.5'] },
-        { "key": "Previous visits to destination country in last 12 months", "value": this.risks['4.6'] },
-        { "key": "Previous visits to other countries in the last 12 months", "value": this.risks['4.7'] },
+        { "key": "No cross-border commute.", "value": this.risks['4.5'] },
+        { "key": "Previous visits to destination country in last 12 months do not exceed threshold.", "value": this.risks['4.6'] },
+        { "key": "Previous visits to other countries in the last 12 months do not exceed threshold.", "value": this.risks['4.7'] },
+        { "key": "Number of employees does not exceed 5% of the total workforce in the destination country.", "value": "UNKNOWN" },
+        { "key": "Citizenship is not critical for a Visa application.", "value": "UNKNOWN" },
       ]);
 
       var items = [
