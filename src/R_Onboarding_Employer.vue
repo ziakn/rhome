@@ -195,17 +195,16 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label">Country the company is registered in *</label>
-                <Field
-                  type="text"
-                  class="form-control form-control-solid"
+
+                <select
+                  class="form-control form-select form-control-solid"
                   name="country"
-                  placeholder=""
-                />
-                <div class="fv-plugins-message-container">
-                  <div class="fv-help-block">
-                    <ErrorMessage name="country" />
-                  </div>
-                </div>
+                  data-control="select2"
+                  data-placeholder="Select country..."
+                  id="countryselect2"
+                >
+                  <option></option>
+                </select>
               </div>
 
               <div class="fv-row mb-10">
@@ -314,7 +313,7 @@
                   <el-option label="±8" value="±8">±8</el-option>
                   <el-option label="±9" value="±9">±9</el-option>
                   <el-option label="±10" value="±10">±10</el-option>
-                  <el-option label="±11" value="±11">±10</el-option>
+                  <el-option label="±11" value="±11">±11</el-option>
                   <el-option label="No preference" value="No preference"
                     >No preference</el-option
                   >
@@ -462,7 +461,6 @@
 <script lang="js">
 import { defaultStepperOptions, StepperComponent } from "@/assets/ts/components/_StepperComponent";
 import { defineComponent,computed,ref } from "vue";
-// import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
@@ -485,32 +483,39 @@ export default defineComponent({
   data() {
     const step = ref(0);
     const schemas =[ 
+        yup.object({
+        email: yup.string().required().email().label("Email"),
+        password: yup.string().required().min(8).label("Email"),
+      }),
       yup.object({
-      email: yup.string().required().email().label("Email"),
-      password: yup.string().required().min(8).label("Email"),
-    }),
-    yup.object({
-      name: yup.string().required().label("Name"),
-      address: yup.string().required().label("Address"),
-      country: yup.string().required().label("Country"),
-      industry: yup.string().required().label("Industry"),
-      employees: yup.string().required().label("Number of employees"),
-    }),
-    yup.object({
-      allowed_days: yup.string().required().label("Allowed Remote days"),
-      allowed_coming_home_span: yup.string().required().label("Allowed Coming Home Span"),
-    })
+        name: yup.string().required().label("Name"),
+        address: yup.string().required().label("Address"),
+        // country: yup.string().required().label("Country"),
+        industry: yup.string().required().label("Industry"),
+        employees: yup.number().required().label("Number of employees"),
+      }),
+      yup.object({
+        allowed_days: yup.number().required().label("Allowed Remote days"),
+        allowed_coming_home_span: yup.number().required().label("Allowed Coming Home Span"),
+      })
     ]
-    
+
     const currentSchema = computed(() => {
+      // console.log(step.value);
+      // console.log(schemas);
+      // console.log(schemas[step.value]);
       return schemas[step.value];
     });
     function next_step() {
-      step.value ++
+      step.value++;
+      console.log(schemas[step.value]);
+      this.stepper.goNext();
+      console.log(step.value);
     }
     function prev_step() {
-      if(!(step.value<=0))
-      {step.value --}
+      if (!(step.value<=0)) {
+          step.value--
+      }
     }
     return {
       step,
@@ -519,6 +524,7 @@ export default defineComponent({
       next_step,
       prev_step,
       // hs:false,
+      country: "",
       countries: [],
       userService: null,
       comment: "",
@@ -550,86 +556,85 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    this.userService.getCountries().then((data) => {
+      var el = document.querySelector("#countryselect");
+      var el2 = document.querySelector("#countryselect2");
+      for (var i in data) {
+        var option = document.createElement("option");
+        option.text = data[i];
+        el.add(option);
 
-      this.userService.getCountries().then((data) => {
-        var el = document.querySelector("#countryselect");
-        var el2 = document.querySelector("#countryselect2");
-        for (var i in data) {
-          var option = document.createElement("option");
-          option.text = data[i];
-          el.add(option);
+        var option2 = document.createElement("option");
+        option2.text = data[i];
+        el2.add(option2);
+      }
+    });
 
-          var option2 = document.createElement("option");
-          option2.text = data[i];
-          el2.add(option2);
-        }
-      });
+    // this.userService.getCountries().then((resp) => {
+    //   this.countries = resp;
+    // });
 
-      // this.userService.getCountries().then((resp) => {
-      //   this.countries = resp;
-      // });
+    $('#countryselect').select2();
+    $('#countryselect2').select2();
 
-      $('#countryselect').select2();
-      $('#countryselect2').select2();
+    PasswordMeterComponent.bootstrap();
+    var element = document.querySelector("#kt_stepper_example_basic");
+    // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
+    this.stepper = new StepperComponent(element, defaultStepperOptions);
+    var that = this;
+    this.stepper.on("kt.stepper.next", function (stepper_) {
+      // that.stepper.goNext();
+      if (that.stepper.currentStepIndex == 4) {
+        // Save on remote
+        // var el = document.querySelector("#kt_stepper_example_basic_form");
+        console.log(document.forms[0]);
+        const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
+        // that.tableData1 = [];
+        that.tableData1.length = 0;
+        that.data.length = 0;
+        var foundSelect2 = false;
+        for (var pair of formData.entries()) {
+          console.log(pair[0] + ': ' + pair[1]);
 
-      PasswordMeterComponent.bootstrap();
-      var element = document.querySelector("#kt_stepper_example_basic");
-      // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
-      this.stepper = new StepperComponent(element, defaultStepperOptions);
-      var that = this;
-      this.stepper.on("kt.stepper.next", function (stepper_) {
-        that.stepper.goNext();
-        if (that.stepper.currentStepIndex == 4) {
-          // Save on remote
-          // var el = document.querySelector("#kt_stepper_example_basic_form");
-          console.log(document.forms[0]);
-          const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
-          // that.tableData1 = [];
-          that.tableData1.length = 0;
-          that.data.length = 0;
-          var foundSelect2 = false;
-          for (var pair of formData.entries()) {
-            console.log(pair[0] + ': ' + pair[1]);
-
-            if (pair[0] == "disallowed_countries") {
-              // that.data[pair[0]] = that.selectValCountries;
-              that.data[pair[0]] = $("#countryselect").select2("val");
-            } else if (pair[0] == "allowed_timezones") {
-                console.log(that.selectValTimezones);
-              that.data[pair[0]] = that.selectValTimezones;
-            } else if (pair[0] == "comment") {
-              that.data["comment"] = that.comment;
-            } else if (pair[0] == "other_rules") {
-              that.data["other_rules"] = that.other_rules;
-            } else {
-              that.data[pair[0]] = pair[1];
-            }
-
-            console.log(that.data[pair[0]]);
-            if (pair[0] == "disallowed_countries" && !foundSelect2) {
-              that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-            }
-            if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
-              that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-            }
-
-            if (pair[0] == "disallowed_countries") {
-              foundSelect2 = true;
-            }
+          if (pair[0] == "disallowed_countries") {
+            // that.data[pair[0]] = that.selectValCountries;
+            that.data[pair[0]] = $("#countryselect").select2("val");
+          } else if (pair[0] == "allowed_timezones") {
+              console.log(that.selectValTimezones);
+            that.data[pair[0]] = that.selectValTimezones;
+          } else if (pair[0] == "comment") {
+            that.data["comment"] = that.comment;
+          } else if (pair[0] == "other_rules") {
+            that.data["other_rules"] = that.other_rules;
+          } else {
+            that.data[pair[0]] = pair[1];
           }
 
-          if (!("disallowed_countries" in that.data)) {
-            that.data["disallowed_countries"] = [];
-            that.tableData1.push({"key": "Disallowed Countries", "value": []});
+          console.log(that.data[pair[0]]);
+          if (pair[0] == "disallowed_countries" && !foundSelect2) {
+            that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+          }
+          if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
+            that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
           }
 
-          console.log(that.data);
-          console.log(that.tableData1);
+          if (pair[0] == "disallowed_countries") {
+            foundSelect2 = true;
+          }
         }
-      });
-      this.stepper.on("kt.stepper.previous", function (stepper_) {
-        that.stepper.goPrev();
-      });
+
+        if (!("disallowed_countries" in that.data)) {
+          that.data["disallowed_countries"] = [];
+          that.tableData1.push({"key": "Disallowed Countries", "value": []});
+        }
+
+        console.log(that.data);
+        console.log(that.tableData1);
+      }
+    });
+    this.stepper.on("kt.stepper.previous", function (stepper_) {
+      that.stepper.goPrev();
+    });
   },
   methods: {
     submit() {
@@ -662,7 +667,7 @@ export default defineComponent({
       });
     },
     goNext() {
-      this.stepper.goNext();
+      this.next_step();
     },
     capitalize(str) {
       return str.replace(/\b\w/g, function(l){ return l.toUpperCase() });

@@ -4,7 +4,7 @@
       <div class="card-px py-20 my-10">
 
         <!--begin::Form-->
-        <form class="form w-lg-500px mx-auto" novalidate="novalidate" id="kt_stepper_example_basic_form">
+        <form class="form w-lg-500px mx-auto" id="kt_stepper_example_basic_form">
 
             <!--begin::Step 1-->
             <div class="flex-column current" data-kt-stepper-element="content">
@@ -29,6 +29,7 @@
                       data-placeholder="Select country..."
                       id="countryselect"
                       v-model="destination_country"
+                      @change="wtf"
                     >
                       <option></option>
                     </select>
@@ -112,8 +113,8 @@ import { getIllustrationsPath } from "@/core/helpers/assets";
 import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
-import $ from 'jquery';
-import select2 from 'select2';
+// import $ from 'jquery';
+// import select2 from 'select2';
 
 export default defineComponent({
   name: "create_trip",
@@ -134,9 +135,14 @@ export default defineComponent({
     });
 
     $('#countryselect').select2();
+    // $('#countryselect').on('select2:select', function (e) {
+    //     this.destination_country_real = e.currentTarget.value;
+    // });
 
     useUserService.getUserData().then((data) => {
-      this.company_country = data["company_details"]["country"];
+      if (data["company_details"] != null) {
+        this.company_country = data["company_details"]["country"];
+      }
     });
 
     var that = this;
@@ -164,6 +170,7 @@ export default defineComponent({
       diffDays: 0,
       company_country: "",
       destination_country: "",
+      // destination_country_real: "",
       destination_region: "",
       destination_before: "",
       other_country: "",
@@ -176,14 +183,17 @@ export default defineComponent({
       endDate: null,
     }
   },
-  methods: {
+  methods: { 
+    wtf(evt) {
+      console.log(evt);
+    },
     submit() {
       var that = this;
       useUserService.createTrip({
         "start_date": this.startDate,
         "end_date": this.endDate,
         "duration": this.diffDays,
-        "destination_country": this.destination_country,
+        "destination_country": $("#select2-countryselect-container").text(),  // just wow. what an amazingly hacky code, it's like wow. just wow.
         "destination_region": this.destination_region,
         "client_meetings": this.selectClientMeetings,
         "place_tasks_performance": this.selectPlaceTasksPerformance,

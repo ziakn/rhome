@@ -92,7 +92,7 @@
                 <el-option label="±8" value="±8">±8</el-option>
                 <el-option label="±9" value="±9">±9</el-option>
                 <el-option label="±10" value="±10">±10</el-option>
-                <el-option label="±11" value="±11">±10</el-option>
+                <el-option label="±11" value="±11">±11</el-option>
                 <el-option label="No preference" value="No preference"
                   >No preference</el-option
                 >

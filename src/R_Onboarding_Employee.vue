@@ -500,7 +500,10 @@ export default defineComponent({
       return schemas[step.value];
     });
     function next_step() {
-      step.value ++
+      step.value++;
+      console.log(schemas[step.value]);
+      this.stepper.goNext();
+      console.log(step.value);
     }
     function prev_step() {
       if(!(step.value<=0))
@@ -547,17 +550,16 @@ export default defineComponent({
       document.getElementById("company_input").disabled = true;
     }
     PasswordMeterComponent.bootstrap();
-    this.userService.getCompanies().then((data) => {
-      console.log(data);
-      var el = document.querySelector("#companyselect");
-      for (var i in data) {
-        var option = document.createElement("option");
-        option.text = data[i];
-        el.add(option);
-      }
-    });
-    $('#companyselect').select2();
-    //select2(document.querySelector('#companyselect'));
+    // this.userService.getCompanies().then((data) => {
+    //   console.log(data);
+    //   var el = document.querySelector("#companyselect");
+    //   for (var i in data) {
+    //     var option = document.createElement("option");
+    //     option.text = data[i];
+    //     el.add(option);
+    //   }
+    // });
+    // $('#companyselect').select2();
 
     var inputElm = document.querySelector("#tagsinput");
     var tagify = new Tagify(inputElm);
@@ -573,7 +575,7 @@ export default defineComponent({
     this.stepper = new StepperComponent(element, defaultStepperOptions);
     var that = this;
     this.stepper.on("kt.stepper.next", function (stepper_) {
-      that.stepper.goNext();
+      // that.stepper.goNext();
       if (that.stepper.currentStepIndex == 3) {
         // Save on remote
         // var el = document.querySelector("#kt_stepper_example_basic_form");
@@ -602,8 +604,8 @@ export default defineComponent({
             that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
           }
         }
-        that.data["company"] = that.company;
-        that.tableData1.push({"key": "Company", "value": that.company});
+        // that.data["company"] = that.company;
+        // that.tableData1.push({"key": "Company", "value": that.company});
         console.log(that.data);
         console.log(that.tableData1);
       }

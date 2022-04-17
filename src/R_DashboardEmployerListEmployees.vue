@@ -103,17 +103,17 @@
                 </td>-->
 
                 <td class="text-end">
-                  <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
+                  <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                     <span class="svg-icon svg-icon-3">
                       <inline-svg src="media/icons/duotune/general/gen019.svg" />
                     </span>
-                  </a>
+                  </a>-->
 
-                  <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
+                  <router-link :to="'/profile_employee/' + item.id" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                     <span class="svg-icon svg-icon-3">
                       <inline-svg src="media/icons/duotune/art/art005.svg" />
                     </span>
-                  </a>
+                  </router-link>
 
                   <a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm" >
                     <span class="svg-icon svg-icon-3">
@@ -189,8 +189,11 @@ export default defineComponent({
       data.forEach((item) => {
         countries.push(item["destination_country"]);
       });
-      var company_country = data[0]["company_details"]["country"];
-      countries.push(company_country);
+      var company_country = "";
+      if (countries.length > 0) {
+        company_country = data[0]["company_details"]["country"];
+        countries.push(company_country);
+      }
 
       console.log(countries);
 
@@ -198,7 +201,7 @@ export default defineComponent({
       d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
         let topo = loadData; // eslint-disable-line
         var marker_coords = [];
-        svg.append("g")
+        const g = svg.append("g")
           .selectAll("path")
           .data(topo.features)
           .join("path")
@@ -239,36 +242,31 @@ export default defineComponent({
           .attr('stroke', '#2378ae')
           .attr('stroke-width', '0.1');
 
+        var imgs = [];
         for (var idx in marker_coords) {
           var coord = marker_coords[idx];
           var x = coord[0];
           var y = coord[1];
           console.log(coord);
-          svg.append('svg:image')
+          const img = svg.append('svg:image')
             .attr('x', x-6)
             .attr('y', y-11)
             .attr('width', 12)
             .attr('height', 12)
             .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")
+          imgs.push(img);
         }
+
+        svg.call(d3.zoom().on("zoom", function({transform}) {
+          g.attr("transform", transform);
+          imgs.forEach((img) => {img.attr("transform", transform)});
+        }));
       });
     });
   },
   data() {
     return {
       checkedRows: [],
-      // tableHeader: [
-      //   {
-      //     name: "",
-      //     key: "key",
-      //     sortable: false,
-      //   },
-      //   {
-      //     name: "",
-      //     key: "value",
-      //     sortable: false,
-      //   },
-      // ],
       tableData1: [
         {
             "name": "-",

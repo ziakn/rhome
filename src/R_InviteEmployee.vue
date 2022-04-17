@@ -46,7 +46,7 @@
               Back
             </button>
             <button type="button" class="btn btn-primary mx-1" @click="submit">
-              Save Profile
+              Send invite
             </button>
           </div>
         </div>
