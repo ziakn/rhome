@@ -86,12 +86,16 @@
           <div class="mb-5">
             <!--begin::Step 1-->
             <div class="flex-column current" data-kt-stepper-element="content">
-
-              <span v-if="company" class="d-inline-block position-relative mb-10">
+              <span
+                v-if="company"
+                class="d-inline-block position-relative mb-10"
+              >
                 <span class="d-inline-block mb-1 fs-2 fw-bolder">
                   {{ company }}
                 </span>
-                <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
+                <span
+                  class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"
+                ></span>
               </span>
 
               <!--begin::Input group-->
@@ -296,9 +300,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label"
-                  >Are you in a sales role?</label
-                ><br>
+                <label class="form-label">Are you in a sales role?</label><br />
 
                 <el-select
                   v-model="selectSalesRole"
@@ -547,7 +549,7 @@ export default defineComponent({
   },
   mounted() {
     if(this.company){
-      document.getElementById("company_input").disabled = true;
+      document.getElementById("company_input").readOnly = true;
     }
     PasswordMeterComponent.bootstrap();
     // this.userService.getCompanies().then((data) => {
