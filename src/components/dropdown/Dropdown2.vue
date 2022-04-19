@@ -31,7 +31,13 @@
     <!--begin::Menu item-->
     <div class="menu-item px-3">
       <div class="menu-content px-3 py-3">
-        <a class="btn btn-primary btn-sm px-4" href="#"> Delete selected employees </a>
+        <a
+          class="btn btn-primary btn-sm px-4"
+          href="javascript:void(0)"
+          @click="this.$emit('delete-selected-employee')"
+        >
+          Delete selected employees
+        </a>
       </div>
     </div>
     <!--end::Menu item-->

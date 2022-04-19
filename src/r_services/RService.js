@@ -64,6 +64,18 @@ class UserService {
       .then((res) => res.json());
   }
 
+  deleteEmployee(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/employees/delete", requestOptions)
+      .then((res) => res.json());
+  }
+
   createTrip(data) {
     const requestOptions = {
       method: "POST",
@@ -108,15 +120,6 @@ class UserService {
     ).then(res => res.json());
   }
 
-  deleteEmployee(id_) {
-    return fetch(
-      IP + '/employees/delete/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
-  }
   
   getTrips() {
     return fetch(

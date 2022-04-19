@@ -32,7 +32,9 @@
                 <inline-svg src="media/icons/duotune/general/gen024.svg" />
               </span>
             </button>
-            <Dropdown2></Dropdown2>
+            <Dropdown2
+              @delete-selected-employee="deleteSelectedEmployee"
+            ></Dropdown2>
             <!--end::Menu-->
           </div>
         </div>
@@ -56,6 +58,7 @@
                       <input
                         class="form-check-input"
                         type="checkbox"
+                        v-model="toggleSelectAll"
                         @change="checkAll"
                       />
                     </div>
@@ -81,7 +84,7 @@
                         <input
                           class="form-check-input widget-13-check"
                           type="checkbox"
-                          :value="index"
+                          :value="item.id"
                           v-model="checkedRows"
                         />
                       </div>
@@ -298,9 +301,11 @@ export default defineComponent({
   },
   data() {
     return {
+      toggleSelectAll: false,
       checkedRows: [],
       tableData1: [
         {
+          "id": "",
           "name": "-",
           "email": "-",
           "residency": "-",
@@ -321,10 +326,21 @@ export default defineComponent({
   },
   methods: {
     checkAll() {
-      if (this.checkedRows.length === 6) {
+      if (this.toggleSelectAll) {
+        for (var idx in this.tableData1) {
+          if (!Object.values(this.checkedRows).includes(this.tableData1[idx]["id"])) {
+            this.checkedRows.push(this.tableData1[idx]["id"])
+          }
+        }
+        console.log(this.checkedRows)
+      }
+      else {
         this.checkedRows = []
       }
-      else { this.checkedRows = [0, 1, 2, 3, 4, 5] }
+      // if (this.checkedRows.length === 6) {
+      //   this.checkedRows = []
+      // }
+      // else { this.checkedRows = [0, 1, 2, 3, 4, 5] }
     },
     deleteEmployee(e_id, name) {
 
@@ -334,12 +350,11 @@ export default defineComponent({
         text: "You won't be able to revert this!",
         icon: 'warning',
         showCancelButton: true,
-        // confirmButtonColor: '#3085d6',
-        // cancelButtonColor: '#d33',
         confirmButtonText: 'Yes!'
       }).then((result) => {
         if (result.isConfirmed) {
-          useUserService.deleteEmployee(e_id).then((data) => {
+          let send = { 'id_list': [e_id] }
+          useUserService.deleteEmployee(send).then((data) => {
             if ("error" in data) {
               Swal.fire({
                 text: "Could not complete request: " + data["error"],
@@ -354,7 +369,6 @@ export default defineComponent({
               for (var idx in that.tableData1) {
                 if (that.tableData1[idx]["id"] == e_id) {
                   that.tableData1.splice(idx, 1);
-                  break;
                 }
               }
               Swal.fire(
@@ -367,6 +381,45 @@ export default defineComponent({
         }
       })
     },
+    deleteSelectedEmployee() {
+      var that = this;
+      let id_list = Object.values(this.checkedRows)
+      Swal.fire({
+        title: 'Delete selected employees?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes!'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          let send = { 'id_list': id_list }
+          useUserService.deleteEmployee(send).then((data) => {
+            if ("error" in data) {
+              Swal.fire({
+                text: "Could not complete request: " + data["error"],
+                icon: "error",
+                buttonsStyling: false,
+                confirmButtonText: "Ok.",
+                customClass: {
+                  confirmButton: "btn fw-bold btn-light-primary",
+                },
+              });
+            } else {
+              useUserService.getAllEmployees().then((data) => {
+                // console.log(data);
+                this.tableData1 = data;
+              });
+              this.toggleSelectAll = false;
+              Swal.fire(
+                'Deleted!',
+                'Selected employees have been deleted.',
+                'success'
+              )
+            }
+          });
+        }
+      })
+    }
   }
 });
 </script>
