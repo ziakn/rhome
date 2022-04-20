@@ -9,6 +9,9 @@
               type="button"
               class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
               @click="edit_profile"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Edit Profile"
             >
               <i class="bi bi-pencil-square w-10px h-10px"></i>
             </button>
