@@ -2,49 +2,106 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-        <div v-if="uid == -1">
-          <button type="button" class="btn btn-primary shadow" @click="edit_profile">
-            Edit Profile
-          </button>
+        <div class="profile-img symbol symbol-200px m-auto symbol-circle">
+          <img alt="Logo" src="media/avatars/blank.png" />
+          <div v-if="uid == -1">
+            <button
+              type="button"
+              class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
+              @click="edit_profile"
+              data-bs-toggle="tooltip"
+              data-bs-placement="right"
+              title="Edit Profile"
+            >
+              <i class="bi bi-pencil-square w-10px h-10px"></i>
+            </button>
+          </div>
         </div>
-        <div style="display: inline-block; text-align: left">
-          <Datatable
-            :table-header="tableHeader"
-            :table-data="tableData1"
-            :rows-per-page="50"
-            :enable-items-per-page-dropdown="false"
-          >
-            <template v-slot:cell-key="{ row: kpi }">
-              {{ kpi.key }}
-            </template>
-            <template v-slot:cell-value="{ row: kpi }">
-              <div
-                v-if="
-                  kpi.key == 'Disallowed Countries' ||
-                  kpi.key == 'Allowed Timezones'
-                "
+        <div class="user-name">
+          <h1>
+            {{ profile_data.name }}
+          </h1>
+        </div>
+        <div class="email">
+          <h5 class="text-muted">{{ profile_data.email }}</h5>
+        </div>
+        <div class="residency">
+          <h5 class="text-muted">{{ profile_data.country }}</h5>
+        </div>
+        <div class="mx-12" style="text-align: left">
+          <div class="card mt-10 shadow-sm">
+            <div class="card-header">
+              <h1 class="card-title">Company Details:</h1>
+            </div>
+            <div class="card-body">
+              <Datatable
+                class="mx-12"
+                :table-header="tableHeader"
+                :table-data="tableData1"
+                :rows-per-page="50"
+                :enable-items-per-page-dropdown="false"
               >
-                <span
-                  v-for="tag in JSON.parse(kpi.value)"
-                  :key="tag"
-                  class="badge badge-primary badge-lg mx-1 my-1"
-                  >{{ tag }}</span
-                >
-              </div>
-              <div v-else>
-                {{ kpi.value }}
-              </div>
-            </template>
-          </Datatable>
+                <template v-slot:cell-key="{ row: kpi }">
+                  {{ kpi.key }}
+                </template>
+                <template v-slot:cell-value="{ row: kpi }">
+                  {{ kpi.value }}
+                </template>
+              </Datatable>
+            </div>
+          </div>
+          <div class="card my-10 shadow-sm">
+            <div class="card-header">
+              <h1 class="card-title">Company Rules:</h1>
+            </div>
+            <div class="card-body">
+              <Datatable
+                class="mx-12"
+                :table-header="tableHeader"
+                :table-data="tableData2"
+                :rows-per-page="50"
+                :enable-items-per-page-dropdown="false"
+              >
+                <template v-slot:cell-key="{ row: kpi }">
+                  {{ kpi.key }}
+                </template>
+                <template v-slot:cell-value="{ row: kpi }">
+                  <div
+                    v-if="
+                      kpi.key == 'Allowed Timezones' ||
+                      kpi.key == 'Disallowed Countries'
+                    "
+                  >
+                    <span
+                      v-for="tag in JSON.parse(kpi.value)"
+                      :key="tag"
+                      class="badge badge-primary badge-lg mx-1 my-1"
+                      >{{ tag }}</span
+                    >
+                  </div>
+                  <div v-else>
+                    {{ kpi.value }}
+                  </div>
+                </template>
+              </Datatable>
+            </div>
+          </div>
+          <div class="card mt-10 shadow-sm">
+            <div class="card-header">
+              <h1 class="card-title">About the company:</h1>
+            </div>
+            <div class="card-body">
+              <p>{{ profile_data.comment }}</p>
+            </div>
+          </div>
         </div>
       </div>
-
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted } from "vue";
+import { defineComponent } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
@@ -59,6 +116,7 @@ export default defineComponent({
   data() {
     return {
       router: useRouter(),
+      profile_data: {},
       tableHeader: [
         {
           name: "",
@@ -71,7 +129,9 @@ export default defineComponent({
           sortable: false,
         },
       ],
-      tableData1: [{ key: "-", value: "-" }],
+
+      tableData1: [],
+      tableData2: [],
     };
   },
   props: {
@@ -86,13 +146,25 @@ export default defineComponent({
       for (var i in data) {
         var key = i;
         var val = data[i];
+        that.profile_data[key] = val;
         if (
-          key != "password" &&
-          key != "comments" &&
-          key != "id" &&
-          key != "ts"
+          key == "address" ||
+          key == "industry" ||
+          key == "employees"
         ) {
           that.tableData1.push({
+            key: that.capitalize(key.replaceAll("_", " ")),
+            value: val,
+          });
+        }
+        if (
+          key == "allowed_days" ||
+          key == "allowed_coming_home_span" ||
+          key == "allowed_timezones" ||
+          key == "disallowed_countries" ||
+          key == "other_rules"
+        ) {
+          that.tableData2.push({
             key: that.capitalize(key.replaceAll("_", " ")),
             value: val,
           });
@@ -120,3 +192,11 @@ export default defineComponent({
   },
 });
 </script>
+<style >
+.btn i {
+  font-size: 2rem !important;
+}
+th {
+  display: none !important;
+}
+</style>
