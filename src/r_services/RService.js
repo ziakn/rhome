@@ -165,6 +165,9 @@ class UserService {
 
   logoutUser() {
     isAuthenticated_ = false;
+    firstRun = true;
+    error = "";
+    userData = null;
     return fetch(
       IP + '/accounts/logout',
       {

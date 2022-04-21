@@ -84,7 +84,7 @@
             </span>
             <div class="d-flex flex-column pe-0 pe-sm-10">
                 <span>
-                    Note: Your company does not exist in our database.
+                    Note: Your company does not exist in our database. You can only create trips if your company is signed up.
                     <button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
                       data-bs-toggle="modal" data-bs-target="#kt_modal_1"
                     >
@@ -159,11 +159,16 @@
           </div>
           <!--end::Table container-->
 
-        <router-link to="/create_trip">
+        <router-link v-if="!company_missing" to="/create_trip">
           <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow mt-8 mb-4" >
             Create Trip
           </button>
         </router-link>
+        <div v-else>
+          <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow mt-8 mb-4" disabled>
+            Create Trip
+          </button>
+        </div>
       </div>
     </div>
   </div>
