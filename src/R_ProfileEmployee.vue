@@ -31,7 +31,7 @@
         <div class="mx-12" style="text-align: left">
           <div class="card mt-10 shadow-sm">
             <div class="card-header">
-              <h1 class="card-title">Employement Details:</h1>
+              <h1 class="card-title">Employment Details:</h1>
             </div>
             <div class="card-body">
               <Datatable
@@ -84,6 +84,14 @@
               </Datatable>
             </div>
           </div>
+          <div class="card mt-10 shadow-sm">
+            <div class="card-header">
+              <h1 class="card-title">About me:</h1>
+            </div>
+            <div class="card-body">
+              <p>{{ profile_data.comment }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -91,7 +99,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, onMounted } from "vue";
+import { defineComponent } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
@@ -191,10 +199,6 @@ export default defineComponent({
 });
 </script>
 <style >
-/* .profile-img {
-  position: relative;
-  top: -200px;
-} */
 .btn i {
   font-size: 2rem !important;
 }
