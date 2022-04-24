@@ -13,6 +13,12 @@ const DocMenuConfig = [
         svgIcon: "media/icons/duotune/general/gen019.svg",
         fontIcon: "bi-layers",
       },
+      {
+        heading: "FAQ",
+        route: "/faq",
+        svgIcon: "media/icons/duotune/general/gen003.svg",
+        fontIcon: "bi-layers",
+      },
     ],
   },
 ];
