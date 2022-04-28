@@ -33,7 +33,7 @@
   </div>
 </template>
 
-<script lang="ts">
+<script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
@@ -74,6 +74,15 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    var kt_container2 = document.getElementById("kt_docs_vistimeline_basic");
+    if (kt_container2 != null) {
+      kt_container2.innerHTML = "";
+    }
+    var map_container = document.getElementById("mapviz");
+    if (map_container != null) {
+      map_container.innerHTML = "";
+    }
+
     const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = +svg.attr("height");
     const projection = d3.geoMercator().scale(70).center([0,20]).translate([width / 2, height / 2]);
 
@@ -90,17 +99,17 @@ export default defineComponent({
 
       var that = this;
       d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function(loadData) {
-        let topo: any = loadData; // eslint-disable-line
+        let topo = loadData; // eslint-disable-line
         console.log(topo);
         var marker_coords = [];
-        svg.append("g")
+        const g = svg.append("g")
           .selectAll("path")
           .data(topo.features)
           .join("path")
             .attr("d", d3.geoPath()
               .projection(projection)
             )
-            .attr("fill", function (d: any) {
+            .attr("fill", function (d) {
               if (d.properties["name"] == that.destination_country || d.properties["name"] == that.company_country) {
                 // console.log(d);
                 var xsum = 0;
@@ -118,8 +127,8 @@ export default defineComponent({
                   ysum += tuple[1];
                   n += 1;
                 }
-                var x = projection([xsum / n, ysum / n])![0]; // eslint-disable-line
-                var y = projection([xsum / n, ysum / n])![1] - 1; // eslint-disable-line
+                var x = projection([xsum / n, ysum / n])[0]; // eslint-disable-line
+                var y = projection([xsum / n, ysum / n])[1] - 1; // eslint-disable-line
                 // @ts-expect-error "stop it."
                 marker_coords.push([x, y]); // eslint-disable-line
                 console.log(x);
@@ -133,43 +142,25 @@ export default defineComponent({
             .attr('stroke', '#2378ae')
             .attr('stroke-width', '0.1');
 
+        var imgs = [];
         for (var idx in marker_coords) {
           var coord = marker_coords[idx];
           var x = coord[0];
           var y = coord[1];
           console.log(coord);
-          svg.append('svg:image')
+          const img = svg.append('svg:image')
             .attr('x', x-6)
             .attr('y', y-11)
             .attr('width', 12)
             .attr('height', 12)
             .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")
-
-          // @ ts-expect-error "stop it."
-          // .attr({
-          //   'xlink:href': 'rhome_Logo_Pin_Verlauf.png', 
-          //   x: x,
-          //   y: y,
-          //   width: 100,
-          //   height: 100
-          // });
-
-          // svg.append("svg:path")
-          //   .attr("d", d3.geoPath()
-          //     .projection(projection)
-          //   )
-          //   .attr("class", "marker")
-          //   .attr("d", "M0,0l-8.8-17.7C-12.1-24.3-7.4-32,0-32h0c7.4,0,12.1,7.7,8.8,14.3L0,0z")
-          //   .attr("transform", "translate(" + x + "," + y + ") scale(0)")
-          //   .attr("fill", "#F1416C")
-          //   .attr('stroke', 'white')
-          //   .attr('stroke-width', '1.1')
-          //   .transition()
-          //   .delay(400)
-          //   .duration(800)
-          //   //.ease("elastic")
-          //   .attr("transform", "translate(" + x + "," + y + ") scale(.375)");
+          imgs.push(img);
         }
+
+        svg.call(d3.zoom().on("zoom", function({transform}) {
+          g.attr("transform", transform);
+          imgs.forEach((img) => {img.attr("transform", transform)});
+        }));
       });
 
       this.tableData1 = [data];
@@ -183,7 +174,7 @@ export default defineComponent({
       startOffset.setDate(startOffset.getDate() - 30);
       endOffset.setDate(endOffset.getDate() + 30);
       var container = document.getElementById("kt_docs_vistimeline_basic");
-      var timeline = new Timeline(container as HTMLElement, items, {
+      var timeline = new Timeline(container, items, {
           "start": startOffset,
           "end": endOffset,
           "showWeekScale": true,

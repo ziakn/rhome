@@ -1,5 +1,6 @@
 // const IP = "http://127.0.0.1:5105";
-const IP = "https://rhomeapi.overpassage.com";
+//const IP = "https://rhomeapi.overpassage.com";
+const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
 let cors = "cors";
@@ -15,17 +16,15 @@ var userData = null;
 class UserService {
 
   isAuthenticated() {
-    if (firstRun) {
-      firstRun = false;
-      return this.getUser()
-    }
     return isAuthenticated_;
   }
 
   async getUserData() {
+    console.log(firstRun, userData);
     if (firstRun || userData == null) {
       firstRun = false;
       await this.getUser()
+      console.log("done getting");
     }
     return userData;
   }
@@ -186,6 +185,7 @@ class UserService {
       credentials: "include",
     };
     return fetch(IP + "/accounts/login", requestOptions).then((res) => res.json()).then((res) => {
+      console.log("logging in");
       console.log(res);
       if ("error" in res) {
         isAuthenticated_ = false;
@@ -193,6 +193,7 @@ class UserService {
       } else {
         isAuthenticated_ = true;
         userData = res;
+        firstRun = false;
       }
       return res
     });
@@ -218,6 +219,7 @@ class UserService {
         credentials: "include",
       }
     ).then((res) => res.json()).then((res) => {
+      console.log("Getting sync user data");
       console.log(res);
       if ("error" in res) {
         isAuthenticated_ = false;

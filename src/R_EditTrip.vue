@@ -58,6 +58,7 @@
                     <el-select v-model="selectCrossBorderCommute" placeholder="Select..." name="cross_border_commute">
                       <el-option label="Yes" value="yes">Yes</el-option>
                       <el-option label="No" value="no">No</el-option>
+                      <el-option label="I don't know" value="dont_know">I don't know</el-option>
                     </el-select>
                 </div>
 
@@ -154,7 +155,6 @@ export default defineComponent({
     useUserService.getTrip(this.id_).then((data) => {
       // @ts-expect-error "stop it."
       $('#countryselect').select2(); // eslint-disable-line
-      $("#countryselect").val(data["destination_country"]).change(); // eslint-disable-line
 
       this.company_country = data["company_country"];
       this.destination_country = data["destination_country"];
@@ -164,6 +164,8 @@ export default defineComponent({
       this.selectCrossBorderCommute = data["cross_border_commute"];
       this.destination_before = data["destination_before"];
       this.other_country = data["other_country"];
+
+      $("#countryselect").val(data["destination_country"]).change(); // eslint-disable-line
 
       var end = Date.parse(data["end_date"]);
       var start = Date.parse(data["start_date"]);

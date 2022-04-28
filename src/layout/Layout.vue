@@ -115,7 +115,7 @@ export default defineComponent({
     });
 
     onMounted(() => {
-      useUserService.getUser().then(() => {
+      useUserService.getUserData().then(() => {
         //check if current user is authenticated
         if (!useUserService.isAuthenticated()) {
           router.push({ name: "sign-in" });
@@ -137,10 +137,11 @@ export default defineComponent({
       () => {
         MenuComponent.hideDropdowns(undefined);
 
-        // check if current user is authenticated
-        if (!useUserService.isAuthenticated()) {
-          router.push({ name: "sign-in" });
-        }
+        useUserService.getUserData().then(() => {
+          if (!useUserService.isAuthenticated()) {
+            router.push({ name: "sign-in" });
+          }
+        });
 
         removeModalBackdrop();
         nextTick(() => {

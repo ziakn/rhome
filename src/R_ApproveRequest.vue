@@ -385,6 +385,10 @@ export default defineComponent({
     if (kt_container2 != null) {
       kt_container2.innerHTML = "";
     }
+    var map_container = document.getElementById("mapviz");
+    if (map_container != null) {
+      map_container.innerHTML = "";
+    }
 
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
