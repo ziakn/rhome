@@ -56,15 +56,19 @@ export default defineComponent({
       faq_data:[
         { 
           question:"What is rhome?",
-          answer:"Rhome is a platform for the easy mangement of company and its employees that are working remotely for the company. "
+          answer:"Rhome is a platform for the easy mangement of employees that are working remotely for the company and the associated risks in term of social security, corporate tax, and permanent establishment. "
         },
         { 
           question:"What are the types of accounts that can be created?",
-          answer:"There are two types of accounts one for the company and another for its employees."
+          answer: "There are three types of accounts: one for companies, one for its employees, and one for self-employeed persons."
         },
         { 
           question:"Can a company invite its employees to join rhome?",
-          answer:"Yes, the companyy after creating its account can invite its employees to join rhome. An email will be sent to the employees with a link to sign up on rhome. Otherwise they can also manualy signup on the website aswell"
+          answer:"Yes, for example the HR manager of the company can invite its employees to join rhome after creating the company account. An email will be sent to the employees with a link to sign up on rhome. Naturally, they can also manually sign up on the website as well."
+        },
+        { 
+          question:"What kind of risk profile is the rhome engine based on?",
+          answer:"Currently, the risk a company is exposed to when following the advice of the rhome platform is minimal. However, in the future, the platform will support operating under multiple levels of risk that are individually adjustable for each company."
         },
       ]
     }
