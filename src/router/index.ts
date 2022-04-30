@@ -88,6 +88,12 @@ const routes: Array<RouteRecordRaw> = [
           import("@/R_Onboarding_Employer.vue"),
       },
       {
+        path: "/onboarding_rhomer",
+        name: "onboarding_rhomer",
+        component: () =>
+          import("@/R_Onboarding_Rhomer.vue"),
+      },
+      {
         path: "/onboarding_employee",
         name: "onboarding_employee",
         component: () =>

@@ -395,7 +395,7 @@ export default defineComponent({
       return new bootstrap.Popover(tooltipTriggerEl, {trigger: "focus"})
     });
 
-    const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = +svg.attr("height");
+    const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 350`), width = +svg.attr("width"), height = +svg.attr("height");
     const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
     useUserService.getRequest(this.id_).then((data) => {

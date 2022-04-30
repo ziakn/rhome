@@ -10,7 +10,7 @@
             <div class="flex-column current" data-kt-stepper-element="content">
                 <div class="fv-row mb-10">
                     <label class="form-label">Pick the date range of your trip</label><br>
-                    <input class="form-control form-control-solid" placeholder="Pick date rage" id="kt_daterangepicker_1"/>
+                    <input class="form-control form-control-solid" placeholder="Pick date range" id="kt_daterangepicker_1"/>
                 </div>
 
                 <div class="fv-row mb-10">

@@ -1,5 +1,5 @@
 <template>
-  <div class="" style="background-image: url(/media/patterns/berge1.jpg); background-size: cover;">
+  <div class="" style="background-image: url(/media/patterns/berge1.jpg); background-size: cover; height:100%;">
 
   <!--<div
     class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-center bgi-no-repeat bgi-size-contain bgi-attachment-fixed"
@@ -24,7 +24,7 @@
       <div class="d-flex align-items-center fw-bold fs-6">
         <a href="/#/about" class="text-white text-hover-primary px-2">About</a>
 
-        <a href="/#/contact" class="text-white text-hover-primary px-2">Contact</a>
+        <a href="/#/about" class="text-white text-hover-primary px-2">Contact</a>
       </div>
       <!--end::Links-->
     </div>

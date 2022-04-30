@@ -115,12 +115,14 @@ export default defineComponent({
     });
 
     onMounted(() => {
-      useUserService.getUserData().then(() => {
-        //check if current user is authenticated
-        if (!useUserService.isAuthenticated()) {
-          router.push({ name: "sign-in" });
-        }
-      });
+      if (router.currentRoute.value.name != "about") {
+        useUserService.getUserData().then(() => {
+          //check if current user is authenticated
+          if (!useUserService.isAuthenticated()) {
+            router.push({ name: "sign-in" });
+          }
+        });
+      }
 
       nextTick(() => {
         reinitializeComponents();
@@ -137,11 +139,16 @@ export default defineComponent({
       () => {
         MenuComponent.hideDropdowns(undefined);
 
-        useUserService.getUserData().then(() => {
-          if (!useUserService.isAuthenticated()) {
-            router.push({ name: "sign-in" });
-          }
-        });
+        console.log("####");
+        console.log(route.path);
+
+        if (route.path != "/about") {
+          useUserService.getUserData().then(() => {
+            if (!useUserService.isAuthenticated()) {
+              router.push({ name: "sign-in" });
+            }
+          });
+        }
 
         removeModalBackdrop();
         nextTick(() => {
