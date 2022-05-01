@@ -169,6 +169,9 @@
             Create Trip
           </button>
         </div>
+
+        <R_Checklist />
+
       </div>
     </div>
   </div>
@@ -182,6 +185,7 @@ import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
+import R_Checklist from "@/R_Checklist.vue";
 
 export default defineComponent({
   name: "getting-started",
@@ -196,6 +200,7 @@ export default defineComponent({
       modal: null,
     }
   },
+  components: {R_Checklist},
   mounted() {
     this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
