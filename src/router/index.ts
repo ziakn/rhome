@@ -79,6 +79,19 @@ const routes: Array<RouteRecordRaw> = [
 
   {
     path: "/",
+    component: () => import("@/components/page-layouts/Auth2.vue"),
+    children: [
+      {
+        path: "/onboarding_rhomer_include",
+        name: "onboarding_rhomer_include",
+        component: () =>
+          import("@/R_Onboarding_Rhomer_iframe.vue"),
+      },
+    ],
+  },
+
+  {
+    path: "/",
     component: () => import("@/components/page-layouts/Auth.vue"),
     children: [
       {

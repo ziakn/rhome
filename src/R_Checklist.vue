@@ -31,10 +31,10 @@
 
             <!--begin::Body-->
             <div class="card-body pt-2">
-              <template v-for="(item, index) in list" :key="index">
+              <template v-for="(item, index) in listBasic" :key="index">
                 <!--begin::Item-->
                 <div
-                  :class="{ 'mb-8': list.length - 1 !== index }"
+                  :class="{ 'mb-8': listBasic.length - 1 !== index }"
                   class="d-flex align-items-center"
                 >
                   <!--begin::Bullet-->
@@ -97,28 +97,30 @@ export default defineComponent({
   },
   data() {
     return {
-      list: [
+      listBasic: [
+        // {
+        //   color: "success",
+        //   title: "Do you need a VISA?",
+        //   text: "Due in 2 Days",
+        //   checked: true,
+        // },
         {
           color: "success",
           title: "Do you need a VISA?",
-          text: "Due in 2 Days",
           checked: true,
         },
         {
           // color: "warning",
           color: "secondary",
           title: "Will this affect your personal tax?",
-          text: "Due in 5 Days",
         },
         {
           color: "secondary",
           title: "Are there any travel restrictions?",
-          text: "Due in 12 Days",
         },
         {
           color: "danger",
           title: "Is your insurance covering this?",
-          text: "Due in 1 week",
         },
       ],
     }
