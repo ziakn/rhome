@@ -107,7 +107,7 @@
                 </p>
 
                 <div class="d-flex flex-column flex-row-fluid border-bottom">
-                  <svg id="mapviz"></svg>
+                  <svg id="mapviz" style="max-width:400px; margin:0 auto;"></svg>
                 </div>
 
                 <span class="svg-icon svg-icon-4hx svg-icon-primary me-4 mb-5 mb-sm-0">
@@ -246,7 +246,7 @@ export default defineComponent({
     );
     /* eslint-enable */
 
-    const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 350`), width = +svg.attr("width"), height = +svg.attr("height");
+    const svg = d3.select("#mapviz").attr("viewBox", `-225 -175 450 300`), width = +svg.attr("width"), height = +svg.attr("height");
     const projection = d3.geoMercator().scale(70).center([0,20]).translate([width / 2, height / 2]);
 
     var element = document.querySelector("#kt_stepper_example_basic");
