@@ -43,6 +43,7 @@
     "select2": "^4.1.0-rc.0",
     "socicon": "^3.0.5",
     "sweetalert2": "^9.10.12",
+    "toastr": "^2.1.4",
     "vee-validate": "^4.5.2",
     "vis-timeline": "^7.5.1",
     "vue": "^3.0.0",

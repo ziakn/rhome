@@ -3,14 +3,18 @@
 //
 
 // Base
-.toastr {
+.toastr, .toast-message {
     background-position: 1.5rem center #{'/*rtl:calc(100% - 1.5rem) center*/'} !important;
     box-shadow: $dropdown-box-shadow !important;
 	border-radius: $dropdown-border-radius !important;
 	border: 0 !important;
     background-color: $gray-100;
     color: $gray-700;
-    padding: 1.25rem 1.25rem 1.25rem 4.5rem !important;
+    // padding: 1.25rem 1.25rem 1.25rem 4.5rem !important;
+    padding: 1.25rem 1.25rem 1.25rem 1.25rem !important;
+
+    background-color: $success;
+    color: $success-inverse;
 
 	.toastr-close-button {
    		outline: none !important;

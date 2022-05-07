@@ -90,3 +90,9 @@ $mode: default;
     user-select: none;
     -webkit-user-select: none;
 }
+
+.toast-message {
+    position: fixed;
+    top: 100px;
+    right: 100px;
+}

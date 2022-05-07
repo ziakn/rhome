@@ -142,6 +142,28 @@ class UserService {
     ).then(res => res.json());
   }
 
+  getChecklist() {
+    return fetch(
+      IP + '/checklist/get',
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
+  updateChecklist(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/checklist/update", requestOptions)
+      .then((res) => res.json());
+  }
+
   getAllRequests() {
     return fetch(
       IP + '/requests/getall',

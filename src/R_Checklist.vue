@@ -9,7 +9,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">Todo</h3>
+              <h3 class="card-title fw-bolder text-dark">TODO - Basics</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -33,41 +33,19 @@
             <div class="card-body pt-2">
               <template v-for="(item, index) in listBasic" :key="index">
                 <!--begin::Item-->
-                <div
-                  :class="{ 'mb-8': listBasic.length - 1 !== index }"
-                  class="d-flex align-items-center"
-                >
-                  <!--begin::Bullet-->
-                  <span
-                    class="bullet bullet-vertical h-40px"
-                    :class="`bg-${item.color}`"
-                  ></span>
-                  <!--end::Bullet-->
+                <div :class="{ 'mb-8': listBasic.length - 1 !== index }" class="d-flex align-items-center">
+                  <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
 
-                  <!--begin::Checkbox-->
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
-                    <input class="form-check-input" type="checkbox" value="" checked v-if="item.checked" />
-                    <input class="form-check-input" type="checkbox" value="" v-else />
+                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update" />
                   </div>
-                  <!--end::Checkbox-->
 
-                  <!--begin::Description-->
                   <div class="flex-grow-1" style="text-align: left;">
-                    <a
-                      href="#"
-                      class="text-gray-800 text-hover-primary fw-bolder fs-6"
-                      >{{ item.title }}</a
-                    >
-
+                    <span class="text-gray-800 text-hover-primary fw-bolder fs-6" v-html="item.title"></span>
                     <!--<span class="text-muted fw-bold d-block">{{ item.text }}</span>-->
                   </div>
-                  <!--end::Description-->
-
-                  <!--<span
-                    class="badge fs-8 fw-bolder"
-                    :class="`badge-light-${item.color}`"
-                    >New</span
-                  >-->
+                  <!--<span class="badge fs-8 fw-bolder" :class="`badge-light-${item.color}`">New</span>-->
                 </div>
                 <!--end:Item-->
               </template>
@@ -76,6 +54,105 @@
           </div>
           <!--end:List Widget 3-->
 
+
+          <!--begin::List Widget 3-->
+          <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
+            <!--begin::Header-->
+            <div class="card-header border-0">
+              <h3 class="card-title fw-bolder text-dark">TODO - Stay & Work</h3>
+
+              <div class="card-toolbar">
+                <!--begin::Menu-->
+                <!--<button
+                  type="button"
+                  class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary"
+                  data-kt-menu-trigger="click"
+                  data-kt-menu-placement="bottom-end"
+                  data-kt-menu-flip="top-end"
+                >
+                  <span class="svg-icon svg-icon-2">
+                    <inline-svg src="media/icons/duotune/general/gen024.svg" />
+                  </span>
+                </button>-->
+                <!--end::Menu-->
+              </div>
+            </div>
+            <!--end::Header-->
+
+            <!--begin::Body-->
+            <div class="card-body pt-2">
+              <template v-for="(item, index) in listWork" :key="index">
+                <!--begin::Item-->
+                <div :class="{ 'mb-8': listWork.length - 1 !== index }" class="d-flex align-items-center">
+                  <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
+
+                  <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
+                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update" />
+                  </div>
+
+                  <div class="flex-grow-1" style="text-align: left;">
+                    <span class="text-gray-800 text-hover-primary fw-bolder fs-6" v-html="item.title"></span>
+                    <!--<span class="text-muted fw-bold d-block">{{ item.text }}</span>-->
+                  </div>
+                  <!--<span class="badge fs-8 fw-bolder" :class="`badge-light-${item.color}`">New</span>-->
+                </div>
+                <!--end:Item-->
+              </template>
+            </div>
+            <!--end::Body-->
+          </div>
+          <!--end:List Widget 3-->
+
+
+          <!--begin::List Widget 3-->
+          <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
+            <!--begin::Header-->
+            <div class="card-header border-0">
+              <h3 class="card-title fw-bolder text-dark">TODO - Community & Fun</h3>
+
+              <div class="card-toolbar">
+                <!--begin::Menu-->
+                <!--<button
+                  type="button"
+                  class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary"
+                  data-kt-menu-trigger="click"
+                  data-kt-menu-placement="bottom-end"
+                  data-kt-menu-flip="top-end"
+                >
+                  <span class="svg-icon svg-icon-2">
+                    <inline-svg src="media/icons/duotune/general/gen024.svg" />
+                  </span>
+                </button>-->
+                <!--end::Menu-->
+              </div>
+            </div>
+            <!--end::Header-->
+
+            <!--begin::Body-->
+            <div class="card-body pt-2">
+              <template v-for="(item, index) in listCommunity" :key="index">
+                <!--begin::Item-->
+                <div :class="{ 'mb-8': listCommunity.length - 1 !== index }" class="d-flex align-items-center">
+                  <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
+
+                  <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
+                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update" />
+                  </div>
+
+                  <div class="flex-grow-1" style="text-align: left;">
+                    <span class="text-gray-800 text-hover-primary fw-bolder fs-6" v-html="item.title"></span>
+                    <!--<span class="text-muted fw-bold d-block">{{ item.text }}</span>-->
+                  </div>
+                  <!--<span class="badge fs-8 fw-bolder" :class="`badge-light-${item.color}`">New</span>-->
+                </div>
+                <!--end:Item-->
+              </template>
+            </div>
+            <!--end::Body-->
+          </div>
+          <!--end:List Widget 3-->
 
 
       <!--</div>
@@ -87,8 +164,9 @@
 <script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-// import useUserService from "@/r_services/RService.js";
+import useUserService from "@/r_services/RService.js";
 // import Swal from "sweetalert2/dist/sweetalert2.min.js";
+import toastr from "toastr";
 
 export default defineComponent({
   name: "Checklist",
@@ -97,35 +175,45 @@ export default defineComponent({
   },
   data() {
     return {
+      listWork: [],
+      listCommunity: [],
       listBasic: [
+        // // {
+        // //   color: "success",
+        // //   title: "Do you need a VISA?",
+        // //   text: "Due in 2 Days",
+        // //   checked: true,
+        // // },
         // {
         //   color: "success",
         //   title: "Do you need a VISA?",
-        //   text: "Due in 2 Days",
         //   checked: true,
         // },
-        {
-          color: "success",
-          title: "Do you need a VISA?",
-          checked: true,
-        },
-        {
-          // color: "warning",
-          color: "secondary",
-          title: "Will this affect your personal tax?",
-        },
-        {
-          color: "secondary",
-          title: "Are there any travel restrictions?",
-        },
-        {
-          color: "danger",
-          title: "Is your insurance covering this?",
-        },
+        // {
+        //   // color: "warning",
+        //   color: "secondary",
+        //   title: "Will this affect your personal tax?",
+        // },
+        // {
+        //   color: "secondary",
+        //   title: "Are there any travel restrictions?",
+        // },
+        // {
+        //   color: "danger",
+        //   title: "Is your insurance covering this?",
+        // },
       ],
     }
   },
   mounted() {
+    var that = this;
+    useUserService.getChecklist().then((data) => {
+      console.log(data);
+      that.listBasic = data["basic"];
+      that.listWork = data["stay_and_work"];
+      that.listCommunity = data["community"];
+    });
+
     // this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     // var that = this;
     // useUserService.getUserData().then((data) => {
@@ -145,6 +233,38 @@ export default defineComponent({
     // console.log(this.tripsData1);
   },
   methods: {
+    update() {
+      var arr = [];
+      document.querySelectorAll(".checkbox").forEach((el) => {
+        arr.push(el.checked);
+      });
+
+      console.log(arr);
+
+      useUserService.updateChecklist(arr).then((data) => {
+        console.log(data);
+
+        toastr.options = {
+          "closeButton": false,
+          "debug": false,
+          "newestOnTop": false,
+          "progressBar": false,
+          "positionClass": "toastr-top-right",
+          "preventDuplicates": false,
+          "onclick": null,
+          "showDuration": "300",
+          "hideDuration": "1000",
+          "timeOut": "5000",
+          "extendedTimeOut": "1000",
+          "showEasing": "swing",
+          "hideEasing": "linear",
+          "showMethod": "fadeIn",
+          "hideMethod": "fadeOut"
+        };
+
+        toastr.success("Updated checklist!");
+      });
+    }
   },
   setup() {
     onMounted(() => {
