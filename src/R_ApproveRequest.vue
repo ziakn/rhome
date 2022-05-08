@@ -500,6 +500,7 @@ export default defineComponent({
         { "key": "The destination country is in the EU/in our database.", "value": this.risks['4.2'] },
         { "key": "There are no client meetings in the destination country.", "value": this.risks['4.3'] },
         { "key": "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4'] },
+        { "key": "GDPR needs to be considered.", "value": this.risks['5.0'] },
       ]);
 
       this.table_social_security.length = 0;
