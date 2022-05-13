@@ -172,6 +172,7 @@ export default defineComponent({
   name: "Checklist",
   props: {
     widgetClasses: String,
+    tripid: Number
   },
   data() {
     return {
@@ -207,7 +208,7 @@ export default defineComponent({
   },
   mounted() {
     var that = this;
-    useUserService.getChecklist().then((data) => {
+    useUserService.getChecklist(this.tripid).then((data) => {
       console.log(data);
       that.listBasic = data["basic"];
       that.listWork = data["stay_and_work"];
@@ -241,7 +242,7 @@ export default defineComponent({
 
       console.log(arr);
 
-      useUserService.updateChecklist(arr).then((data) => {
+      useUserService.updateChecklist(arr, this.tripid).then((data) => {
         console.log(data);
 
         toastr.options = {

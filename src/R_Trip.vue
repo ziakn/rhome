@@ -28,6 +28,8 @@
 
         <div class="w-lg-500px">
         </div> <!-- w-large -->
+
+        <R_Checklist :tripid="id_" />
       </div>
     </div>
   </div>
@@ -42,10 +44,12 @@ import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { Timeline } from "vis-timeline/standalone";
 import * as d3 from "d3";
+import R_Checklist from "@/R_Checklist.vue";
 // import $ from 'jquery';
 
 export default defineComponent({
   name: "create_trip",
+  components: {R_Checklist},
   data() {
     return {
       tableData1: [],
@@ -67,8 +71,6 @@ export default defineComponent({
     id_: {
       default: -1,
     },
-  },
-  components: {
   },
   created() {
     this.router = useRouter();
@@ -260,7 +262,7 @@ export default defineComponent({
   },
   setup() {
     onMounted(() => {
-      setCurrentPageBreadcrumbs("Approve trip request", []);
+      setCurrentPageBreadcrumbs("Trip request", []);
     });
 
     return {

@@ -142,9 +142,9 @@ class UserService {
     ).then(res => res.json());
   }
 
-  getChecklist() {
+  getChecklist(tripid) {
     return fetch(
-      IP + '/checklist/get',
+      IP + '/checklist/get/' + tripid,
       {
         mode: cors,
         credentials: 'include'
@@ -152,7 +152,7 @@ class UserService {
     ).then(res => res.json());
   }
 
-  updateChecklist(data) {
+  updateChecklist(data, tripid) {
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -160,7 +160,7 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/checklist/update", requestOptions)
+    return fetch(IP + "/checklist/update/" + tripid, requestOptions)
       .then((res) => res.json());
   }
 
