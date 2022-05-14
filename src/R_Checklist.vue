@@ -7,9 +7,17 @@
 
           <!--begin::List Widget 3-->
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
+
+            <div class="card-header border-0">
+              <h2 class="fw-bolder text-dark">Checklist for your journey</h2>
+              <p>The following checklist ensures you are ready and prepared for your journey. This includes compliance topics that are mandatory, but also simple checks for whether you have good Wifi or a good place to work in your destination country.</p>
+              <p>We encourage you to go through this checklist!</p>
+            </div>
+
+
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Basics</h3>
+              <h3 class="card-title fw-bolder text-dark">TODO - Basics [MANDATORY]</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -33,7 +41,7 @@
             <div class="card-body pt-2">
               <template v-for="(item, index) in listBasic" :key="index">
                 <!--begin::Item-->
-                <div :class="{ 'mb-8': listBasic.length - 1 !== index }" class="d-flex align-items-center">
+                <div :class="{ 'mb-7': listBasic.length - 1 !== index }" class="d-flex align-items-center">
                   <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
 
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
@@ -47,6 +55,25 @@
                   </div>
                   <!--<span class="badge fs-8 fw-bolder" :class="`badge-light-${item.color}`">New</span>-->
                 </div>
+
+                <div class="flex row g-5 g-xl-8 mb-8">
+                  <div v-for="(partner, i) in item.partners" class="col-xl-6" :key="i">
+                    <a :href="partner['url']" class="card hoverable bg-primary mb-5" target="_blank">
+                      <div class="card-body">
+                        <!--<span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
+                          <inline-svg src="/media/icons2/stockholm/General/User.svg" />
+                        </span>-->
+                        <div :class="`text-inverse-primary`" class="fw-bolder fs-3 mb-2 mt-0">
+                          {{ partner["name"] }}
+                        </div>
+                        <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+                          {{ partner["desc"] }}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
                 <!--end:Item-->
               </template>
             </div>
@@ -83,7 +110,7 @@
             <div class="card-body pt-2">
               <template v-for="(item, index) in listWork" :key="index">
                 <!--begin::Item-->
-                <div :class="{ 'mb-8': listWork.length - 1 !== index }" class="d-flex align-items-center">
+                <div :class="{ 'mb-7': listWork.length - 1 !== index }" class="d-flex align-items-center">
                   <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
 
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
@@ -97,6 +124,25 @@
                   </div>
                   <!--<span class="badge fs-8 fw-bolder" :class="`badge-light-${item.color}`">New</span>-->
                 </div>
+
+                <div class="flex row g-5 g-xl-8 mb-8">
+                  <div v-for="(partner, i) in item.partners" class="col-xl-6" :key="i">
+                    <a :href="partner['url']" class="card hoverable bg-primary mb-5" target="_blank">
+                      <div class="card-body">
+                        <!--<span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
+                          <inline-svg src="/media/icons2/stockholm/General/User.svg" />
+                        </span>-->
+                        <div :class="`text-inverse-primary`" class="fw-bolder fs-3 mb-2 mt-0">
+                          {{ partner["name"] }}
+                        </div>
+                        <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+                          {{ partner["desc"] }}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
                 <!--end:Item-->
               </template>
             </div>
@@ -133,7 +179,7 @@
             <div class="card-body pt-2">
               <template v-for="(item, index) in listCommunity" :key="index">
                 <!--begin::Item-->
-                <div :class="{ 'mb-8': listCommunity.length - 1 !== index }" class="d-flex align-items-center">
+                <div :class="{ 'mb-7': listCommunity.length - 1 !== index }" class="d-flex align-items-center">
                   <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
 
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
@@ -147,6 +193,25 @@
                   </div>
                   <!--<span class="badge fs-8 fw-bolder" :class="`badge-light-${item.color}`">New</span>-->
                 </div>
+
+                <div class="flex row g-5 g-xl-8 mb-8">
+                  <div v-for="(partner, i) in item.partners" class="col-xl-6" :key="i">
+                    <a :href="partner['url']" class="card hoverable bg-primary mb-5" target="_blank">
+                      <div class="card-body">
+                        <!--<span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
+                          <inline-svg src="/media/icons2/stockholm/General/User.svg" />
+                        </span>-->
+                        <div :class="`text-inverse-primary`" class="fw-bolder fs-3 mb-2 mt-0">
+                          {{ partner["name"] }}
+                        </div>
+                        <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+                          {{ partner["desc"] }}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+
                 <!--end:Item-->
               </template>
             </div>

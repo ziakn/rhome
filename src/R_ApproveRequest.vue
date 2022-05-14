@@ -486,28 +486,28 @@ export default defineComponent({
       this.tableData1 = [data];
       this.table_internal_policy.length = 0;
       this.table_internal_policy.push.apply(this.table_internal_policy, [
-        { "key": "Nationality/citizenship bears no risk.", "value": this.risks['3.2'] },
-        { "key": "Employee has no signatory rights.", "value": this.risks['3.4'] },
-        { "key": "Employee has no leadership role.", "value": this.risks['3.5'] },
-        { "key": "Employee has no sales role.", "value": this.risks['3.6'] },
-        { "key": "Trip duration does not exceed treshold.", "value": this.risks['4.1'] },
-        { "key": "Destination country is allowed.", "value": this.risks['4.2'] },
+        { "key": this.risks['3.2']["reason"] || "Nationality/citizenship bears no risk.", "value": this.risks['3.2']["type"] },
+        { "key": this.risks['3.4']["reason"] || "Employee has no signatory rights.", "value": this.risks['3.4']["type"] },
+        { "key": this.risks['3.5']["reason"] || "Employee has no leadership role.", "value": this.risks['3.5']["type"] },
+        { "key": this.risks['3.6']["reason"] || "Employee has no sales role.", "value": this.risks['3.6']["type"] },
+        { "key": this.risks['4.1']["reason"] || "Trip duration does not exceed treshold.", "value": this.risks['4.1']["type"] },
+        { "key": this.risks['4.2.1']["reason"] || "Destination country is allowed.", "value": this.risks['4.2.1']["type"] },
         { "key": "Coming home span is sufficient.", "value": "UNKNOWN" },
       ]);
 
       this.table_compliance_risks.length = 0;
       this.table_compliance_risks.push.apply(this.table_compliance_risks, [
-        { "key": "The destination country is in the EU/in our database.", "value": this.risks['4.2'] },
-        { "key": "There are no client meetings in the destination country.", "value": this.risks['4.3'] },
-        { "key": "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4'] },
-        { "key": "GDPR needs to be considered.", "value": this.risks['5.0'] },
+        { "key": this.risks['4.2']["reason"] || "The destination country is in the EU/in our database.", "value": this.risks['4.2']["type"] },
+        { "key": this.risks['4.3']["reason"] || "There are no client meetings in the destination country.", "value": this.risks['4.3']["type"] },
+        { "key": this.risks['4.4']["reason"] || "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4']["type"] },
+        { "key": this.risks['5.0']["reason"] ||"GDPR needs to be considered.", "value": this.risks['5.0']["type"] },
       ]);
 
       this.table_social_security.length = 0;
       this.table_social_security.push.apply(this.table_social_security, [
-        { "key": "No cross-border commute.", "value": this.risks['4.5'] },
-        { "key": "Previous visits to destination country in last 12 months do not exceed threshold.", "value": this.risks['4.6'] },
-        { "key": "Previous visits to other countries in the last 12 months do not exceed threshold.", "value": this.risks['4.7'] },
+        { "key": this.risks['4.5']["reason"] || "No cross-border commute.", "value": this.risks['4.5']["type"] },
+        { "key": this.risks['4.6']["reason"] || "Previous visits to destination country in last 12 months do not exceed threshold.", "value": this.risks['4.6']["type"] },
+        { "key": this.risks['4.7']["reason"] || "Previous visits to other countries in the last 12 months do not exceed threshold.", "value": this.risks['4.7']["type"] },
         { "key": "Number of employees does not exceed 5% of the total workforce in the destination country.", "value": "UNKNOWN" },
         { "key": "Citizenship is not critical for a Visa application.", "value": "UNKNOWN" },
       ]);

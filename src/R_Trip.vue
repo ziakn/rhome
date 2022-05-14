@@ -8,7 +8,6 @@
 
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
-
         <div class="d-flex flex-row px-8">
             <div class="d-flex flex-column w-450px">
                 <h3>Trip information</h3>
@@ -28,6 +27,17 @@
 
         <div class="w-lg-500px">
         </div> <!-- w-large -->
+
+        <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
+
+          <div class="card-header border-0 flex-column">
+            <h3 class="fw-bolder text-dark">Status: {{ status_ }}</h3>
+            <p v-if="status_ == 'Pending' ||status_ == 'Consultation'">The employer is notified.</p>
+            <p v-else>Awesome - it looks like your trip is approved!</p>
+          </div>
+        </div>
+
+        <div class="separator my-10"></div>
 
         <R_Checklist :tripid="id_" />
       </div>
@@ -63,6 +73,7 @@ export default defineComponent({
       selectCrossBorderCommute: "No",
       selectDestinationBefore: "No",
       selectOtherCountry: "No",
+      status_: "",
       startDate: null,
       endDate: null,
     }
@@ -98,6 +109,7 @@ export default defineComponent({
       this.selectCrossBorderCommute = data["cross_border_commute"];
       this.selectDestinationBefore = data["destination_before"];
       this.selectOtherCountry = data["other_country"];
+      this.status_ = data["status"];
 
       var that = this;
       d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function(loadData) {
