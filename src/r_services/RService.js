@@ -1,6 +1,6 @@
-const IP = "http://127.0.0.1:5105";
+// const IP = "http://127.0.0.1:5105";
 // const IP = "https://rhomeapi.overpassage.com";
-// const IP = "https://dashboard.rhome.world/api/";
+const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
 let cors = "cors";
