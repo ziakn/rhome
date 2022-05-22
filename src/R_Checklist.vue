@@ -17,7 +17,7 @@
 
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Basics [MANDATORY]</h3>
+              <h3 class="card-title fw-bolder text-dark">To Do - Basics [MANDATORY]</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -86,7 +86,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Stay & Work</h3>
+              <h3 class="card-title fw-bolder text-dark">To Do - Stay & Work</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -155,7 +155,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Community & Fun</h3>
+              <h3 class="card-title fw-bolder text-dark">To Do - Community & Fun</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
