@@ -456,8 +456,6 @@ export default defineComponent({
       }
       this.verdict = data["verdict"];
       this.infos = data["infos"];
-        console.log("˜ZZZZZZZZZZZZ");
-      console.log(data);
 
       var that = this;
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
