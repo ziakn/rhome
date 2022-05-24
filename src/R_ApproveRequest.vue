@@ -246,9 +246,47 @@
           </div>
 
           <div class="d-flex flex-column flex-row-fluid">
-            <svg id="mapviz"></svg
-            ><!-- width="500" height="400"></svg>-->
-          </div>
+            <svg id="mapviz"></svg><!-- width="500" height="400"></svg>-->
+
+            <div v-if="this.table_infos.length > 0" class="px-8">
+              <p style="position:relative" class="mt-6">
+                  <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                      <a class=""
+                        data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                        tabindex="0"
+                        data-bs-trigger="focus"
+                        title="Supporting information"
+                        data-bs-content="This section lists a set of further points to consider when taking this trip."
+                      >
+                        More
+                      </a>
+                  </span>
+                  <b>Further points to consider</b>
+              </p>
+              <!--begin::Table container-->
+              <div class="table-responsive">
+                <!--begin::Table-->
+                <table
+                  class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                >
+                  <!--begin::Table body-->
+                  <tbody>
+                    <template
+                      v-for="(item, index) in this.table_infos"
+                      :key="index"
+                    >
+                      <tr>
+                        <td>{{ item }}</td>
+                      </tr>
+                    </template>
+                  </tbody>
+                  <!--end::Table body-->
+                </table>
+                <!--end::Table-->
+              </div>
+              <!--end::Table container-->
+              </div>
+            </div>
         </div>
 
         <div class="separator my-10"></div>
@@ -330,6 +368,7 @@ export default defineComponent({
   data() {
     return {
       verdict: "",
+      infos: [],
       risks: {},
       tz_diff: "",
       is_eu: "",
@@ -346,6 +385,7 @@ export default defineComponent({
       selectOtherCountry: "No",
       startDate: null,
       endDate: null,
+      table_infos: [],
       table_internal_policy: [
         { "key": "-", "value": "-" }
       ],
@@ -415,9 +455,11 @@ export default defineComponent({
         this.is_eu = "Yes"
       }
       this.verdict = data["verdict"];
+      this.infos = data["infos"];
 
       var that = this;
-      d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
+      // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
+      d3.json("https://gist.githubusercontent.com/instance01/f6e0f325cdd230b615054e60d8fb8fcd/raw/493e71c0a621ba710d38f880cb5b4b8b6094183d/worldgeo.json").then(function (loadData) {
         let topo = loadData; // eslint-disable-line
         console.log(topo);
         var marker_coords = [];
@@ -484,6 +526,9 @@ export default defineComponent({
       });
 
       this.tableData1 = [data];
+      this.table_infos.length = 0;
+      this.table_infos.push.apply(this.table_infos, this.infos);
+
       this.table_internal_policy.length = 0;
       this.table_internal_policy.push.apply(this.table_internal_policy, [
         { "key": this.risks['3.2']["reason"] || "Nationality/citizenship bears no risk.", "value": this.risks['3.2']["type"] },

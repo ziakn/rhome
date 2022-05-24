@@ -17,7 +17,7 @@
 
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Basics [MANDATORY]</h3>
+              <h3 class="card-title fw-bolder text-dark">To Do - Basics [MANDATORY]</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -58,15 +58,15 @@
 
                 <div class="flex row g-5 g-xl-8 mb-8">
                   <div v-for="(partner, i) in item.partners" class="col-xl-6" :key="i">
-                    <a :href="partner['url']" class="card hoverable bg-primary mb-5" target="_blank">
+                    <a :href="partner['url']" class="card hoverable mb-5 border border-primary border-dashed" target="_blank">
                       <div class="card-body">
                         <!--<span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
                           <inline-svg src="/media/icons2/stockholm/General/User.svg" />
                         </span>-->
-                        <div :class="`text-inverse-primary`" class="fw-bolder fs-3 mb-2 mt-0">
+                        <div :class="`text-primary`" class="fw-bolder fs-3 mb-2 mt-0">
                           {{ partner["name"] }}
                         </div>
-                        <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+                        <div :class="`text-primary`" class="fw-bold fs-7">
                           {{ partner["desc"] }}
                         </div>
                       </div>
@@ -86,7 +86,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Stay & Work</h3>
+              <h3 class="card-title fw-bolder text-dark">To Do - Stay & Work</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -127,15 +127,15 @@
 
                 <div class="flex row g-5 g-xl-8 mb-8">
                   <div v-for="(partner, i) in item.partners" class="col-xl-6" :key="i">
-                    <a :href="partner['url']" class="card hoverable bg-primary mb-5" target="_blank">
+                    <a :href="partner['url']" class="card hoverable mb-5 border border-primary border-dashed" target="_blank">
                       <div class="card-body">
                         <!--<span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
                           <inline-svg src="/media/icons2/stockholm/General/User.svg" />
                         </span>-->
-                        <div :class="`text-inverse-primary`" class="fw-bolder fs-3 mb-2 mt-0">
+                        <div :class="`text-primary`" class="fw-bolder fs-3 mb-2 mt-0">
                           {{ partner["name"] }}
                         </div>
-                        <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+                        <div :class="`text-primary`" class="fw-bold fs-7">
                           {{ partner["desc"] }}
                         </div>
                       </div>
@@ -155,7 +155,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">TODO - Community & Fun</h3>
+              <h3 class="card-title fw-bolder text-dark">To Do - Community & Fun</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -196,15 +196,15 @@
 
                 <div class="flex row g-5 g-xl-8 mb-8">
                   <div v-for="(partner, i) in item.partners" class="col-xl-6" :key="i">
-                    <a :href="partner['url']" class="card hoverable bg-primary mb-5" target="_blank">
+                    <a :href="partner['url']" class="card hoverable mb-5 border border-primary border-dashed" target="_blank">
                       <div class="card-body">
                         <!--<span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
                           <inline-svg src="/media/icons2/stockholm/General/User.svg" />
                         </span>-->
-                        <div :class="`text-inverse-primary`" class="fw-bolder fs-3 mb-2 mt-0">
+                        <div :class="`text-primary`" class="fw-bolder fs-3 mb-2 mt-0">
                           {{ partner["name"] }}
                         </div>
-                        <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+                        <div :class="`text-primary`" class="fw-bold fs-7">
                           {{ partner["desc"] }}
                         </div>
                       </div>
