@@ -36,6 +36,29 @@
       </router-link>
       <!--end::Statistics Widget 5-->
     </div>
+
+    <!-- statistic segment card  -->
+
+    <div class="col-xl-4">
+      <!--begin::Statistics Widget 5-->
+      <router-link to="/list_requests" class="card hoverable bg-warning">
+        <div class="card-body">
+          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
+            <inline-svg src="/media/icons/duotune/graphs/gra001.svg" />
+          </span>
+          <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
+          0
+           <!-- <i class="fas fa-chart-pie text-secondary fs-1 "></i> 350 Worldwide -->
+            <!-- {{ tableData2.length }} -->
+          </div>
+          <div :class="`text-inverse-success`" class="fw-bold fs-7">
+            Statistics
+          </div>
+        </div>
+      </router-link>
+      <!--end::Statistics Widget 5-->
+    </div>
+    <!-- end of statistic segment  -->
   </div>
 
   <div v-if="this.isEmployer" class="card">
