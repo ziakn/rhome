@@ -138,6 +138,15 @@
               >
                 Back
               </button>
+              
+              <router-link to="/idontknow">
+                <button
+                  type="button"
+                  class="btn btn-light"
+                >
+                  I dont know
+                </button>
+              </router-link>
             </div>
             <!--end::Wrapper-->
 
