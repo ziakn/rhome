@@ -1,5 +1,8 @@
 <template>
 <h1 style="color:black;">{{title}}</h1>
+<!-- <h2>{{allTrips}}</h2> -->
+<Card title="Statistics" />
+<Lists />
 </template>
 
 <script>
@@ -7,41 +10,37 @@ import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
+import Lists from "@/components/widgets/lists/Widget6.vue";
+import Card from "@/components/cards/Card.vue";
+
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 
 export default defineComponent({
   name: "getting-started",
+  components:{
+    Lists,
+    Card
+  },
   data() {
     return {
         title:"hey statistics page right here",
-      isEmployer: true,
-      tableData1: [],
-      tableData2: [],
-      tripsData1: [],
+      allTrips:[],
       company_missing: false,
       invite_mail: "",
       modal: null,
     }
   },
   mounted() {
-    this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
+    // this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
-    useUserService.getUserData().then((data) => {
+    useUserService.getAllTrips().then((data) => {
       console.log(data);
-      that.isEmployer = data["type"] == "company";
+      that.allTrips = data.data;
       this.company_missing = data["company_details"] == null;
     });
-    useUserService.getAllEmployees().then((data) => {
-      that.tableData1 = data;
-    });
-    useUserService.getAllRequests().then((data) => {
-      that.tableData2 = data;
-    });
-    useUserService.getTrips().then((data) => {
-      that.tripsData1 = data;
-    });
-    console.log(this.tripsData1);
+
+    console.log(this.allTrips , "from all trips line 33");
   },
   methods: {
     send_invite() {

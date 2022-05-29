@@ -120,7 +120,14 @@ class UserService {
       credentials: "include",
     }).then((res) => res.json());
   }
-
+  getAllTrips() {
+    return fetch(IP + "/company/trips", {
+      mode: cors,
+      credentials: "include",
+    })
+      .then((res) => res.json())
+      .catch((err) => console.log(err));
+  }
   deleteTrip(id_) {
     return fetch(IP + "/trips/delete/" + id_, {
       mode: cors,
