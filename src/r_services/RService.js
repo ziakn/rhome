@@ -184,6 +184,18 @@ class UserService {
     ).then(res => res.json());
   }
 
+  updateA1Status(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/seta1status", requestOptions)
+      .then((res) => res.json());
+  }
+
   updateRequestStatus(data) {
     const requestOptions = {
       method: "POST",
