@@ -359,6 +359,17 @@ class UserService {
       .then((res) => res.json());
   }
 
+  // zm 21-05-2022
+  deleteAccount(id_) {
+    return fetch(
+      IP + 'accounts/delete/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
+  }
+
   // ----
 
   getColorsCookie() {
