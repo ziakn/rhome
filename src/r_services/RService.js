@@ -1,6 +1,6 @@
-const IP = "http://127.0.0.1:5105";
+// const IP = "http://127.0.0.1:5105";
 // const IP = "https://rhomeapi.overpassage.com";
-// const IP = "https://dashboard.rhome.world/api/";
+const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
 let cors = "cors";
@@ -120,14 +120,14 @@ class UserService {
       credentials: "include",
     }).then((res) => res.json());
   }
+
   getAllTrips() {
     return fetch(IP + "/company/trips", {
       mode: cors,
       credentials: "include",
-    })
-      .then((res) => res.json())
-      .catch((err) => console.log(err));
+    }).then((res) => res.json());
   }
+
   deleteTrip(id_) {
     return fetch(IP + "/trips/delete/" + id_, {
       mode: cors,
@@ -252,8 +252,7 @@ class UserService {
     return fetch(IP + "/accounts/get", {
       mode: cors,
       credentials: "include",
-    })
-      .then((res) => {
+    }).then((res) => res.json().then((res) => {
         console.log("Getting sync user data");
         console.log("from get authenticated", res);
         if ("error" in res) {
@@ -267,7 +266,7 @@ class UserService {
         console.log(isAuthenticated_);
         return res;
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.log(err)));
   }
 
   getEmployerAccount(id_) {

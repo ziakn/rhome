@@ -41,13 +41,13 @@
 
     <div class="col-xl-4">
       <!--begin::Statistics Widget 5-->
-      <router-link to="/list_requests" class="card hoverable bg-warning">
+      <router-link to="/trips/statistics" class="card hoverable bg-warning">
         <div class="card-body">
           <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
             <inline-svg src="/media/icons/duotune/graphs/gra001.svg" />
           </span>
           <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-          0
+              -
            <!-- <i class="fas fa-chart-pie text-secondary fs-1 "></i> 350 Worldwide -->
             <!-- {{ tableData2.length }} -->
           </div>
@@ -230,6 +230,7 @@ export default defineComponent({
     this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
     useUserService.getUserData().then((data) => {
+      console.log("FUCK YOU");
       console.log(data);
       that.isEmployer = data["type"] == "company";
       this.company_missing = data["company_details"] == null;

@@ -19,7 +19,7 @@
           data-kt-menu-flip="bottom"
         >
           <span class="svg-icon svg-icon-1">
-            <inline-svg src="media/icons/duotune/general/gen025.svg" />
+            <inline-svg src="/media/icons/duotune/general/gen025.svg" />
           </span>
         </div>
         <!--<KTQuickLinksMenu></KTQuickLinksMenu>-->
@@ -41,7 +41,7 @@
           data-kt-menu-flip="bottom"
         >
           <img
-            src="media/avatars/blank.png"
+            src="/media/avatars/blank.png"
             alt="metronic"
             class="h-25px w-25px rounded"
           />
