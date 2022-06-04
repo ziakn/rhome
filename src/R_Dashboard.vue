@@ -159,8 +159,14 @@
                     <td>
                       {{ item.status }}
                     </td>
-
+                    
                     <td class="text-end">
+                      <router-link :to="'/trip/' + item.id" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
+                        <span class="svg-icon svg-icon-3">
+                          <inline-svg src="media/icons/duotune/general/gen004.svg" />
+                        </span>
+                      </router-link>
+
                       <router-link :to="'/edit_trip/' + item.id" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1">
                         <span class="svg-icon svg-icon-3">
                           <inline-svg src="media/icons/duotune/art/art005.svg" />
