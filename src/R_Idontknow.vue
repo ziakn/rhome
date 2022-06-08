@@ -21,5 +21,12 @@
 </template>
 
 <script lang="js">
-
+import useUserService from "@/r_services/RService.js";
+import { defineComponent, onMounted } from "vue";
+export default defineComponent({
+  name: "i_dont_know",
+  mounted() {
+    useUserService.updateCounter();
+  }, 
+});
 </script>
