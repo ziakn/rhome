@@ -3,24 +3,6 @@
   <div v-if="this.isEmployer" class="row g-5 g-xl-8 mb-8">
     <div class="col-xl-4">
       <!--begin::Statistics Widget 5-->
-      <router-link to="/list_employees" class="card hoverable bg-primary">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons2/stockholm/General/User.svg" />
-          </span>
-          <div :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
-            {{ tableData1.length }}
-          </div>
-          <div :class="`text-inverse-primary`" class="fw-bold fs-7">
-            Employees
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
-
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
       <router-link to="/list_requests" class="card hoverable bg-success">
         <div class="card-body">
           <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
@@ -31,6 +13,24 @@
           </div>
           <div :class="`text-inverse-success`" class="fw-bold fs-7">
             Requests
+          </div>
+        </div>
+      </router-link>
+      <!--end::Statistics Widget 5-->
+    </div>
+
+    <div class="col-xl-4">
+      <!--begin::Statistics Widget 5-->
+      <router-link to="/list_employees" class="card hoverable bg-primary">
+        <div class="card-body">
+          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
+            <inline-svg src="/media/icons2/stockholm/General/User.svg" />
+          </span>
+          <div :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
+            {{ tableData1.length }}
+          </div>
+          <div :class="`text-inverse-primary`" class="fw-bold fs-7">
+            Employees
           </div>
         </div>
       </router-link>
@@ -230,8 +230,6 @@ export default defineComponent({
     this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
     useUserService.getUserData().then((data) => {
-      console.log("FUCK YOU");
-      console.log(data);
       that.isEmployer = data["type"] == "company";
       this.company_missing = data["company_details"] == null;
     });

@@ -152,33 +152,68 @@
 
       </div>
 
+      <div class="d-flex flex-column flex-row-fluid" style="align-items: flex-end">
+        <div>
+          <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-primary" style="display:inline-flex;float:right;"> 
+              <input class="form-check-input" type="radio" checked="checked" readonly />
+            <span class="px-2">Destination of trip</span>
+          </div>
+          <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success" style="display:inline-flex;float:right;"> 
+              <input class="form-check-input" type="radio" checked="checked" readonly />
+            <span class="px-2">Origin country of company</span>
+          </div>
+        </div>
+      </div>
+
+      <Map ref="map" />
+
     </div>
   </div>
 </template>
 
-<script lang="ts">
+<script lang="js">
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
 import { getIllustrationsPath } from "@/core/helpers/assets";
 // import Dropdown2 from "@/components/dropdown/Dropdown2.vue";
 import useUserService from "@/r_services/RService.js";
+import Map from "@/Map.vue";
 // import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 
 export default defineComponent({
   name: "dashboard_employer",
   components: {
+    Map,
     // Datatable,
     // Dropdown2
   },
   mounted() {
+    var that = this;
+
     useUserService.getAllRequests().then((data) => {
       console.log(data);
       this.loading = false;
       this.tableData1 = data;
+
+      console.log(data);
+      data.forEach((item) => {
+        that.countries.push(item["destination_country"]);
+      });
+      var company_country = "";
+      if (that.countries.length > 0) {
+        company_country = data[0]["company_details"]["country"];
+        that.countries.push(company_country);
+      }
+
+      console.log("#############################################");
+      console.log(that.countries);
+
+      that.$refs.map.load(that.countries, company_country);
     });
   },
   data() {
     return {
+      countries: [],
       loading: true,
       checkedRows: [],
       tableData1: [],
