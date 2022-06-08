@@ -289,7 +289,7 @@ export default defineComponent({
             .attr('y', y - 11)
             .attr('width', 12)
             .attr('height', 12)
-            .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")
+            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
           imgs.push(img);
         }
 

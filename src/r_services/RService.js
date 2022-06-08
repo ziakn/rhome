@@ -14,7 +14,6 @@ var userData = null;
 
 //export default class UserService {
 class UserService {
-
   isAuthenticated() {
     return isAuthenticated_;
   }
@@ -23,20 +22,18 @@ class UserService {
     console.log(firstRun, userData);
     if (firstRun || userData == null) {
       firstRun = false;
-      await this.getUser()
+      await this.getUser();
       console.log("done getting");
+      console;
     }
     return userData;
   }
 
   getCountries() {
-    return fetch(
-      IP + '/countries',
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/countries", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   createCompany(data) {
@@ -47,8 +44,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/companies/create", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/companies/create", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   createEmployee(data) {
@@ -59,8 +57,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/employees/create", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/employees/create", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   deleteEmployee(data) {
@@ -71,8 +70,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/employees/delete", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/employees/delete", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   saveRhomer(data) {
@@ -83,8 +83,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/rhomer/create", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/rhomer/create", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   createTrip(data) {
@@ -95,8 +96,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/trips/create", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/trips/create", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   updateTrip(data) {
@@ -107,49 +109,46 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/trips/update", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/trips/update", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   getTrip(id_) {
-    return fetch(
-      IP + '/trips/get/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/trips/get/" + id_, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
+  }
+
+  getAllTrips() {
+    return fetch(IP + "/company/trips", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   deleteTrip(id_) {
-    return fetch(
-      IP + '/trips/delete/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/trips/delete/" + id_, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
-  
   getTrips() {
-    return fetch(
-      IP + '/trips/getall',
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/trips/getall", {
+      mode: cors,
+      credentials: "include",
+    })
+      .then((res) => res.json())
+      .catch((err) => console.log(err));
   }
 
   getChecklist(tripid) {
-    return fetch(
-      IP + '/checklist/get/' + tripid,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/checklist/get/" + tripid, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   updateChecklist(data, tripid) {
@@ -160,28 +159,37 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/checklist/update/" + tripid, requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/checklist/update/" + tripid, requestOptions).then(
+      (res) => res.json()
+    );
   }
 
   getAllRequests() {
-    return fetch(
-      IP + '/requests/getall',
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/requests/getall", {
+      mode: cors,
+      credentials: "include",
+    })
+      .then((res) => res.json())
+      .catch((err) => console.log(err));
   }
 
   getRequest(id_) {
-    return fetch(
-      IP + '/requests/get/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/requests/get/" + id_, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
+  }
+
+  updateA1Status(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/seta1status", requestOptions)
+      .then((res) => res.json());
   }
 
   updateRequestStatus(data) {
@@ -192,8 +200,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/requests/setstatus", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/requests/setstatus", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   logoutUser() {
@@ -201,13 +210,10 @@ class UserService {
     firstRun = true;
     error = "";
     userData = null;
-    return fetch(
-      IP + '/accounts/logout',
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/accounts/logout", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   loginUser(data) {
@@ -218,86 +224,73 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/accounts/login", requestOptions).then((res) => res.json()).then((res) => {
-      console.log("logging in");
-      console.log(res);
-      if ("error" in res) {
-        isAuthenticated_ = false;
-        error = res["error"];
-      } else {
-        isAuthenticated_ = true;
-        userData = res;
-        firstRun = false;
-      }
-      return res
-    });
+    return fetch(IP + "/accounts/login", requestOptions)
+      .then((res) => res.json())
+      .then((res) => {
+        console.log("logging in");
+        console.log(res);
+        if ("error" in res) {
+          isAuthenticated_ = false;
+          error = res["error"];
+        } else {
+          isAuthenticated_ = true;
+          userData = res;
+          firstRun = false;
+        }
+        return res;
+      });
   }
 
-
-
   getCompanies() {
-    return fetch(
-      IP + '/companies/getall',
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/companies/getall", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   getUser() {
-    return fetch(
-      IP + "/accounts/get",
-      {
-        mode: cors,
-        credentials: "include",
-      }
-    ).then((res) => res.json()).then((res) => {
-      console.log("Getting sync user data");
-      console.log(res);
-      if ("error" in res) {
-        isAuthenticated_ = false;
-        error = res["error"];
-      } else {
-        isAuthenticated_ = true;
-        userData = res;
-        console.log(userData);
-      }
-      console.log(isAuthenticated_);
-      return res
-    });
+    return fetch(IP + "/accounts/get", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json().then((res) => {
+        console.log("Getting sync user data");
+        console.log("from get authenticated", res);
+        if ("error" in res) {
+          isAuthenticated_ = false;
+          error = res["error"];
+        } else {
+          isAuthenticated_ = true;
+          userData = res;
+          console.log(userData);
+        }
+        console.log(isAuthenticated_);
+        return res;
+      })
+      .catch((err) => console.log(err)));
   }
 
   getEmployerAccount(id_) {
-    return fetch(
-      IP + '/accounts/employer/get/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/accounts/employer/get/" + id_, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   getEmployeeAccount(id_) {
-    return fetch(
-      IP + '/accounts/employee/get/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/accounts/employee/get/" + id_, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   getAllEmployees() {
-    return fetch(
-      IP + '/employer/getallemployees',
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "/employer/getallemployees", {
+      mode: cors,
+      credentials: "include",
+    })
+      .then((res) => res.json())
+      .catch((err) => console.log(err));
   }
-
 
   editEmployee(data) {
     const requestOptions = {
@@ -307,8 +300,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/employees/update", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/employees/update", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   editEmployer(data) {
@@ -319,8 +313,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/companies/update", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/companies/update", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   sendInvite(data) {
@@ -331,8 +326,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/companies/invite_company", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/companies/invite_company", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   inviteEmployee(data) {
@@ -343,8 +339,20 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/companies/invite_employee", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/companies/invite_employee", requestOptions).then(
+      (res) => res.json()
+    );
+  }
+
+  // zm 21-05-2022
+  deleteAccount(id_) {
+    return fetch(
+      IP + 'accounts/delete/' + id_,
+      {
+        mode: cors,
+        credentials: 'include'
+      }
+    ).then(res => res.json());
   }
 
   // ----
@@ -377,11 +385,12 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/objectives/update", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/objectives/update", requestOptions).then((res) =>
+      res.json()
+    );
   }
 }
 
 var useUserService = new UserService();
 
-export default new UserService()
+export default new UserService();

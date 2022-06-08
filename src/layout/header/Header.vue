@@ -25,7 +25,7 @@
           id="kt_header_menu_mobile_toggle"
         >
           <span class="svg-icon svg-icon-2x">
-            <inline-svg src="media/icons/duotune/abstract/abs015.svg" />
+            <inline-svg src="/media/icons/duotune/abstract/abs015.svg" />
           </span>
         </div>
       </div>
@@ -36,12 +36,12 @@
         <a href="#">
           <img
             alt="Logo"
-            src="media/logos/rhome_logo.png"
+            src="/media/logos/rhome_logo.png"
             class="logo-default h-35px"
           />
           <img
             alt="Logo"
-            src="media/logos/rhome_logo.png"
+            src="/media/logos/rhome_logo.png"
             class="logo-sticky h-35px"
           />
         </a>

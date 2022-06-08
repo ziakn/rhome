@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory, RouteRecordRaw } from "vue-router";
+import { createRouter, createWebHistory, RouteRecordRaw } from "vue-router";
 import store from "@/store";
 import { Mutations, Actions } from "@/store/enums/StoreEnums";
 import JwtService from "@/core/services/JwtService";
@@ -78,6 +78,11 @@ const routes: Array<RouteRecordRaw> = [
         path: "/idontknow",
         name: "idontknow",
         component: () => import("@/R_IDontKnow.vue"),
+      },
+      {
+        path: "/trips/statistics",
+        name: "allTrip",
+        component: () => import("@/R_Statistics.vue"),
       },
     ],
   },
@@ -207,6 +212,21 @@ const routes: Array<RouteRecordRaw> = [
       // },
     ],
   },
+
+  //zm 19-05-2022
+  {
+    path: "/",
+    component: () => import("@/layout/Layout.vue"),
+    children: [
+    {
+        path: "/account_setting",
+        name: "account_setting",
+        component: () =>
+          import("@/views/crafted/authentication/basic-flow/DeleteAccount.vue"),
+      },
+    ],
+  },
+
   {
     // the 404 route, when none of the above matches
     path: "/404",
@@ -225,7 +245,7 @@ const routes: Array<RouteRecordRaw> = [
 ];
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes,
 });
 

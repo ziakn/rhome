@@ -250,18 +250,18 @@
 
             <div v-if="this.table_infos.length > 0" class="px-8">
               <p style="position:relative" class="mt-6">
-                  <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
-                      <a class=""
-                        data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
-                        tabindex="0"
-                        data-bs-trigger="focus"
-                        title="Supporting information"
-                        data-bs-content="This section lists a set of further points to consider when taking this trip."
-                      >
-                        More
-                      </a>
-                  </span>
-                  <b>Further points to consider</b>
+                <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                    <a class=""
+                      data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                      tabindex="0"
+                      data-bs-trigger="focus"
+                      title="Supporting information"
+                      data-bs-content="This section lists a set of further points to consider when taking this trip."
+                    >
+                      More
+                    </a>
+                </span>
+                <b>Further points to consider</b>
               </p>
               <!--begin::Table container-->
               <div class="table-responsive">
@@ -285,8 +285,24 @@
                 <!--end::Table-->
               </div>
               <!--end::Table container-->
-              </div>
             </div>
+
+            <div class="px-8 mt-5">
+              <p><b>A1 Certificate / A1 Bescheinigung</b></p>
+              <button
+                type="button"
+                class="btn btn-primary btn-success shadow mx-2 mb-5"
+                @click="requesta1"
+                :disabled="a1status == 'Request'"
+              >
+                Request A1 certificate
+              </button>
+                  <br>
+              <span v-if="a1status == 'Request'">Certificate was requested.</span>
+              <span v-if="a1status == 'Done'">Certificate was sent - done.</span>
+
+            </div>
+          </div>
         </div>
 
         <div class="separator my-10"></div>
@@ -368,6 +384,7 @@ export default defineComponent({
   data() {
     return {
       verdict: "",
+      a1status: "",
       infos: [],
       risks: {},
       tz_diff: "",
@@ -450,6 +467,7 @@ export default defineComponent({
       this.selectOtherCountry = data["other_country"];
       this.risks = data["risks"];
       this.tz_diff = data["tz_diff"];
+      this.a1status = data["a1status"];
       this.is_eu = "No";
       if (data["is_eu"]) {
         this.is_eu = "Yes"
@@ -515,7 +533,7 @@ export default defineComponent({
             .attr('y', y-11)
             .attr('width', 12)
             .attr('height', 12)
-            .attr("xlink:href", "rhome_Logo_Pin_Verlauf.png")
+            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
           imgs.push(img);
         }
 
@@ -645,6 +663,25 @@ export default defineComponent({
     },
     approve() {
       this.setStatus("Approved");
+    },
+    requesta1() {
+      this.a1status = "Request";
+
+      var that = this;
+      useUserService.updateA1Status({ "status": "Request", "id": this.id_ }).then((data) => {
+        Swal.fire({
+          text: "Successfully updated A1 status. We will be getting back to you shortly.",
+          icon: "success",
+          buttonsStyling: false,
+          confirmButtonText: "Ok, got it!",
+          customClass: {
+            confirmButton: "btn fw-bold btn-light-primary",
+          },
+        }).then(function () {
+          // that.router.push({ name: "dashboard_employer_list_requests" });
+          // that.a1status = "Request";
+        });
+      });
     },
     consult() {
       this.setStatus("Consultation");

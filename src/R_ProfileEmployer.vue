@@ -3,7 +3,7 @@
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
         <div class="profile-img symbol symbol-200px m-auto symbol-circle">
-          <img alt="Logo" src="media/avatars/blank.png" />
+          <img alt="Logo" src="/media/avatars/blank.png" />
           <div v-if="uid == -1">
             <button
               type="button"
