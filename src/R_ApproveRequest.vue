@@ -2,23 +2,19 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
-        <!--begin::Header-->
-        <div class="card-header border-0 pt-5" style="min-height:30px">
+             <ul class="nav nav-tabs nav-line-tabs mb-5 fs-6">
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#trip_information">Trip information</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#assesment">Assessment</a>
+            </li>
+        </ul>
+         <div class="tab-content" id="myTabContent">
+       
 
-            <span class="d-inline-block position-relative ms-0">
-                <span class="d-inline-block mb-1 fs-2 fw-bolder">
-                    Trip Request
-                </span>
-                <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
-            </span>
-
-          <!--<h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Trip request</span>
-          </h3>-->
-        </div>
-        <!--end::Header-->
-
-        <!--begin::Body-->
+            <div class="tab-pane fade" id="trip_information" role="tabpanel">
+                   <!--begin::Body-->
         <div class="card-body py-3">
           <!--begin::Table container-->
           <div class="table-responsive">
@@ -87,12 +83,8 @@
           <!--end::Table container-->
         </div>
         <!--begin::Body-->
-
-        <div class="separator my-10"></div>
-
-        <div class="d-flex flex-row px-8">
+              <div class="d-flex flex-row px-8">
           <div class="d-flex flex-column w-450px">
-            <h3>Trip information</h3>
             <p>
               <b>Destination</b>: {{ this.destination_region }},
               {{ this.destination_country }} from {{ this.start_date }} to
@@ -105,7 +97,18 @@
             <div id="kt_docs_vistimeline_basic"></div>
 
             <br /><br />
-            <h3>Assessment</h3>
+
+
+          </div>
+        </div>
+            </div>
+
+
+ <div class="tab-pane fade" id="assesment" role="tabpanel">
+   <div class="d-flex flex-row px-8">
+          <div class="d-flex flex-column w-450px">
+
+            <br /><br />
             <p style="position:relative" class="mt-6">
                 <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                     <a class=""
@@ -304,10 +307,7 @@
             </div>
           </div>
         </div>
-
-        <div class="separator my-10"></div>
-
-        <div class="d-flex flex-row px-8 flex-center flex-wrap">
+<div class="d-flex flex-row px-8 flex-center flex-wrap">
           <p class="lead">
             Verdict.<br />
             <span v-if="verdict == 'RED'"
@@ -343,6 +343,9 @@
             Consult rhome experts
           </button>
         </div>
+        <div class="separator my-10"></div>
+
+        
 
         <div class="alert alert-dismissible bg-light-primary border border-primary border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
             <span class="svg-icon svg-icon-2hx svg-icon-primary me-4 mb-5 mb-sm-0">
@@ -358,6 +361,15 @@
                 <i class="bi bi-x fs-1 text-primary"></i>
             </button>
         </div>
+ </div>
+
+         </div>
+
+      
+
+     
+
+        
 
         <div class="w-lg-500px"></div>
         <!-- w-large -->
