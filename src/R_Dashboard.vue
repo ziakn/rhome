@@ -234,13 +234,13 @@ export default defineComponent({
       this.company_missing = data["company_details"] == null;
     });
     useUserService.getAllEmployees().then((data) => {
-      that.tableData1 = data;
+      that.tableData1 = data || [];
     });
     useUserService.getAllRequests().then((data) => {
-      that.tableData2 = data;
+      that.tableData2 = data || [];
     });
     useUserService.getTrips().then((data) => {
-      that.tripsData1 = data;
+      that.tripsData1 = data || [];
     });
     console.log(this.tripsData1);
   },

@@ -113,7 +113,6 @@
             <div class="tab-pane fade" id="assessment" role="tabpanel">
               <div class="d-flex flex-row px-8">
                 <div class="d-flex flex-column w-450px">
-                    <br /><br />
                     <p style="position:relative" class="mt-6">
                         <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                             <a class=""
@@ -293,7 +292,7 @@
                       <!--end::Table container-->
                     </div>
 
-                    <div class="px-8 mt-5">
+                    <div class="px-10 mt-5">
                       <p><b>A1 Certificate / A1 Bescheinigung</b></p>
                       <button
                         type="button"
