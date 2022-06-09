@@ -2,7 +2,7 @@
   <div class="card">
     <router-link :to="'/edit_trip/' + this.id_" class="btn btn-icon btn-primary shadow mx-5 my-5" style="position: absolute;right:5px">
       <span class="svg-icon svg-icon-1">
-        <inline-svg src="media/icons/duotune/art/art005.svg" />
+        <inline-svg src="/media/icons/duotune/art/art005.svg" />
       </span>
     </router-link>
 
@@ -19,7 +19,7 @@
             </div>
 
             <div class="d-flex flex-column flex-row-fluid">
-                <svg id="mapviz"></svg><!-- width="500" height="400"></svg>-->
+                <Map ref="map" :arrowsBetweenCountries=true :strokeWidth='0.8' :stroke="'#000'" />
             </div>
         </div>
 
@@ -55,11 +55,12 @@ import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { Timeline } from "vis-timeline/standalone";
 import * as d3 from "d3";
 import R_Checklist from "@/R_Checklist.vue";
+import Map from "@/Map.vue";
 // import $ from 'jquery';
 
 export default defineComponent({
   name: "create_trip",
-  components: {R_Checklist},
+  components: {R_Checklist, Map},
   data() {
     return {
       tableData1: [],
@@ -91,13 +92,6 @@ export default defineComponent({
     if (kt_container2 != null) {
       kt_container2.innerHTML = "";
     }
-    var map_container = document.getElementById("mapviz");
-    if (map_container != null) {
-      map_container.innerHTML = "";
-    }
-
-    const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 350`), width = +svg.attr("width"), height = +svg.attr("height");
-    const projection = d3.geoMercator().scale(70).center([0,20]).translate([width / 2, height / 2]);
 
     useUserService.getTrip(this.id_).then((data) => {
       console.log(data);
@@ -111,72 +105,7 @@ export default defineComponent({
       this.selectOtherCountry = data["other_country"];
       this.status_ = data["status"];
 
-      var that = this;
-      // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function(loadData) {
-      d3.json("https://gist.githubusercontent.com/instance01/f6e0f325cdd230b615054e60d8fb8fcd/raw/493e71c0a621ba710d38f880cb5b4b8b6094183d/worldgeo.json").then(function (loadData) {
-        let topo = loadData; // eslint-disable-line
-        console.log(topo);
-        var marker_coords = [];
-        const g = svg.append("g")
-          .selectAll("path")
-          .data(topo.features)
-          .join("path")
-            .attr("d", d3.geoPath()
-              .projection(projection)
-            )
-            .attr("fill", function (d) {
-              if (d.properties["name"] == that.destination_country || d.properties["name"] == that.company_country) {
-                // console.log(d);
-                var xsum = 0;
-                var ysum = 0;
-                var n = 0;
-                var coords = [];
-                if (d.geometry.type == "Polygon"){
-                  coords = d.geometry.coordinates[0];
-                } else {
-                  coords = d.geometry.coordinates[0][0];
-                }
-                for (var tuple_idx in coords) {
-                  var tuple = coords[tuple_idx];
-                  xsum += tuple[0];
-                  ysum += tuple[1];
-                  n += 1;
-                }
-                var x = projection([xsum / n, ysum / n])[0]; // eslint-disable-line
-                var y = projection([xsum / n, ysum / n])[1] - 1; // eslint-disable-line
-                // @ts-expect-error "stop it."
-                marker_coords.push([x, y]); // eslint-disable-line
-                console.log(x);
-                console.log(y);
-                return "#2378ae";
-              } else {
-                return "#eef1fc";
-              }
-            })
-            // .attr("fill", "#eef1fc")
-            .attr('stroke', '#2378ae')
-            .attr('stroke-width', '0.1');
-
-        var imgs = [];
-        for (var idx in marker_coords) {
-          var coord = marker_coords[idx];
-          var x = coord[0];
-          var y = coord[1];
-          console.log(coord);
-          const img = svg.append('svg:image')
-            .attr('x', x-6)
-            .attr('y', y-11)
-            .attr('width', 12)
-            .attr('height', 12)
-            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
-          imgs.push(img);
-        }
-
-        svg.call(d3.zoom().on("zoom", function({transform}) {
-          g.attr("transform", transform);
-          imgs.forEach((img) => {img.attr("transform", transform)});
-        }));
-      });
+      this.$refs.map.load([this.destination_country, this.company_country], "");
 
       this.tableData1 = [data];
 
