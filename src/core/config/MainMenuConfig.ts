@@ -19,6 +19,12 @@ const DocMenuConfig = [
         svgIcon: "media/icons/duotune/general/gen003.svg",
         fontIcon: "bi-layers",
       },
+      {
+        heading: "Import",
+        route: "/import",
+        svgIcon: "media/icons/duotune/general/gen003.svg",
+        fontIcon: "bi-layers",
+      },
     ],
   },
 ];
