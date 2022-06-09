@@ -10,7 +10,7 @@
           <div class="accordion accordion-icon-toggle" style="text-align: center;" id="kt_accordion">
             <h3>{{userData.name}}</h3>
             <h3>{{userData.email}}</h3>
-            <button type="submit" class="btn btn-lg btn-error fw-bolder me-4" @click="deleteAccount()">Delete</button>
+            <button type="submit" class="btn btn-lg btn-danger fw-bolder me-4" @click="deleteAccount()">Delete</button>
           </div>
         </div>
         <!--end::Accordion-->
