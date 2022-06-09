@@ -84,7 +84,7 @@
                 <div class="d-flex flex-row px-8">
                   <div class="d-flex flex-column" style="width: 460px">
                     <div class="w-450px negative-margin">
-                      <Map ref="map" />
+                      <Map ref="map" :arrowsBetweenCountries=true :strokeWidth='0.8' :stroke="'#000'" />
                     </div>
                   </div>
                   <div class="d-flex flex-column w-450px">
