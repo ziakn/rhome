@@ -47,6 +47,10 @@ export default defineComponent({
 @import "assets/sass/plugins";
 @import "assets/sass/style";
 
+//zm 10-06-2022
+@import "assets/sass/custom";
+
+
 // Dark mode demo style scss
 //@import "assets/sass/plugins.dark";
 //@import "assets/sass/style.dark";

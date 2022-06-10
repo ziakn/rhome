@@ -1,4 +1,6 @@
 <template>
+  <ChangePassword></ChangePassword>
+
    <div class="card">
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
@@ -26,7 +28,7 @@ import { defineComponent } from "vue";
 // import { Actions } from "@/store/enums/StoreEnums";
 // import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import useUserService from "@/r_services/RService.js";
-
+import ChangePassword from "./ChangePassword.vue";
 
 export default defineComponent({
 //   name: "password-reset",
@@ -34,6 +36,7 @@ export default defineComponent({
     // Field,
     // Form,
     // ErrorMessage,
+    ChangePassword,
   },
   data() {
     return {
