@@ -4,55 +4,47 @@
 
   <ChangeEmail></ChangeEmail>
 
-
-
-
-											<!--begin::Header-->
-											<div class="card-header py-3 ">
-												<div class="card-title align-items-start flex-column card-header-top">
-													<h3 class="card-label font-weight-bold  font-size-m text-dark">Delete Account</h3>
-													<!-- <span class="text-muted font-weight-bold font-size-sm mt-1">Change your account password</span> -->
-												</div>
-												<!-- <div class="card-toolbar">
-													<button type="reset" class="btn btn-success mr-2">Save Changes</button>
-													<button type="reset" class="btn btn-secondary">Cancel</button>
-												</div> -->
-											</div>
-											<!--end::Header-->
-											<!--begin::Form-->
-											<form class="form">
-												<div class="card-body">
-											
-													
-													<div class="form-group row text-field-padding">
-														 <div class="card">
-    <div class="card-body p-0">
-      <div class="card-px ">
-        <h2 class="fs-2x text-center fw-bolder ">
-          Delete Your Account (GDPR)
-        </h2>
-        <!--begin::Accordion-->
-        <div class="mx-12">
-          <div class="accordion accordion-icon-toggle" style="text-align: center;" id="kt_accordion">
-            <h3>{{userData.name}}</h3>
-            <h3>{{userData.email}}</h3>
-            <button type="submit" class="btn btn-lg btn-danger fw-bolder me-4" @click="deleteAccount()">Delete</button>
+  <!--begin::Header-->
+  <div class="card-header py-3 ">
+    <div class="card-title align-items-start flex-column card-header-top">
+      <h3 class="card-label font-weight-bold  font-size-m text-dark">Delete Account</h3>
+      <!-- <span class="text-muted font-weight-bold font-size-sm mt-1">Change your account password</span> -->
+    </div>
+    <!-- <div class="card-toolbar">
+      <button type="reset" class="btn btn-success mr-2">Save Changes</button>
+      <button type="reset" class="btn btn-secondary">Cancel</button>
+    </div> -->
+  </div>
+  <!--end::Header-->
+  <!--begin::Form-->
+  <form class="form">
+    <div class="card-body">
+        <div class="form-group row text-field-padding">
+          <div class="card">
+            <div class="card-body p-0">
+              <div class="card-px ">
+                <h2 class="fs-2x text-center fw-bolder ">
+                  Delete Your Account (GDPR)
+                </h2>
+                <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" style="text-align: center;" id="kt_accordion">
+                    <h3>{{userData.name}}</h3>
+                    <h3>{{userData.email}}</h3>
+                    <button type="submit" class="btn btn-lg btn-danger fw-bolder me-4" @click="deleteAccount()">Delete</button>
+                  </div>
+                </div>
+                <!--end::Accordion-->
+              </div>
+            </div>
           </div>
         </div>
-        <!--end::Accordion-->
-      </div>
     </div>
-  </div>
-													</div>
-												</div>
-											</form>
-											<!--end::Form-->
-
+  </form>
+  <!--end::Form-->
 
   </div>
 
-
-  
 </template>
 
 <script lang="ts">
