@@ -265,7 +265,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Allowed days remote</label>
+                <label class="form-label">Number of allowed days</label>
                 <Field
                   type="number"
                   class="form-control form-control-solid"
@@ -280,7 +280,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Countries employees are not allowed to work from</label>
+                <label class="form-label">Specific No-Go countries for your employees</label>
 
                 <select
                   class="form-control form-select form-control-solid"
@@ -321,7 +321,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Allowed coming home span (e.g. max. 24 hours to return to office)</label>
+                <label class="form-label">Max. Return-to-office time in hours (e.g. max. 24hrs to return to office)</label>
                 <Field
                   type="number"
                   class="form-control form-control-solid"
@@ -331,21 +331,21 @@
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="alloed_coming_home_span" />
+                    <ErrorMessage name="allowed_coming_home_span" />
                   </div>
                 </div>
               </div>
 
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                  >Any other rules?</label
+                  >Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify them here.</label
                 >
                 <el-input
                   v-model="other_rules"
                   type="textarea"
                   rows="5"
                   name="other_rules"
-                  placeholder="Write your text here..."
+                  placeholder="E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?"
                 />
               </div>
             </div>
@@ -369,8 +369,8 @@
                   <div
                     v-if="
                       kpi.key == 'Allowed Countries' ||
-                      kpi.key == 'Allowed Timezones' ||
-                      kpi.key == 'Disallowed Countries'
+                      kpi.key == 'Allowed timezones' ||
+                      kpi.key == 'No-Go countries'
                     "
                   >
                     <span
@@ -396,7 +396,7 @@
                   type="textarea"
                   rows="5"
                   name="comment"
-                  placeholder="Write your text here..."
+                  placeholder="E.g. My employees are not allowed to travel outside of the EU"
                 />
               </div>
               <!--end::Input group-->
@@ -485,7 +485,7 @@ export default defineComponent({
     const schemas =[ 
         yup.object({
         email: yup.string().required().email().label("Email"),
-        password: yup.string().required().min(8).label("Email"),
+        password: yup.string().required().min(8).label("Password"),
       }),
       yup.object({
         name: yup.string().required().label("Name"),
@@ -495,8 +495,8 @@ export default defineComponent({
         employees: yup.number().required().label("Number of employees"),
       }),
       yup.object({
-        allowed_days: yup.number().required().label("Allowed Remote days"),
-        allowed_coming_home_span: yup.number().required().label("Allowed Coming Home Span"),
+        // allowed_days: yup.number().required().label("Allowed Remote days"),
+        // allowed_coming_home_span: yup.number().required().label("Allowed Coming Home Span"),
       })
     ]
 
@@ -507,14 +507,19 @@ export default defineComponent({
       return schemas[step.value];
     });
     function next_step() {
-      step.value++;
       console.log(schemas[step.value]);
-      this.stepper.goNext();
-      console.log(step.value);
+      var x = new FormData(document.forms[0]);
+      var y = Object.fromEntries(x.entries());
+      console.log(x);
+      schemas[step.value].validate(y).then(() => {
+        step.value++;
+        this.stepper.goNext();
+        console.log(step.value);
+      }).catch(error => {console.log(error)});
     }
     function prev_step() {
       if (!(step.value<=0)) {
-          step.value--
+        step.value--;
       }
     }
     return {
@@ -530,7 +535,7 @@ export default defineComponent({
       comment: "",
       other_rules: "",
       selectValCountries: null,
-      selectValTimezones: null,
+      selectValTimezones: ["No preference"],
       stepper: null,
       router: null,
       tableHeader: [
@@ -600,7 +605,7 @@ export default defineComponent({
             // that.data[pair[0]] = that.selectValCountries;
             that.data[pair[0]] = $("#countryselect").select2("val");
           } else if (pair[0] == "allowed_timezones") {
-              console.log(that.selectValTimezones);
+            console.log(that.selectValTimezones);
             that.data[pair[0]] = that.selectValTimezones;
           } else if (pair[0] == "comment") {
             that.data["comment"] = that.comment;
@@ -611,22 +616,34 @@ export default defineComponent({
           }
 
           console.log(that.data[pair[0]]);
-          if (pair[0] == "disallowed_countries" && !foundSelect2) {
-            that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-          }
-          if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
-            that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-          }
+          // if (pair[0] == "disallowed_countries" && !foundSelect2) {
+          //   that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+          // }
+          // if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
+          //   that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
+          // }
 
           if (pair[0] == "disallowed_countries") {
             foundSelect2 = true;
           }
         }
 
+        that.tableData1.push({"key": "Name", "value": that.data["name"]});
+        that.tableData1.push({"key": "E-Mail", "value": that.data["email"]});
+        that.tableData1.push({"key": "Country", "value": that.data["country"]});
+        that.tableData1.push({"key": "Address", "value": that.data["address"]});
+        that.tableData1.push({"key": "Industry", "value": that.data["industry"]});
+        that.tableData1.push({"key": "Employees", "value": that.data["employees"]});
+        that.tableData1.push({"key": "Number of allowed days", "value": that.data["allowed_days"]});
         if (!("disallowed_countries" in that.data)) {
           that.data["disallowed_countries"] = [];
-          that.tableData1.push({"key": "Disallowed Countries", "value": []});
+          that.tableData1.push({"key": "No-Go countries", "value": []});
+        } else {
+            that.tableData1.push({"key": "No-Go countries", "value": that.data["disallowed_countries"]});
         }
+        that.tableData1.push({"key": "Allowed timezones", "value": that.data["allowed_timezones"]});
+        that.tableData1.push({"key": "Max. Return-to-office time in hours", "value": that.data["allowed_coming_home_span"]});
+        that.tableData1.push({"key": "Other rules", "value": that.data["other_rules"]});
 
         console.log(that.data);
         console.log(that.tableData1);
