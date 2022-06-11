@@ -42,11 +42,11 @@
               <template v-for="(item, index) in listBasic" :key="index">
                 <!--begin::Item-->
                 <div :class="{ 'mb-7': listBasic.length - 1 !== index }" class="d-flex align-items-center">
-                  <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
+                  <span class="bullet bullet-vertical h-40px" :class="item.checked ? `bg-${item.color}` : `bg-secondary`"></span>
 
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
-                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update" />
-                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update(item)" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update(item)" />
                   </div>
 
                   <div class="flex-grow-1" style="text-align: left;">
@@ -111,11 +111,11 @@
               <template v-for="(item, index) in listWork" :key="index">
                 <!--begin::Item-->
                 <div :class="{ 'mb-7': listWork.length - 1 !== index }" class="d-flex align-items-center">
-                  <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
+                  <span class="bullet bullet-vertical h-40px" :class="item.checked ? `bg-${item.color}` : `bg-secondary`"></span>
 
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
-                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update" />
-                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update(item)" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update(item)" />
                   </div>
 
                   <div class="flex-grow-1" style="text-align: left;">
@@ -180,11 +180,11 @@
               <template v-for="(item, index) in listCommunity" :key="index">
                 <!--begin::Item-->
                 <div :class="{ 'mb-7': listCommunity.length - 1 !== index }" class="d-flex align-items-center">
-                  <span class="bullet bullet-vertical h-40px" :class="`bg-${item.color}`"></span>
+                  <span class="bullet bullet-vertical h-40px" :class="item.checked ? `bg-${item.color}` : `bg-secondary`"></span>
 
                   <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-${item.color}`">
-                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update" />
-                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" checked v-if="item.checked" @change="update(item)" />
+                    <input class="form-check-input checkbox" type="checkbox" value="" v-else @change="update(item)" />
                   </div>
 
                   <div class="flex-grow-1" style="text-align: left;">
@@ -279,27 +279,11 @@ export default defineComponent({
       that.listWork = data["stay_and_work"];
       that.listCommunity = data["community"];
     });
-
-    // this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
-    // var that = this;
-    // useUserService.getUserData().then((data) => {
-    //   console.log(data);
-    //   that.isEmployer = data["type"] == "company";
-    //   this.company_missing = data["company_details"] == null;
-    // });
-    // useUserService.getAllEmployees().then((data) => {
-    //   that.tableData1 = data;
-    // });
-    // useUserService.getAllRequests().then((data) => {
-    //   that.tableData2 = data;
-    // });
-    // useUserService.getTrips().then((data) => {
-    //   that.tripsData1 = data;
-    // });
-    // console.log(this.tripsData1);
   },
   methods: {
-    update() {
+    update(item) {
+      console.log(item);
+      item.checked = !item.checked;
       var arr = [];
       document.querySelectorAll(".checkbox").forEach((el) => {
         arr.push(el.checked);

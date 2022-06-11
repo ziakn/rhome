@@ -120,6 +120,18 @@
             </button>
         </div>
 
+
+        <router-link v-if="!company_missing" to="/create_trip">
+          <button v-if="!this.isEmployer" type="button" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" >
+            Create Trip
+          </button>
+        </router-link>
+        <div v-else>
+          <button v-if="!this.isEmployer" type="button" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" disabled>
+            Create Trip
+          </button>
+        </div>
+
           <!--begin::Table container-->
           <div class="table-responsive" v-if="this.tripsData1.length > 0" style="max-width: 700px; margin: 0 auto">
             <!--begin::Table-->
@@ -187,17 +199,6 @@
             <!--end::Table-->
           </div>
           <!--end::Table container-->
-
-        <router-link v-if="!company_missing" to="/create_trip">
-          <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow mt-8 mb-4" >
-            Create Trip
-          </button>
-        </router-link>
-        <div v-else>
-          <button v-if="!this.isEmployer" type="button" class="btn btn-primary er fs-6 px-8 py-4 shadow mt-8 mb-4" disabled>
-            Create Trip
-          </button>
-        </div>
 
       </div>
     </div>
