@@ -1,10 +1,34 @@
 <template>
+   <div class="card card-custom">
   <ChangePassword></ChangePassword>
 
-   <div class="card">
+  <ChangeEmail></ChangeEmail>
+
+
+
+
+											<!--begin::Header-->
+											<div class="card-header py-3 ">
+												<div class="card-title align-items-start flex-column card-header-top">
+													<h3 class="card-label font-weight-bold  font-size-m text-dark">Delete Account</h3>
+													<!-- <span class="text-muted font-weight-bold font-size-sm mt-1">Change your account password</span> -->
+												</div>
+												<!-- <div class="card-toolbar">
+													<button type="reset" class="btn btn-success mr-2">Save Changes</button>
+													<button type="reset" class="btn btn-secondary">Cancel</button>
+												</div> -->
+											</div>
+											<!--end::Header-->
+											<!--begin::Form-->
+											<form class="form">
+												<div class="card-body">
+											
+													
+													<div class="form-group row text-field-padding">
+														 <div class="card">
     <div class="card-body p-0">
-      <div class="card-px py-20 my-10">
-        <h2 class="fs-2x text-center fw-bolder mb-10">
+      <div class="card-px ">
+        <h2 class="fs-2x text-center fw-bolder ">
           Delete Your Account (GDPR)
         </h2>
         <!--begin::Accordion-->
@@ -19,6 +43,16 @@
       </div>
     </div>
   </div>
+													</div>
+												</div>
+											</form>
+											<!--end::Form-->
+
+
+  </div>
+
+
+  
 </template>
 
 <script lang="ts">
@@ -29,6 +63,7 @@ import { defineComponent } from "vue";
 // import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import useUserService from "@/r_services/RService.js";
 import ChangePassword from "./ChangePassword.vue";
+import ChangeEmail from "./ChangeEmail.vue";
 
 export default defineComponent({
 //   name: "password-reset",
@@ -37,6 +72,7 @@ export default defineComponent({
     // Form,
     // ErrorMessage,
     ChangePassword,
+    ChangeEmail,
   },
   data() {
     return {
