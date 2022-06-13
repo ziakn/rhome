@@ -1,9 +1,9 @@
 // const IP = "http://127.0.0.1:5105";
 // const IP = "https://rhomeapi.overpassage.com";
-// const IP = "https://dashboard.rhome.world/api/";
+const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
-const IP = "http://127.0.0.1:5000";
+// const IP = "http://127.0.0.1:5000";
 
 let cors = "cors";
 
@@ -21,11 +21,11 @@ class UserService {
   }
 
   async getUserData() {
-    console.log(firstRun, userData);
+    // console.log(firstRun, userData);
     if (firstRun || userData == null) {
       firstRun = false;
       await this.getUser();
-      console.log("done getting");
+      // console.log("done getting");
       console;
     }
     return userData;

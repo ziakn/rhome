@@ -174,9 +174,7 @@ export default defineComponent({
       }
       console.log(that.tableData1);
 
-      setCurrentPageBreadcrumbs(data["name"], [
-        "Employees",
-      ]);
+      setCurrentPageBreadcrumbs(data["name"], [{title:"Employees", path:'#'}]);
     });
   },
   methods: {

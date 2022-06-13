@@ -31,7 +31,7 @@
           </li>
           <template v-for="(item, index) in breadcrumbs" :key="index">
             <li class="breadcrumb-item text-white opacity-75">
-               <router-link :to="{path: path }" class="text-white"> {{ item }} </router-link>
+               <router-link :to="{path: item?.path }" class="text-white"> {{ item?.title }} </router-link>
               
             </li>
             <li class="breadcrumb-item text-white opacity-75">
@@ -85,7 +85,7 @@
       <!--end::Actions-->
 
     <button @click="goBack" class="breadcrumb-item text-white">
-            <i class='fas fa-reply'  @click="goBack" style='font-size:40px;color:black;opacity:96%;'></i>
+            <i class='fas fa-reply'  @click="goBack" style='font-size:48px;color:black;opacity:96%;'></i>
     </button>
     </div>
     <!--end::Container-->
@@ -109,7 +109,7 @@ export default defineComponent({
   },
   data () {
     return { 
-      path: ''
+   
     }
   },
 
