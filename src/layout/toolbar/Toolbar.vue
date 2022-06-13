@@ -31,7 +31,8 @@
           </li>
           <template v-for="(item, index) in breadcrumbs" :key="index">
             <li class="breadcrumb-item text-white opacity-75">
-              {{ item }}
+               <router-link :to="{path: path }" class="text-white"> {{ item }} </router-link>
+              
             </li>
             <li class="breadcrumb-item text-white opacity-75">
               <span class="bullet bg-gray-200 w-5px h-2px"></span>
@@ -44,7 +45,8 @@
         <!--end::Breadcrumb-->
       </div>
       <!--end::Page title-->
-
+ 
+  
       <!--begin::Actions-->
       <div class="d-flex align-items-center py-3 py-md-1">
         <!--begin::Wrapper-->
@@ -81,6 +83,10 @@
         <!--end::Button-->
       </div>
       <!--end::Actions-->
+
+    <button @click="goBack" class="breadcrumb-item text-white">
+            <i class='fas fa-reply'  @click="goBack" style='font-size:40px;color:black;opacity:96%;'></i>
+    </button>
     </div>
     <!--end::Container-->
   </div>
@@ -101,9 +107,21 @@ export default defineComponent({
   components: {
     Dropdown1,
   },
+  data () {
+    return { 
+      path: ''
+    }
+  },
+
+  mounted () {
+    this.path = this.$route.path;
+  },
   setup() {
     return {
       toolbarWidthFluid,
+       goBack() {
+        this.$router.go(-1)
+      }
     };
   },
 });
