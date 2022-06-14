@@ -22,7 +22,7 @@
       <template v-for="(item, i) in MainMenuConfig" :key="i">
         <template v-if="!item.heading">
           <template v-for="(menuItem, j) in item.pages" :key="j">
-            <div v-if="menuItem.heading" class="menu-item me-lg-1">
+            <div v-if="!menuItem.external && menuItem.heading" class="menu-item me-lg-1">
               <router-link
                 class="menu-link"
                 :to="menuItem.route"
@@ -32,6 +32,13 @@
                   translate(menuItem.heading)
                 }}</span>
               </router-link>
+            </div>
+            <div v-else class="menu-item me-lg-1">
+              <a :href="menuItem.route" class="menu-link" target="_blank">
+                <span class="menu-title">{{
+                  translate(menuItem.heading)
+                }}</span>
+              </a>
             </div>
           </template>
         </template>

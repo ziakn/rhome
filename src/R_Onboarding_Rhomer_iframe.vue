@@ -28,6 +28,11 @@
                 <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
               </span>
 
+              <span class="d-inline-block position-relative mb-10">
+                  We will help you plan the trip from 0 to 100.<br>
+                  Have a specific destination in mind? If not.. try Fuerteventura, Spain!<br>
+              </span>
+
               <div class="fv-row mb-10">
                 <select
                   class="form-control form-select form-control-solid"

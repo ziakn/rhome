@@ -33,7 +33,7 @@
             <div class="card-header">
               <h1 class="card-title">Employment Details:</h1>
             </div>
-            <div class="card-body">
+            <div class="card-body employee-table">
               <Datatable
                 class="mx-12"
                 :table-header="tableHeader"
@@ -175,9 +175,7 @@ export default defineComponent({
       console.log(that.tableData1);
 
       setCurrentPageBreadcrumbs(data["name"], [
-        "Employer",
-        data["company"],
-        "Employee",
+        "Employees",
       ]);
     });
   },
@@ -198,11 +196,11 @@ export default defineComponent({
   },
 });
 </script>
-<style >
+<style>
 .btn i {
   font-size: 2rem !important;
 }
-th {
+.employee-table th {
   display: none !important;
 }
 </style>

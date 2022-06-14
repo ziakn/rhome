@@ -1,23 +1,50 @@
 <template>
-   <div class="card">
-    <div class="card-body p-0">
-      <div class="card-px py-20 my-10">
-        <h2 class="fs-2x text-center fw-bolder mb-10">
-          Delete Your Account Under GDPR Policy
-        </h2>
-        <!--begin::Accordion-->
-        <div class="mx-12">
-          <div class="accordion accordion-icon-toggle" style="text-align: center;" id="kt_accordion">
-        <h3>{{userData.name}}</h3>
-        <h3>{{userData.email}}</h3>
-      
-      <button  type="submit" style=" background: red;" class="btn btn-lg btn-primary fw-bolder me-4" @click="deleteAccount()">Delete Account</button>
+   <div class="card card-custom">
+  <ChangePassword></ChangePassword>
+
+  <ChangeEmail></ChangeEmail>
+
+  <!--begin::Header-->
+  <div class="card-header py-3 ">
+    <div class="card-title align-items-start flex-column card-header-top">
+      <h3 class="card-label font-weight-bold  font-size-m text-dark">Delete Account</h3>
+      <!-- <span class="text-muted font-weight-bold font-size-sm mt-1">Change your account password</span> -->
+    </div>
+    <!-- <div class="card-toolbar">
+      <button type="reset" class="btn btn-success mr-2">Save Changes</button>
+      <button type="reset" class="btn btn-secondary">Cancel</button>
+    </div> -->
+  </div>
+  <!--end::Header-->
+  <!--begin::Form-->
+  <form class="form">
+    <div class="card-body">
+        <div class="form-group row text-field-padding">
+          <div class="card">
+            <div class="card-body p-0">
+              <div class="card-px ">
+                <h2 class="fs-2x text-center fw-bolder ">
+                  Delete Your Account (GDPR)
+                </h2>
+                <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" style="text-align: center;" id="kt_accordion">
+                    <h3>{{userData.name}}</h3>
+                    <h3>{{userData.email}}</h3>
+                    <button type="submit" class="btn btn-lg btn-danger fw-bolder me-4" @click="deleteAccount()">Delete</button>
+                  </div>
+                </div>
+                <!--end::Accordion-->
+              </div>
+            </div>
           </div>
         </div>
-        <!--end::Accordion-->
-      </div>
     </div>
+  </form>
+  <!--end::Form-->
+
   </div>
+
 </template>
 
 <script lang="ts">
@@ -27,8 +54,8 @@ import { defineComponent } from "vue";
 // import { Actions } from "@/store/enums/StoreEnums";
 // import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import useUserService from "@/r_services/RService.js";
-import { useBroadcastChannel } from "@vueuse/core";
-
+import ChangePassword from "./ChangePassword.vue";
+import ChangeEmail from "./ChangeEmail.vue";
 
 export default defineComponent({
 //   name: "password-reset",
@@ -36,21 +63,21 @@ export default defineComponent({
     // Field,
     // Form,
     // ErrorMessage,
+    ChangePassword,
+    ChangeEmail,
   },
-    data() {
+  data() {
     return {
       userData: {},
     }
   },
-   mounted() {
+  mounted() {
     useUserService.getUserData().then((data) => {
       this.userData = data;
     });
   },
-
   methods: {
-     deleteAccount()
-    {
+    deleteAccount() {
       let {data} =useUserService.deleteAccount(this.userData.id);
       console.log(data);
     }
@@ -69,9 +96,6 @@ export default defineComponent({
     const deleteAccout = async (userData) => {
         console.log('delete account');
         console.log(userData);
-
-     
-
     };
 
     return {
