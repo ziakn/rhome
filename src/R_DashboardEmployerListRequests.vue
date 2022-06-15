@@ -42,12 +42,12 @@
               <!--begin::Table head-->
               <thead>
                 <tr class="fw-bolder text-muted">
-                  <th class="w-25px">
+                  <!--<th class="w-25px">
                     <div class="form-check form-check-sm form-check-custom form-check-solid" >
                       <input class="form-check-input" type="checkbox" @change=" checkedRows = checkedRows.length === 6 ? [] : [0, 1, 2, 3, 4, 5] " />
                     </div>
-                  </th>
-                  <th class="min-w-150px">Name</th>
+                  </th>-->
+                  <th class="min-w-150px" style="text-align: left!important;">Name</th>
                   <th class="min-w-140px">Status</th>
                   <th class="min-w-120px">Destination</th>
                   <th class="min-w-120px">Days</th>
@@ -70,13 +70,13 @@
 
                 <template v-for="(item, index) in this.tableData1" :key="index">
                   <tr>
-                    <td>
+                    <!--<td>
                       <div class="form-check form-check-sm form-check-custom form-check-solid" >
                         <input class="form-check-input widget-13-check" type="checkbox" :value="index" v-model="checkedRows" />
                       </div>
-                    </td>
+                    </td>-->
 
-                    <td>
+                    <td class="text-left" style="text-align: left!important;">
                       <router-link :to="'/profile_employee/' + item.employee_details.id" class="text-dark fw-bolder text-hover-primary fs-6">
                         {{ item.employee_details.name }}
                       </router-link>
@@ -191,11 +191,9 @@ export default defineComponent({
     var that = this;
 
     useUserService.getAllRequests().then((data) => {
-      console.log(data);
       this.loading = false;
       this.tableData1 = data;
 
-      console.log(data);
       data.forEach((item) => {
         that.countries.push(item["destination_country"]);
       });
@@ -204,9 +202,6 @@ export default defineComponent({
         company_country = data[0]["company_details"]["country"];
         that.countries.push(company_country);
       }
-
-      console.log("#############################################");
-      console.log(that.countries);
 
       that.$refs.map.load(that.countries, company_country);
     });
