@@ -292,10 +292,34 @@
                       <!--end::Table container-->
                     </div>
 
+
+
+                    <!-- start of trip modal -->
+                    <div class="modal fade" tabindex="-1" id="cstatuspopup">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                              <span class="svg-icon svg-icon-2x"></span>
+                            </div>
+                          </div>
+                          <div class="modal-body"><h4 class="text-center">Are you sure want to do this?</h4><b>Issue</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>Action</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                                    @click="setCStatus(curr_todo[0], curr_todo[1])">Yes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- end of trip modal -->
+
+
                     <div class="px-10 mt-5">
   
                       <!-- v-if = this.risks['4.1']["type"]-->
-                      <div class="mb-10" v-for="(item, index) in this.todos" :key="index">
+                      <div class="mb-2" v-for="(item, index) in this.todos" :key="index">
                         <div class="d-flex align-items-center border">
                           <span class="bullet bullet-vertical h-40px" :class="item.status == 'done' ? `bg-success` : `bg-secondary`"></span>
   
@@ -305,15 +329,27 @@
                           </div>
   
                           <div class="flex-grow-1" style="text-align: left;">
-                              <span class="text-gray-800 text-hover-primary fw-bolder fs-6">{{ (this.risks['4.1'] || {})['reason'] }}</span>
+                            <span class="text-gray-800 fw-bolder fs-6">{{ item['reason'] }}</span>
+                            <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>Resolved</span>
                           </div>
                         </div>
 
-                        <div v-if="item.status != 'done'">
+                        <div v-if="item.status != 'done'" class="d-flex">
                           <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx">
                             <!--<button v-if="action[0] == 'request_employee'" type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
                             -->
-                            <button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="setCStatus(item, action)">
+                            <span 
+                                v-if="item.status == action[0]" type="button"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
+                                <button
+                                        class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
+                                        @click="curr_todo = [item, action]"
+                                        disabled>
+                                    {{ action[1] }}
+                                </button>
+                            </span>
+                            <button v-else type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="curr_todo = [item, action]"
+                                data-bs-toggle="modal" data-bs-target="#cstatuspopup">
                               {{ action[1] }}
                             </button>
                             <!--<button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
@@ -321,9 +357,10 @@
                             </button>-->
                           </div>
                         </div>
+                        <div v-else class="mb-15"></div>
                       </div>
   
-                      <div class="">
+                      <!--<div class="">
   
                         <p><b>A1 Certificate / A1 Bescheinigung</b></p>
                         <button
@@ -338,7 +375,7 @@
                         <span v-if="a1status == 'Request'">Certificate was requested.</span>
                         <span v-if="a1status == 'Done'">Certificate was sent - done.</span>
   
-                      </div>
+                      </div>-->
 
                     </div>
                   </div>
@@ -348,16 +385,19 @@
                   <p class="lead">
                     Verdict.<br />
                     <span v-if="verdict == 'RED'"
-                      >There are some red flags that may be an issue. You can still
-                      approve, however, it might be better to consult rhome experts.
+                      >According to the information provided to us by the
+                      employee, we assume there could be a high potential for
+                      risk in the combination of circumstances.
                     </span>
                     <span v-if="verdict == 'ORANGE'"
-                      >There are some orange flags that may be an issue. You can still
-                      approve, however, it might be better to consult rhome experts.
+                      >According to the information provided to us by the
+                      employee, we assume there could be a potential risk in
+                      the combination of circumstances.
                     </span>
                     <span v-if="verdict == 'GREEN'"
-                      >All clear! There are likely no issues that will arise in this
-                      case.
+                      >According to the information provided to us, we assume
+                      this trip will not bear substantial risks for the
+                      company.
                     </span>
                   </p>
                   <div class="flex-break"></div>
@@ -386,7 +426,12 @@
                     <div class="d-flex flex-column pe-0 pe-sm-10">
                         <h5 class="mb-1">IMPORTANT NOTICE</h5>
                         <span>
-                            Rhome does not provide legal or tax advice. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.
+                            Rhome does not provide legal or tax advice. We
+                            assess risks according to information received
+                            directly from employees. The recommendations stated
+                            here are based on an assessment by our legal
+                            partners and may require further investigation
+                            depending on the personal circumstances.
                         </span>
                     </div>
                     <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
@@ -395,7 +440,7 @@
                 </div>
               </div>
             </div>
-        
+
 
         <div class="w-lg-500px"></div>
         <!-- w-large -->
@@ -422,6 +467,7 @@ export default defineComponent({
   name: "create_trip",
   data() {
     return {
+      curr_todo: [null, null],
       cal_start_date: null,
       calendarAttrs: [
         {
