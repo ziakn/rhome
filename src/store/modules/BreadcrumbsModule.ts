@@ -3,7 +3,7 @@ import { Actions, Mutations } from "@/store/enums/StoreEnums";
 
 interface Breadcrumb {
   title: string;
-  pageBreadcrumbPath: Array<string>;
+  pageBreadcrumbPath: Array<any>;
 }
 
 interface StoreInfo {
@@ -26,7 +26,7 @@ export default class BreadcrumbsModule extends VuexModule implements StoreInfo {
    * Get breadcrumb array for current page
    * @returns object
    */
-  get pageBreadcrumbPath(): Array<string> {
+  get pageBreadcrumbPath(): Array<any> {
     return this.breadcrumbs.pageBreadcrumbPath;
   }
 

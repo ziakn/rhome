@@ -51,7 +51,7 @@
               <!--begin::Table head-->
               <thead>
                 <tr class="fw-bolder text-muted">
-                  <th class="w-25px">
+                  <!--<th class="w-25px">
                     <div
                       class="form-check form-check-sm form-check-custom form-check-solid"
                     >
@@ -62,11 +62,12 @@
                         @change="checkAll"
                       />
                     </div>
-                  </th>
-                  <th class="min-w-150px">Name</th>
+                  </th>-->
+                  <th class="min-w-150px" style="text-align: left!important;">Name</th>
                   <th class="min-w-140px">Email</th>
                   <th class="min-w-120px">Nationality</th>
                   <th class="min-w-120px">Residency</th>
+                  <th class="min-w-120px">Place of employment</th>
                   <th class="min-w-120px">Role</th>
                   <th class="min-w-100px text-end">Actions</th>
                 </tr>
@@ -77,7 +78,7 @@
               <tbody>
                 <template v-for="(item, index) in this.tableData1" :key="index">
                   <tr>
-                    <td>
+                    <!--<td>
                       <div
                         class="form-check form-check-sm form-check-custom form-check-solid"
                       >
@@ -88,9 +89,9 @@
                           v-model="checkedRows"
                         />
                       </div>
-                    </td>
+                    </td>-->
 
-                    <td>
+                    <td class="text-left" style="text-align: left!important;">
                       <router-link
                         :to="'/profile_employee/' + item.id"
                         class="text-dark fw-bolder text-hover-primary fs-6"
@@ -119,6 +120,10 @@
                     <td>
                       {{ item.residency }}
                       <!--<span class="text-muted fw-bold text-muted d-block fs-7">{{ item.company.fields }}</span>-->
+                    </td>
+
+                    <td>
+                      {{ company_country }}
                     </td>
 
                     <td class="text-dark fw-bolder fs-6">
@@ -220,6 +225,10 @@ export default defineComponent({
   mounted() {
     var that = this;
 
+    useUserService.getUser().then((data) => {
+      that.company_country = data["country"];
+    });
+
     useUserService.getAllEmployees().then((data) => {
       console.log(data);
       this.tableData1 = data;
@@ -227,12 +236,12 @@ export default defineComponent({
         this.countries.push(employee["residency"]);
       });
 
-      console.log("!!!!!!!!!", this.countries);
       that.$refs.map.load(this.countries, "");
     });
   },
   data() {
     return {
+      company_country: '',
       countries: [],
       toggleSelectAll: false,
       checkedRows: [],

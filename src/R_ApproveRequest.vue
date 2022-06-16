@@ -105,7 +105,7 @@
                 <div class="separator my-10"></div>
 
                 <div class="d-flex flex-row px-8" style="justify-content: space-around;">
-                  <v-calendar :rows=3 :columns=4 :attributes="calendarAttrs" :from-date="new Date(this.start_date)" />
+                    <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" /> <!--:from-date="new Date(this.start_date)" />-->
                 </div>
             </div>
 
@@ -292,19 +292,90 @@
                       <!--end::Table container-->
                     </div>
 
+
+
+                    <!-- start of trip modal -->
+                    <div class="modal fade" tabindex="-1" id="cstatuspopup">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                              <span class="svg-icon svg-icon-2x"></span>
+                            </div>
+                          </div>
+                          <div class="modal-body"><h4 class="text-center">Are you sure want to do this?</h4><b>Issue</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>Action</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                                    @click="setCStatus(curr_todo[0], curr_todo[1])">Yes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- end of trip modal -->
+
+
                     <div class="px-10 mt-5">
-                      <p><b>A1 Certificate / A1 Bescheinigung</b></p>
-                      <button
-                        type="button"
-                        class="btn btn-primary btn-success shadow mx-2 mb-5"
-                        @click="requesta1"
-                        :disabled="a1status == 'Request'"
-                      >
-                        Request A1 certificate
-                      </button>
-                          <br>
-                      <span v-if="a1status == 'Request'">Certificate was requested.</span>
-                      <span v-if="a1status == 'Done'">Certificate was sent - done.</span>
+  
+                      <!-- v-if = this.risks['4.1']["type"]-->
+                      <div class="mb-2" v-for="(item, index) in this.todos" :key="index">
+                        <div class="d-flex align-items-center border">
+                          <span class="bullet bullet-vertical h-40px" :class="item.status == 'done' ? `bg-success` : `bg-secondary`"></span>
+  
+                          <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-success`">
+                            <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled checked v-if="item.status == 'done'" />
+                            <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled v-else />
+                          </div>
+  
+                          <div class="flex-grow-1" style="text-align: left;">
+                            <span class="text-gray-800 fw-bolder fs-6">{{ item['reason'] }}</span>
+                            <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>Resolved</span>
+                          </div>
+                        </div>
+
+                        <div v-if="item.status != 'done'" class="d-flex">
+                          <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx">
+                            <!--<button v-if="action[0] == 'request_employee'" type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
+                            -->
+                            <span 
+                                v-if="item.status == action[0]" type="button"
+                                data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
+                                <button
+                                        class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
+                                        @click="curr_todo = [item, action]"
+                                        disabled>
+                                    {{ action[1] }}
+                                </button>
+                            </span>
+                            <button v-else type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="curr_todo = [item, action]"
+                                data-bs-toggle="modal" data-bs-target="#cstatuspopup">
+                              {{ action[1] }}
+                            </button>
+                            <!--<button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
+                              Ask rhome experts for help
+                            </button>-->
+                          </div>
+                        </div>
+                        <div v-else class="mb-15"></div>
+                      </div>
+  
+                      <!--<div class="">
+  
+                        <p><b>A1 Certificate / A1 Bescheinigung</b></p>
+                        <button
+                          type="button"
+                          class="btn btn-primary btn-success shadow mx-2 mb-5"
+                          @click="requesta1"
+                          :disabled="a1status == 'Request'"
+                        >
+                          Request A1 certificate
+                        </button>
+                            <br>
+                        <span v-if="a1status == 'Request'">Certificate was requested.</span>
+                        <span v-if="a1status == 'Done'">Certificate was sent - done.</span>
+  
+                      </div>-->
 
                     </div>
                   </div>
@@ -314,19 +385,20 @@
                   <p class="lead">
                     Verdict.<br />
                     <span v-if="verdict == 'RED'"
-                      >There are some red flags that may be an issue. You can still
-                      approve, however, it might be better to consult a
-                      professional.</span
-                    >
+                      >According to the information provided to us by the
+                      employee, we assume there could be a high potential for
+                      risk in the combination of circumstances.
+                    </span>
                     <span v-if="verdict == 'ORANGE'"
-                      >There are some orange flags that may be an issue. You can still
-                      approve, however, it might be better to consult a
-                      professional.</span
-                    >
+                      >According to the information provided to us by the
+                      employee, we assume there could be a potential risk in
+                      the combination of circumstances.
+                    </span>
                     <span v-if="verdict == 'GREEN'"
-                      >All clear! There are likely no issues that will arise in this
-                      case.</span
-                    >
+                      >According to the information provided to us, we assume
+                      this trip will not bear substantial risks for the
+                      company.
+                    </span>
                   </p>
                   <div class="flex-break"></div>
                   <Ampel :verdict="verdict" :large="true" />
@@ -354,7 +426,12 @@
                     <div class="d-flex flex-column pe-0 pe-sm-10">
                         <h5 class="mb-1">IMPORTANT NOTICE</h5>
                         <span>
-                            Rhome does not provide legal or tax advice. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.
+                            Rhome does not provide legal or tax advice. We
+                            assess risks according to information received
+                            directly from employees. The recommendations stated
+                            here are based on an assessment by our legal
+                            partners and may require further investigation
+                            depending on the personal circumstances.
                         </span>
                     </div>
                     <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
@@ -363,7 +440,7 @@
                 </div>
               </div>
             </div>
-        
+
 
         <div class="w-lg-500px"></div>
         <!-- w-large -->
@@ -379,9 +456,7 @@ import { getIllustrationsPath } from "@/core/helpers/assets";
 import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
-import { Timeline } from "vis-timeline/standalone";
 import Ampel from "@/Ampel.vue";
-import * as d3 from "d3";
 import * as bootstrap from "bootstrap";
 import Map from "@/Map.vue";
 import 'v-calendar/dist/style.css';
@@ -392,19 +467,22 @@ export default defineComponent({
   name: "create_trip",
   data() {
     return {
+      curr_todo: [null, null],
+      cal_start_date: null,
       calendarAttrs: [
         {
-          "highlight": {
-            "start": { "fillMode": 'outline' },
-            "base": { "fillMode": 'light' },
-            "end": { "fillMode": 'outline' },
+          highlight: {
+            start: { fillMode: 'outline' },
+            base: { fillMode: 'light' },
+            end: { fillMode: 'outline' },
           },
-          "dates": { "start": new Date(2022, 0, 14), "end": new Date(2022, 0, 18) },
+          dates: { start: new Date(2022, 7, 14), end: new Date(2022, 7, 18) },
         },
       ],
       verdict: "",
       a1status: "",
       infos: [],
+      todos: [],
       risks: {},
       tz_diff: "",
       is_eu: "",
@@ -468,89 +546,104 @@ export default defineComponent({
       return new bootstrap.Popover(tooltipTriggerEl, {trigger: "focus"})
     });
 
-    useUserService.getRequest(this.id_).then((data) => {
-      console.log(data);
-      this.company_country = data["company_details"]["country"];
-      this.destination_country = data["destination_country"];
-      this.destination_region = data["destination_region"];
-      this.selectClientMeetings = data["client_meetings"];
-      this.selectPlaceTasksPerformance = data["place_tasks_performance"];
-      this.selectCrossBorderCommute = data["cross_border_commute"];
-      this.selectDestinationBefore = data["destination_before"];
-      this.selectOtherCountry = data["other_country"];
-      this.risks = data["risks"];
-      this.tz_diff = data["tz_diff"];
-      this.a1status = data["a1status"];
-      this.is_eu = "No";
-      if (data["is_eu"]) {
-        this.is_eu = "Yes"
-      }
-      this.verdict = data["verdict"];
-      this.infos = data["infos"];
-
-      this.$refs.map.load([this.destination_country, this.company_country], "");
-
-      this.tableData1 = [data];
-      this.table_infos.length = 0;
-      this.table_infos.push.apply(this.table_infos, this.infos);
-
-      this.table_internal_policy.length = 0;
-      this.table_internal_policy.push.apply(this.table_internal_policy, [
-        { "key": this.risks['3.2']["reason"] || "Nationality/citizenship bears no risk.", "value": this.risks['3.2']["type"] },
-        { "key": this.risks['3.4']["reason"] || "Employee has no signatory rights.", "value": this.risks['3.4']["type"] },
-        { "key": this.risks['3.5']["reason"] || "Employee has no leadership role.", "value": this.risks['3.5']["type"] },
-        { "key": this.risks['3.6']["reason"] || "Employee has no sales role.", "value": this.risks['3.6']["type"] },
-        { "key": this.risks['4.1']["reason"] || "Trip duration does not exceed treshold.", "value": this.risks['4.1']["type"] },
-        { "key": this.risks['4.2.1']["reason"] || "Destination country is allowed.", "value": this.risks['4.2.1']["type"] },
-        { "key": "Coming home span is sufficient.", "value": "UNKNOWN" },
-      ]);
-
-      this.table_compliance_risks.length = 0;
-      this.table_compliance_risks.push.apply(this.table_compliance_risks, [
-        { "key": this.risks['4.2']["reason"] || "The destination country is in the EU/in our database.", "value": this.risks['4.2']["type"] },
-        { "key": this.risks['4.3']["reason"] || "There are no client meetings in the destination country.", "value": this.risks['4.3']["type"] },
-        { "key": this.risks['4.4']["reason"] || "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4']["type"] },
-        { "key": this.risks['5.0']["reason"] ||"GDPR needs to be considered.", "value": this.risks['5.0']["type"] },
-      ]);
-
-      this.table_social_security.length = 0;
-      this.table_social_security.push.apply(this.table_social_security, [
-        { "key": this.risks['4.5']["reason"] || "No cross-border commute.", "value": this.risks['4.5']["type"] },
-        { "key": this.risks['4.6']["reason"] || "Previous visits to destination country in last 12 months do not exceed threshold.", "value": this.risks['4.6']["type"] },
-        { "key": this.risks['4.7']["reason"] || "Previous visits to other countries in the last 12 months do not exceed threshold.", "value": this.risks['4.7']["type"] },
-        { "key": "Number of employees does not exceed 5% of the total workforce in the destination country.", "value": "UNKNOWN" },
-        { "key": "Citizenship is not critical for a Visa application.", "value": "UNKNOWN" },
-      ]);
-
-      var items = [
-        { id: 1, content: "", start: data["start_date"], end: data["end_date"], type: "background" },
-        { id: 2, content: this.destination_country, start: data["end_date"], type: "point" },
-      ];
-      var startOffset = new Date(data["start_date"]);
-      var endOffset = new Date(data["end_date"]);
-      startOffset.setDate(startOffset.getDate() - 30);
-      endOffset.setDate(endOffset.getDate() + 30);
-      // var container = document.getElementById("kt_docs_vistimeline_basic");
-      // var timeline = new Timeline(container, items, {
-      //   "start": startOffset,
-      //   "end": endOffset,
-      //   "showWeekScale": true,
-      //   // "timeAxis": {"scale": "week"}
-      // });
-
-      this.start_date = data["start_date"];
-      this.end_date = data["end_date"];
-
-      this.calendarAttrs[0]["dates"]["start"] = new Date(data["start_date"]);
-      this.calendarAttrs[0]["dates"]["end"] = new Date(data["end_date"]);
-
-      var end = Date.parse(data["end_date"]);
-      var start = Date.parse(data["start_date"]);
-      const diffTime = Math.abs(end - start);
-      this.diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    });
+    this.load();
   },
   methods: {
+    load() {
+      useUserService.getRequest(this.id_).then((data) => {
+        console.log(data);
+        this.company_country = data["company_details"]["country"];
+        this.destination_country = data["destination_country"];
+        this.destination_region = data["destination_region"];
+        this.selectClientMeetings = data["client_meetings"];
+        this.selectPlaceTasksPerformance = data["place_tasks_performance"];
+        this.selectCrossBorderCommute = data["cross_border_commute"];
+        this.selectDestinationBefore = data["destination_before"];
+        this.selectOtherCountry = data["other_country"];
+        this.risks = data["risks"];
+        this.todos = data["todos"];
+        this.tz_diff = data["tz_diff"];
+        this.a1status = data["a1status"];
+        this.is_eu = "No";
+        if (data["is_eu"]) {
+          this.is_eu = "Yes"
+        }
+        this.verdict = data["verdict"];
+        this.infos = data["infos"];
+
+        this.$refs.map.load([this.destination_country, this.company_country], "");
+
+        this.tableData1 = [data];
+        this.table_infos.length = 0;
+        this.table_infos.push.apply(this.table_infos, this.infos);
+
+        this.table_internal_policy.length = 0;
+        this.table_internal_policy.push.apply(this.table_internal_policy, [
+          { "key": this.risks['3.2']["reason"] || "Nationality/citizenship bears no risk.", "value": this.risks['3.2']["type"] },
+          { "key": this.risks['3.4']["reason"] || "Employee has no signatory rights.", "value": this.risks['3.4']["type"] },
+          { "key": this.risks['3.5']["reason"] || "Employee has no leadership role.", "value": this.risks['3.5']["type"] },
+          { "key": this.risks['3.6']["reason"] || "Employee has no sales role.", "value": this.risks['3.6']["type"] },
+          { "key": this.risks['4.1']["reason"] || "Trip duration does not exceed treshold.", "value": this.risks['4.1']["type"] },
+          { "key": this.risks['4.2.1']["reason"] || "Destination country is allowed.", "value": this.risks['4.2.1']["type"] },
+          { "key": "Coming home span is sufficient.", "value": "UNKNOWN" },
+        ]);
+
+        this.table_compliance_risks.length = 0;
+        this.table_compliance_risks.push.apply(this.table_compliance_risks, [
+          { "key": this.risks['4.2']["reason"] || "The destination country is in the EU/in our database.", "value": this.risks['4.2']["type"] },
+          { "key": this.risks['4.3']["reason"] || "There are no client meetings in the destination country.", "value": this.risks['4.3']["type"] },
+          { "key": this.risks['4.4']["reason"] || "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4']["type"] },
+          { "key": this.risks['5.0']["reason"] ||"GDPR needs to be considered.", "value": this.risks['5.0']["type"] },
+        ]);
+
+        this.table_social_security.length = 0;
+        this.table_social_security.push.apply(this.table_social_security, [
+          { "key": this.risks['4.5']["reason"] || "No cross-border commute.", "value": this.risks['4.5']["type"] },
+          { "key": this.risks['4.6']["reason"] || "Previous visits to destination country in last 12 months do not exceed threshold.", "value": this.risks['4.6']["type"] },
+          { "key": this.risks['4.7']["reason"] || "Previous visits to other countries in the last 12 months do not exceed threshold.", "value": this.risks['4.7']["type"] },
+          { "key": "Number of employees does not exceed 5% of the total workforce in the destination country.", "value": "UNKNOWN" },
+          { "key": "Citizenship is not critical for a Visa application.", "value": "UNKNOWN" },
+        ]);
+
+        var items = [
+          { id: 1, content: "", start: data["start_date"], end: data["end_date"], type: "background" },
+          { id: 2, content: this.destination_country, start: data["end_date"], type: "point" },
+        ];
+        var startOffset = new Date(data["start_date"]);
+        var endOffset = new Date(data["end_date"]);
+        startOffset.setDate(startOffset.getDate() - 30);
+        endOffset.setDate(endOffset.getDate() + 30);
+        // var container = document.getElementById("kt_docs_vistimeline_basic");
+        // var timeline = new Timeline(container, items, {
+        //   "start": startOffset,
+        //   "end": endOffset,
+        //   "showWeekScale": true,
+        //   // "timeAxis": {"scale": "week"}
+        // });
+
+        this.start_date = data["start_date"];
+        this.end_date = data["end_date"];
+
+        this.calendarAttrs[0]["dates"]["start"] = new Date(data["start_date"]);
+        this.calendarAttrs[0]["dates"]["end"] = new Date(data["end_date"]);
+        // this.$refs.calendar.move(new Date(this.start_date)).then((data) => console.log("!!!!!!!", data));
+        // this.$refs.calendar.move(this.start_date).then((data) => console.log("!!!!!", data));
+
+        var end = Date.parse(data["end_date"]);
+        var start = Date.parse(data["start_date"]);
+        const diffTime = Math.abs(end - start);
+        this.diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        // // this.$refs.calendar.move(this.diffDays / 30 - 1).then((data) => console.log("!!!!!", data));
+        // Console.log("fffffffffffffffffffffffffFF");
+        // Console.log(this.$refs.calendar);
+        // This.$refs.calendar.move(1).then(() => {
+        //   this.calendarAttrs[0]["dates"]["start"] = new Date(data["start_date"]);
+        //   this.calendarAttrs[0]["dates"]["end"] = new Date(data["end_date"]);
+        //   console.log(this.$refs.calendar.attributes);
+        // });
+      });
+    },
     submit() {
       var that = this;
       useUserService.updateTrip({
@@ -608,6 +701,26 @@ export default defineComponent({
           },
         }).then(function () {
           that.router.push({ name: "dashboard_employer_list_requests" });
+        });
+      });
+    },
+    setCStatus(item, action) {
+      var that = this;
+      useUserService.updateCStatus({
+        "status_type": item["status_type"],
+        "status": action[0],
+        "id": this.id_
+      }).then((data) => {
+        Swal.fire({
+          text: "Successfully updated task status! Action: " + action[1],
+          icon: "success",
+          buttonsStyling: false,
+          confirmButtonText: "Ok, got it!",
+          customClass: {
+            confirmButton: "btn fw-bold btn-light-primary",
+          },
+        }).then(function () {
+          that.load();
         });
       });
     },

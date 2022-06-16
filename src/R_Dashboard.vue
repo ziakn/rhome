@@ -217,7 +217,7 @@
                         </div>
 
                         <div class="modal-body">
-                          <h4 class="text-center">Are you sure want to delete this trip ?</h4>
+                          <h4 class="text-center">Are you sure want to delete this trip?</h4>
                         </div>
 
                         <div class="modal-footer">

@@ -21,11 +21,11 @@ class UserService {
   }
 
   async getUserData() {
-    console.log(firstRun, userData);
+    // console.log(firstRun, userData);
     if (firstRun || userData == null) {
       firstRun = false;
       await this.getUser();
-      console.log("done getting");
+      // console.log("done getting");
       console;
     }
     return userData;
@@ -191,6 +191,18 @@ class UserService {
       credentials: "include",
     };
     return fetch(IP + "/trips/seta1status", requestOptions)
+      .then((res) => res.json());
+  }
+
+  updateCStatus(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/trips/setcstatus", requestOptions)
       .then((res) => res.json());
   }
 

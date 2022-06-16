@@ -54,17 +54,12 @@ export default defineComponent({
                 var ysum = 0;
                 var n = 0;
                 var coords = [];
-                console.log(d);
                 if (d.geometry.type == "Polygon") {
                   coords = d.geometry.coordinates[0];
                 } else {
-                  console.log("!!!!!!!!!!!!!!!!!!!!!", d.geometry.coordinates);
                   d.geometry.coordinates.sort(function(a, b) {
-                    console.log(a, b, a[0].length - b[0].length);
                     return a[0].length - b[0].length;
                   });
-                  // coords = d.geometry.coordinates[0][0];
-                  console.log("FFFF!!", d.geometry.coordinates);
                   coords = d.geometry.coordinates.pop()[0];
                   if (country == "United States") {
                     coords = d.geometry.coordinates.pop()[0];
@@ -80,10 +75,6 @@ export default defineComponent({
                 var y = projection([xsum / n, ysum / n])[1] - 1; // eslint-disable-line
                 // @ts-expect-error "stop it."
                 marker_coords.push([x, y]); // eslint-disable-line
-                console.log(country, x, y)
-                console.log(coords);
-                // console.log(x);
-                // console.log(y);
                 if (country == company_country) {
                   company_coords = [x, y];
                   // return "#50CD89";
@@ -103,7 +94,6 @@ export default defineComponent({
           var coord = marker_coords[idx];
           var x = coord[0];
           var y = coord[1];
-          // console.log(coord);
           const img = svg.append('svg:image')
             .attr('x', x - 5)
             .attr('y', y - 10)

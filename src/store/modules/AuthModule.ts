@@ -82,8 +82,6 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
   [Actions.LOGIN](credentials) {
     return ApiService.post("/accounts/login", credentials)
       .then(({ data }) => {
-        console.log("LOOOOOOOOOOOOGIN");
-        console.log(data);
         if ("error" in data) {
           this.context.commit(Mutations.SET_ERROR, {0: data["error"]});
         } else {
@@ -128,15 +126,12 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
       ApiService.setHeader();
       ApiService.get("/accounts/get", "")
         .then(({ data }) => {
-          console.log(data);
           if ("error" in data) {
-            console.log("SETTING ERR");
             this.context.commit(Mutations.SET_ERROR, {0: data["error"]});
             this.context.commit(Mutations.PURGE_AUTH);
           } else {
             this.context.commit(Mutations.SET_AUTH, data);
           }
-          console.log(this.isAuthenticated);
         })
         .catch(({ response }) => {
           this.context.commit(Mutations.SET_ERROR, response.data.errors);

@@ -224,6 +224,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () =>
           import("@/views/crafted/authentication/basic-flow/DeleteAccount.vue"),
       },
+      
     ],
   },
 

@@ -29,7 +29,6 @@
                       data-placeholder="Select country..."
                       id="countryselect"
                       v-model="destination_country"
-                      @change="wtf"
                     >
                       <option></option>
                     </select>
@@ -153,8 +152,6 @@ export default defineComponent({
       {
         opens: 'left'
       }, function(start, end, label) {
-        console.log(start);
-        console.log(start - end);
         const diffTime = Math.abs(end - start);
         const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
         that.diffDays = diffDays;
@@ -185,9 +182,6 @@ export default defineComponent({
     }
   },
   methods: { 
-    wtf(evt) {
-      console.log(evt);
-    },
     submit() {
       var that = this;
       useUserService.createTrip({

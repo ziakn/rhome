@@ -1,11 +1,26 @@
 <template>
+
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
         <h2 class="fs-2x text-center fw-bolder mb-10">
           Frequently Asked Questions
         </h2>
-        <!--begin::Accordion-->
+        <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-6">
+    <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" href="#general">    <h3 class="card-title">General</h3></a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#employer">    <h3 class="card-title">Employer</h3></a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#employee">    <h3 class="card-title">Employee</h3></a>
+    </li>
+</ul>
+
+<div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="general" role="tabpanel">
+          <!--begin::Accordion-->
         <div class="mx-12">
           <div class="accordion accordion-icon-toggle" id="kt_accordion">
             <div
@@ -39,9 +54,20 @@
           </div>
         </div>
         <!--end::Accordion-->
+    </div>
+    <div class="tab-pane fade" id="employer" role="tabpanel">
+        employer tab data
+    </div>
+    <div class="tab-pane fade" id="employee" role="tabpanel">
+                employee tab data
+
+    </div>
+</div>
+      
       </div>
     </div>
   </div>
+  
 </template>
 
 <script lang="js">
