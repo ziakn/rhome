@@ -7,8 +7,8 @@
         <div class="stepper-nav flex-left flex-wrap mb-10">
           <!--begin::Step 1-->
           <div
-            class="stepper-item mx-2 my-4 current"
-            data-kt-stepper-element="nav"
+              class="stepper-item mx-2 my-4 current"
+              data-kt-stepper-element="nav"
           >
             <!--begin::Line-->
             <div class="stepper-line w-40px"></div>
@@ -98,10 +98,10 @@
 
         <!--begin::Form-->
         <Form
-          :validation-schema="currentSchema"
-          v-slot="{ meta }"
-          class="form w-lg-500px mx-auto"
-          id="kt_stepper_example_basic_form"
+            :validation-schema="currentSchema"
+            v-slot="{ meta }"
+            class="form w-lg-500px mx-auto"
+            id="kt_stepper_example_basic_form"
         >
           <!-- <p v-if="hs">{{ handleSubmit }}</p> -->
           <!--begin::Group-->
@@ -116,15 +116,15 @@
 
                 <!--begin::Input-->
                 <Field
-                  type="email"
-                  class="form-control form-control-solid"
-                  name="email"
-                  placeholder="user@company.com"
+                    type="email"
+                    class="form-control form-control-solid"
+                    name="email"
+                    placeholder="user@company.com"
                 />
 
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="email" />
+                    <ErrorMessage name="email"/>
                   </div>
                 </div>
                 <!--end::Input-->
@@ -139,35 +139,35 @@
 
                 <!--begin::Input-->
                 <Field
-                  type="password"
-                  class="form-control form-control-solid"
-                  name="password"
-                  placeholder=""
-                  @keydown.enter="goNext"
+                    type="password"
+                    class="form-control form-control-solid"
+                    name="password"
+                    placeholder=""
+                    @keydown.enter="goNext"
                 />
 
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="password" />
+                    <ErrorMessage name="password"/>
                   </div>
                 </div>
                 <!--end::Input-->
                 <!--begin::Meter-->
                 <div
-                  class="d-flex align-items-center mb-3"
-                  data-kt-password-meter-control="highlight"
+                    class="d-flex align-items-center mb-3"
+                    data-kt-password-meter-control="highlight"
                 >
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
                   ></div>
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
                   ></div>
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
                   ></div>
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"
                   ></div>
                 </div>
                 <!--end::Meter-->
@@ -181,14 +181,14 @@
               <div class="fv-row mb-10">
                 <label class="form-label">Legal Company Name *</label>
                 <Field
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="name"
-                  placeholder=""
+                    type="text"
+                    class="form-control form-control-solid"
+                    name="name"
+                    placeholder=""
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="name" />
+                    <ErrorMessage name="name"/>
                   </div>
                 </div>
               </div>
@@ -197,11 +197,11 @@
                 <label class="form-label">Country the company is registered in *</label>
 
                 <select
-                  class="form-control form-select form-control-solid"
-                  name="country"
-                  data-control="select2"
-                  data-placeholder="Select country..."
-                  id="countryselect2"
+                    class="form-control form-select form-control-solid"
+                    name="country"
+                    data-control="select2"
+                    data-placeholder="Select country..."
+                    id="countryselect2"
                 >
                   <option></option>
                 </select>
@@ -210,14 +210,29 @@
               <div class="fv-row mb-10">
                 <label class="form-label">Legal Company Address *</label>
                 <Field
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="address"
-                  placeholder=""
+                    type="text"
+                    class="form-control form-control-solid"
+                    name="address"
+                    placeholder=""
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="address" />
+                    <ErrorMessage name="address"/>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">City *</label>
+                <Field
+                    type="text"
+                    class="form-control form-control-solid"
+                    name="city"
+                    placeholder=""
+                />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="city"/>
                   </div>
                 </div>
               </div>
@@ -225,14 +240,14 @@
               <div class="fv-row mb-10">
                 <label class="form-label">Industry *</label>
                 <Field
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="industry"
-                  placeholder=""
+                    type="text"
+                    class="form-control form-control-solid"
+                    name="industry"
+                    placeholder=""
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="industry" />
+                    <ErrorMessage name="industry"/>
                   </div>
                 </div>
               </div>
@@ -240,17 +255,30 @@
               <div class="fv-row mb-10">
                 <label class="form-label">Number of Employees *</label>
                 <Field
-                  type="number"
-                  class="form-control form-control-solid"
-                  name="employees"
-                  placeholder=""
-                  @keydown.enter="goNext"
+                    type="number"
+                    class="form-control form-control-solid"
+                    name="employees"
+                    placeholder=""
+                    @keydown.enter="goNext"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="employees" />
+                    <ErrorMessage name="employees"/>
                   </div>
                 </div>
+              </div>
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Are you ISO 27-001 certified?</label><br />
+
+                <el-select
+                    v-model="selectIsoCertified"
+                    placeholder="Select..."
+                    name="iso_certified"
+                >
+                  <el-option label="Yes" value="yes">Yes</el-option>
+                  <el-option label="No" value="no">No</el-option>
+                </el-select>
               </div>
             </div>
 
@@ -267,14 +295,14 @@
               <div class="fv-row mb-10">
                 <label class="form-label">Number of allowed days</label>
                 <Field
-                  type="number"
-                  class="form-control form-control-solid"
-                  name="allowed_days"
-                  placeholder=""
+                    type="number"
+                    class="form-control form-control-solid"
+                    name="allowed_days"
+                    placeholder=""
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="allowed_days" />
+                    <ErrorMessage name="allowed_days"/>
                   </div>
                 </div>
               </div>
@@ -283,12 +311,12 @@
                 <label class="form-label">Specific No-Go countries for your employees</label>
 
                 <select
-                  class="form-control form-select form-control-solid"
-                  name="disallowed_countries"
-                  data-control="select2"
-                  data-placeholder="Select disallowed countries..."
-                  id="countryselect"
-                  multiple="multiple"
+                    class="form-control form-select form-control-solid"
+                    name="disallowed_countries"
+                    data-control="select2"
+                    data-placeholder="Select disallowed countries..."
+                    id="countryselect"
+                    multiple="multiple"
                 >
                   <option></option>
                 </select>
@@ -297,11 +325,11 @@
               <div class="fv-row mb-10">
                 <label class="form-label">Allowed timezones</label>
                 <el-select
-                  v-model="selectValTimezones"
-                  placeholder="Select allowed timezones..."
-                  name="allowed_timezones"
-                  multiple="multiple"
-                  style="width: 100%"
+                    v-model="selectValTimezones"
+                    placeholder="Select allowed timezones..."
+                    name="allowed_timezones"
+                    multiple="multiple"
+                    style="width: 100%"
                 >
                   <el-option label="±1" value="±1">±1</el-option>
                   <el-option label="±2" value="±2">±2</el-option>
@@ -315,37 +343,40 @@
                   <el-option label="±10" value="±10">±10</el-option>
                   <el-option label="±11" value="±11">±11</el-option>
                   <el-option label="No preference" value="No preference"
-                    >No preference</el-option
+                  >No preference
+                  </el-option
                   >
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Max. Return-to-office time in hours (e.g. max. 24hrs to return to office)</label>
+                <label class="form-label">Max. Return-to-office time in hours (e.g. max. 24hrs to return to
+                  office)</label>
                 <Field
-                  type="number"
-                  class="form-control form-control-solid"
-                  name="allowed_coming_home_span"
-                  placeholder=""
-                  @keydown.enter="goNext"
+                    type="number"
+                    class="form-control form-control-solid"
+                    name="allowed_coming_home_span"
+                    placeholder=""
+                    @keydown.enter="goNext"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="allowed_coming_home_span" />
+                    <ErrorMessage name="allowed_coming_home_span"/>
                   </div>
                 </div>
               </div>
 
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                  >Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify them here.</label
+                >Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify
+                  them here.</label
                 >
                 <el-input
-                  v-model="other_rules"
-                  type="textarea"
-                  rows="5"
-                  name="other_rules"
-                  placeholder="E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?"
+                    v-model="other_rules"
+                    type="textarea"
+                    rows="5"
+                    name="other_rules"
+                    placeholder="E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?"
                 />
               </div>
             </div>
@@ -357,27 +388,27 @@
               Thank you - this is all we need for now. Please review your input,
               and click submit to finish creating your account.
               <Datatable
-                :table-header="tableHeader"
-                :table-data="tableData1"
-                :rows-per-page="50"
-                :enable-items-per-page-dropdown="false"
+                  :table-header="tableHeader"
+                  :table-data="tableData1"
+                  :rows-per-page="50"
+                  :enable-items-per-page-dropdown="false"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
                 </template>
                 <template v-slot:cell-value="{ row: kpi }">
                   <div
-                    v-if="
+                      v-if="
                       kpi.key == 'Allowed Countries' ||
                       kpi.key == 'Allowed timezones' ||
                       kpi.key == 'No-Go countries'
                     "
                   >
                     <span
-                      v-for="tag in kpi.value"
-                      :key="tag"
-                      class="badge badge-primary badge-lg mx-1 my-1"
-                      >{{ tag }}</span
+                        v-for="tag in kpi.value"
+                        :key="tag"
+                        class="badge badge-primary badge-lg mx-1 my-1"
+                    >{{ tag }}</span
                     >
                   </div>
                   <div v-else>
@@ -389,14 +420,14 @@
               <!--begin::Input group-->
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                  >Anything else we should know?</label
+                >Anything else we should know?</label
                 >
                 <el-input
-                  v-model="comment"
-                  type="textarea"
-                  rows="5"
-                  name="comment"
-                  placeholder="E.g. My employees are not allowed to travel outside of the EU"
+                    v-model="comment"
+                    type="textarea"
+                    rows="5"
+                    name="comment"
+                    placeholder="E.g. My employees are not allowed to travel outside of the EU"
                 />
               </div>
               <!--end::Input group-->
@@ -410,10 +441,10 @@
             <!--begin::Wrapper-->
             <div class="me-2">
               <button
-                type="button"
-                class="btn btn-light btn-active-light-primary"
-                data-kt-stepper-action="previous"
-                @click="prev_step"
+                  type="button"
+                  class="btn btn-light btn-active-light-primary"
+                  data-kt-stepper-action="previous"
+                  @click="prev_step"
               >
                 Back
               </button>
@@ -423,26 +454,26 @@
             <!--begin::Wrapper-->
             <div>
               <button
-                type="button"
-                class="btn btn-primary"
-                data-kt-stepper-action="submit"
-                @click="submit"
+                  type="button"
+                  class="btn btn-primary"
+                  data-kt-stepper-action="submit"
+                  @click="submit"
               >
                 <span class="indicator-label"> Submit </span>
                 <span class="indicator-progress">
                   Please wait...
                   <span
-                    class="spinner-border spinner-border-sm align-middle ms-2"
+                      class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
                 </span>
               </button>
 
               <button
-                type="button"
-                class="btn btn-primary"
-                data-kt-stepper-action="next"
-                :disabled="!(meta.dirty && meta.valid)"
-                @click="next_step"
+                  type="button"
+                  class="btn btn-primary"
+                  data-kt-stepper-action="next"
+                  :disabled="!(meta.dirty && meta.valid)"
+                  @click="next_step"
               >
                 Continue
               </button>
@@ -459,37 +490,38 @@
 </template>
 
 <script lang="js">
-import { defaultStepperOptions, StepperComponent } from "@/assets/ts/components/_StepperComponent";
-import { defineComponent,computed,ref } from "vue";
-import { getIllustrationsPath } from "@/core/helpers/assets";
+import {defaultStepperOptions, StepperComponent} from "@/assets/ts/components/_StepperComponent";
+import {defineComponent, computed, ref} from "vue";
+import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
-import { useRouter } from "vue-router";
+import {useRouter} from "vue-router";
 import $ from 'jquery';
 import select2 from 'select2'
-import { ErrorMessage, Field, Form } from "vee-validate";
+import {ErrorMessage, Field, Form} from "vee-validate";
 import * as yup from 'yup';
-import { PasswordMeterComponent } from "@/assets/ts/components";
+import {PasswordMeterComponent} from "@/assets/ts/components";
 
 export default defineComponent({
   name: "onboarding_employer",
   components: {
     Datatable,
-    ErrorMessage, 
-    Field, 
+    ErrorMessage,
+    Field,
     Form,
   },
   data() {
     const step = ref(0);
-    const schemas =[ 
-        yup.object({
+    const schemas = [
+      yup.object({
         email: yup.string().required().email().label("Email"),
         password: yup.string().required().min(8).label("Password"),
       }),
       yup.object({
         name: yup.string().required().label("Name"),
         address: yup.string().required().label("Address"),
+        city: yup.string().required().label("City"),
         // country: yup.string().required().label("Country"),
         industry: yup.string().required().label("Industry"),
         employees: yup.number().required().label("Number of employees"),
@@ -506,6 +538,7 @@ export default defineComponent({
       // console.log(schemas[step.value]);
       return schemas[step.value];
     });
+
     function next_step() {
       console.log(schemas[step.value]);
       var x = new FormData(document.forms[0]);
@@ -515,13 +548,17 @@ export default defineComponent({
         step.value++;
         this.stepper.goNext();
         console.log(step.value);
-      }).catch(error => {console.log(error)});
+      }).catch(error => {
+        console.log(error)
+      });
     }
+
     function prev_step() {
-      if (!(step.value<=0)) {
+      if (!(step.value <= 0)) {
         step.value--;
       }
     }
+
     return {
       step,
       schemas,
@@ -537,6 +574,7 @@ export default defineComponent({
       selectValCountries: null,
       selectValTimezones: ["No preference"],
       stepper: null,
+      selectIsoCertified: null,
       router: null,
       tableHeader: [
         {
@@ -551,7 +589,7 @@ export default defineComponent({
         },
       ],
       tableData1: [
-          {"key": "-", "value": "-"}
+        {"key": "-", "value": "-"}
       ],
       data: {}
     }
@@ -632,6 +670,7 @@ export default defineComponent({
         that.tableData1.push({"key": "E-Mail", "value": that.data["email"]});
         that.tableData1.push({"key": "Country", "value": that.data["country"]});
         that.tableData1.push({"key": "Address", "value": that.data["address"]});
+        that.tableData1.push({"key": "City", "value": that.data["city"]});
         that.tableData1.push({"key": "Industry", "value": that.data["industry"]});
         that.tableData1.push({"key": "Employees", "value": that.data["employees"]});
         that.tableData1.push({"key": "Number of allowed days", "value": that.data["allowed_days"]});
@@ -639,10 +678,13 @@ export default defineComponent({
           that.data["disallowed_countries"] = [];
           that.tableData1.push({"key": "No-Go countries", "value": []});
         } else {
-            that.tableData1.push({"key": "No-Go countries", "value": that.data["disallowed_countries"]});
+          that.tableData1.push({"key": "No-Go countries", "value": that.data["disallowed_countries"]});
         }
         that.tableData1.push({"key": "Allowed timezones", "value": that.data["allowed_timezones"]});
-        that.tableData1.push({"key": "Max. Return-to-office time in hours", "value": that.data["allowed_coming_home_span"]});
+        that.tableData1.push({
+          "key": "Max. Return-to-office time in hours",
+          "value": that.data["allowed_coming_home_span"]
+        });
         that.tableData1.push({"key": "Other rules", "value": that.data["other_rules"]});
 
         console.log(that.data);
@@ -678,7 +720,7 @@ export default defineComponent({
               confirmButton: "btn fw-bold btn-light-primary",
             },
           }).then(function () {
-            that.router.push({ name: "dashboard" });
+            that.router.push({name: "dashboard"});
           });
         }
       });
@@ -687,7 +729,9 @@ export default defineComponent({
       this.next_step();
     },
     capitalize(str) {
-      return str.replace(/\b\w/g, function(l){ return l.toUpperCase() });
+      return str.replace(/\b\w/g, function (l) {
+        return l.toUpperCase()
+      });
     }
   },
   setup() {

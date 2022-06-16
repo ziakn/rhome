@@ -3,15 +3,15 @@
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
         <div class="profile-img symbol symbol-200px m-auto symbol-circle">
-          <img alt="Logo" src="/media/avatars/blank.png" />
+          <img alt="Logo" src="/media/avatars/blank.png"/>
           <div v-if="uid == -1">
             <button
-              type="button"
-              class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
-              @click="edit_profile"
-              data-bs-toggle="tooltip"
-              data-bs-placement="right"
-              title="Edit Profile"
+                type="button"
+                class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
+                @click="edit_profile"
+                data-bs-toggle="tooltip"
+                data-bs-placement="right"
+                title="Edit Profile"
             >
               <i class="bi bi-pencil-square w-10px h-10px"></i>
             </button>
@@ -35,11 +35,11 @@
             </div>
             <div class="card-body">
               <Datatable
-                class="mx-12"
-                :table-header="tableHeader"
-                :table-data="tableData1"
-                :rows-per-page="50"
-                :enable-items-per-page-dropdown="false"
+                  class="mx-12"
+                  :table-header="tableHeader"
+                  :table-data="tableData1"
+                  :rows-per-page="50"
+                  :enable-items-per-page-dropdown="false"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
@@ -56,27 +56,27 @@
             </div>
             <div class="card-body">
               <Datatable
-                class="mx-12"
-                :table-header="tableHeader"
-                :table-data="tableData2"
-                :rows-per-page="50"
-                :enable-items-per-page-dropdown="false"
+                  class="mx-12"
+                  :table-header="tableHeader"
+                  :table-data="tableData2"
+                  :rows-per-page="50"
+                  :enable-items-per-page-dropdown="false"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
                 </template>
                 <template v-slot:cell-value="{ row: kpi }">
                   <div
-                    v-if="
+                      v-if="
                       kpi.key == 'Allowed Timezones' ||
                       kpi.key == 'Disallowed Countries'
                     "
                   >
                     <span
-                      v-for="tag in JSON.parse(kpi.value)"
-                      :key="tag"
-                      class="badge badge-primary badge-lg mx-1 my-1"
-                      >{{ tag }}</span
+                        v-for="tag in JSON.parse(kpi.value)"
+                        :key="tag"
+                        class="badge badge-primary badge-lg mx-1 my-1"
+                    >{{ tag }}</span
                     >
                   </div>
                   <div v-else>
@@ -101,12 +101,12 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
-import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
+import {defineComponent} from "vue";
+import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
+import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
-import { useRouter } from "vue-router";
+import {useRouter} from "vue-router";
 
 export default defineComponent({
   name: "profile_employer",
@@ -148,9 +148,11 @@ export default defineComponent({
         var val = data[i];
         that.profile_data[key] = val;
         if (
-          key == "address" ||
-          key == "industry" ||
-          key == "employees"
+            key == "address" ||
+            key == "industry" ||
+            key == "employees" ||
+            key == "city" ||
+            key == "iso_certified"
         ) {
           that.tableData1.push({
             key: that.capitalize(key.replaceAll("_", " ")),
@@ -158,11 +160,11 @@ export default defineComponent({
           });
         }
         if (
-          key == "allowed_days" ||
-          key == "allowed_coming_home_span" ||
-          key == "allowed_timezones" ||
-          key == "disallowed_countries" ||
-          key == "other_rules"
+            key == "allowed_days" ||
+            key == "allowed_coming_home_span" ||
+            key == "allowed_timezones" ||
+            key == "disallowed_countries" ||
+            key == "other_rules"
         ) {
           that.tableData2.push({
             key: that.capitalize(key.replaceAll("_", " ")),
@@ -182,7 +184,7 @@ export default defineComponent({
       });
     },
     edit_profile() {
-      this.router.push({ name: "edit_profile_employer" });
+      this.router.push({name: "edit_profile_employer"});
     },
   },
   setup() {
@@ -192,10 +194,11 @@ export default defineComponent({
   },
 });
 </script>
-<style >
+<style>
 .btn i {
   font-size: 2rem !important;
 }
+
 th {
   display: none !important;
 }
