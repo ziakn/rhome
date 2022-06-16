@@ -21,11 +21,11 @@ class UserService {
   }
 
   async getUserData() {
-    console.log(firstRun, userData);
+    // console.log(firstRun, userData);
     if (firstRun || userData == null) {
       firstRun = false;
       await this.getUser();
-      console.log("done getting");
+      // console.log("done getting");
       console;
     }
     return userData;

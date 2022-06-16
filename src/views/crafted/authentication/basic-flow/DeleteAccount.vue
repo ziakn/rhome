@@ -56,6 +56,9 @@ import { defineComponent } from "vue";
 import useUserService from "@/r_services/RService.js";
 import ChangePassword from "./ChangePassword.vue";
 import ChangeEmail from "./ChangeEmail.vue";
+import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
+
+
 
 export default defineComponent({
 //   name: "password-reset",
@@ -75,11 +78,12 @@ export default defineComponent({
     useUserService.getUserData().then((data) => {
       this.userData = data;
     });
+setCurrentPageBreadcrumbs("Setting", []);
+    
   },
   methods: {
     deleteAccount() {
-      let {data} =useUserService.deleteAccount(this.userData.id);
-      console.log(data);
+     useUserService.deleteAccount(this.userData.id);
     }
   },
   setup() {
