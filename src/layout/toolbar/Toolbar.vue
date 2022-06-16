@@ -85,7 +85,7 @@
       <!--end::Actions-->
 
     <a @click="goBack" class="breadcrumb-item text-white btn btn-icon btn-info">
-        <i class='fas fa-arrow-left'  @click="goBack" style='font-size:18px;color:white;opacity:96%;'></i>
+      <i class='fas fa-arrow-left' @click="goBack" style='font-size:18px!important;color:white;opacity:99%;'></i>
     </a>
     </div>
     <!--end::Container-->
@@ -119,8 +119,8 @@ export default defineComponent({
   setup() {
     return {
       toolbarWidthFluid,
-       goBack() {
-        this.$router.go(-1)
+      goBack() {
+        this.$router.go(-1);
       }
     };
   },

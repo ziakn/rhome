@@ -133,7 +133,7 @@
                     <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
                   </td>-->
 
-                  <td class="text-end">
+                  <td class="text-end flex-center">
                     <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                       <span class="svg-icon svg-icon-3">
                         <inline-svg src="media/icons/duotune/general/gen019.svg" />
@@ -286,7 +286,7 @@
                     <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
                   </td>-->
 
-                  <td class="text-end">
+                  <td class="text-end flex-center">
                     <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                       <span class="svg-icon svg-icon-3">
                         <inline-svg src="media/icons/duotune/general/gen019.svg" />
@@ -437,7 +437,7 @@
                     <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
                   </td>-->
 
-                  <td class="text-end">
+                  <td class="text-end flex-center">
                     <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                       <span class="svg-icon svg-icon-3">
                         <inline-svg src="media/icons/duotune/general/gen019.svg" />

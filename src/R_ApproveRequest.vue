@@ -536,6 +536,8 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    setCurrentPageBreadcrumbs(this.id_, [{title:"Trip Requests", path:'/list_requests'}]);
+
     // var kt_container2 = document.getElementById("kt_docs_vistimeline_basic");
     // if (kt_container2 != null) {
     //   kt_container2.innerHTML = "";
@@ -751,10 +753,6 @@ export default defineComponent({
     }
   },
   setup() {
-    onMounted(() => {
-      setCurrentPageBreadcrumbs("Approve trip request", []);
-    });
-
     return {
       getIllustrationsPath,
     };
