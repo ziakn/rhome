@@ -2,7 +2,6 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-
         <!-- pending -->
 
         <!--begin::Header-->
@@ -205,8 +204,6 @@
             <table
                 class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
             >
-
-
               <!--begin::Table head-->
               <thead>
               <tr class="fw-bolder text-muted">
@@ -474,22 +471,55 @@
         </div>
         <!--begin::Body-->
 
+        <!-- end of approved trip request -->
+
       </div>
 
       <div class="d-flex flex-column flex-row-fluid" style="align-items: flex-end">
         <div>
-          <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-primary" style="display:inline-flex;float:right;"> 
-              <input class="form-check-input" type="radio" checked="checked" readonly />
+          <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-primary"
+               style="display:inline-flex;float:right;">
+<!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
+            <div class="legend-map bg-primary"></div>
             <span class="px-2">Destination of trip</span>
           </div>
-          <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success" style="display:inline-flex;float:right;"> 
-              <input class="form-check-input" type="radio" checked="checked" readonly />
+          <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success"
+               style="display:inline-flex;float:right;">
+<!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
+            <div class="legend-map bg-success"></div>
             <span class="px-2">Origin country of company</span>
           </div>
         </div>
       </div>
 
-      <Map ref="map" />
+
+      <div id="kt_modal_1" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="fow-bold">Risk</h3>
+              <!--begin::Close-->
+              <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
+                <span class="svg-icon svg-icon-2x"></span>
+              </div>
+              <!--end::Close-->
+            </div>
+
+            <div class="modal-body">
+              <p class="fs-5">
+                This request is considered high risk, find out why it is, and what to do to fix it in the checklist
+                <router-link :to="'/approve_request/' + currentTripRequest.id">[here]</router-link>
+              </p>
+            </div>
+
+            <div class="modal-footer">
+              <button class="btn btn-light" data-bs-dismiss="modal" type="button">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Map ref="map"/>
 
     </div>
 
@@ -523,8 +553,8 @@
   </div>
 </template>
 
-<script lang="ts">
-import {computed, defineComponent, onMounted} from "vue";
+<script lang="js">
+import {defineComponent, onMounted} from "vue";
 import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
 import {getIllustrationsPath} from "@/core/helpers/assets";
 // import Dropdown2 from "@/components/dropdown/Dropdown2.vue";
@@ -544,7 +574,7 @@ export default defineComponent({
   },
   mounted() {
     var that = this;
-
+    var myModalEl = document.getElementById('kt_modal_1');
     useUserService.getAllRequests().then((data) => {
       console.log('data', data);
       this.loading = false;
@@ -608,6 +638,40 @@ export default defineComponent({
       currentTripRequest: {}
     }
   },
+  methods: {
+    getTripData(item) {
+      this.currentTripRequest = item
+    }
+  },
+  computed: {
+    consultationData() {
+      let newArray = [];
+      this.tableData1.filter((request) => {
+        if (request.status === "Consultation") {
+          newArray.push(request);
+        }
+      })
+      return newArray;
+    },
+    pendingData() {
+      let newArray = [];
+      this.tableData1.filter((request) => {
+        if (request.status === "Pending") {
+          newArray.push(request);
+        }
+      })
+      return newArray;
+    },
+    approvedData() {
+      let newArray = [];
+      this.tableData1.filter((request) => {
+        if (request.status === "Approved") {
+          newArray.push(request);
+        }
+      })
+      return newArray;
+    },
+  },
   setup() {
     onMounted(() => {
       setCurrentPageBreadcrumbs("Requests Overview", []);
@@ -619,3 +683,10 @@ export default defineComponent({
   },
 });
 </script>
+<style scoped>
+.legend-map {
+  height: 22px;
+  width: 22px;
+  border-radius: 5px;
+}
+</style>
