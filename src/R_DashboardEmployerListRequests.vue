@@ -2,14 +2,14 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
+        <!-- pending -->
 
-        <!--start of pending trip request -->
         <!--begin::Header-->
         <div class="card-header border-0 pt-5">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Pending Trip requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">Pending trip requests</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ pendingData.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ pendingData?.length }} requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -38,8 +38,6 @@
             <table
                 class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
             >
-
-
               <!--begin::Table head-->
               <thead>
               <tr class="fw-bolder text-muted">
@@ -69,15 +67,20 @@
                 </div>
               </tr>
 
-              <template v-for="(item, index) in this.pendingData" :key="index">
+              <tr v-if="pendingData.length == 0">
+                <td style="text-align: left!important;">None.</td>
+              </tr>
+
+              <template v-for="(item, index) in pendingData" :key="index">
                 <tr>
                   <!--<td>
-                    <div class="form-check form-check-sm form-check-custom form-check-solid" >
-                      <input class="form-check-input widget-13-check" type="checkbox" :value="index" v-model="checkedRows" />
+                    <div class="form-check form-check-sm form-check-custom form-check-solid">
+                      <input class="form-check-input widget-13-check" type="checkbox" :value="index"
+                             v-model="checkedRows"/>
                     </div>
                   </td>-->
 
-                  <td class="text-left" style="text-align: left !important;">
+                  <td style="text-align: left!important;">
                     <router-link :to="'/profile_employee/' + item.employee_details.id"
                                  class="text-dark fw-bolder text-hover-primary fs-6">
                       {{ item.employee_details.name }}
@@ -103,25 +106,24 @@
                     <div v-if="item.verdict == 'GREEN'"
                          class="form-check form-check-custom form-check-solid form-check-success"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input" readonly type="radio"
-                             value=""/>
+                      <input type="radio" value=""
+                             id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <div v-if="item.verdict == 'ORANGE'"
                          class="form-check form-check-custom form-check-solid form-check-warning"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input" readonly type="radio"
-                             value=""/>
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <div v-if="item.verdict == 'RED'"
                          class="form-check form-check-custom form-check-solid form-check-danger"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input"
-                             data-bs-target="#kt_modal_1" data-bs-toggle="modal"
-                             readonly
-                             type="radio" value="" @click="getTripData(item)"
-                      />
+                      <input @click="getTripData(item)" data-bs-toggle="modal" data-bs-target="#kt_modal_1"
+                             class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <!--{{ item.verdict }}-->
@@ -163,19 +165,17 @@
           </div>
           <!--end::Table container-->
         </div>
-        <!--begin::Body-->
-
-        <!-- end of pending trip request -->
+        <!--end::Body-->
 
 
-        <!-- start of consultation -->
+        <!--        consultation -->
 
         <!--begin::Header-->
-        <div class="card-header border-0 pt-5">
+        <div class="card-header border-0 pt-8">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Ongoing Trip requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">Consultation trip requests</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ consultationData.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ consultationData?.length }} requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -204,16 +204,9 @@
             <table
                 class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
             >
-
-
               <!--begin::Table head-->
               <thead>
               <tr class="fw-bolder text-muted">
-                <!--<th class="w-25px">
-                  <div class="form-check form-check-sm form-check-custom form-check-solid" >
-                    <input class="form-check-input" type="checkbox" @change=" checkedRows = checkedRows.length === 6 ? [] : [0, 1, 2, 3, 4, 5] " />
-                  </div>
-                </th>-->
                 <th class="min-w-150px" style="text-align: left!important;">Name</th>
                 <th class="min-w-140px">Status</th>
                 <th class="min-w-120px">Destination</th>
@@ -235,15 +228,13 @@
                 </div>
               </tr>
 
-              <template v-for="(item, index) in this.consultationData" :key="index">
-                <tr>
-                  <!--<td>
-                    <div class="form-check form-check-sm form-check-custom form-check-solid" >
-                      <input class="form-check-input widget-13-check" type="checkbox" :value="index" v-model="checkedRows" />
-                    </div>
-                  </td>-->
+              <tr v-if="consultationData.length == 0">
+                <td style="text-align: left!important;">None.</td>
+              </tr>
 
-                  <td class="text-left" style="text-align: left !important;">
+              <template v-for="(item, index) in consultationData" :key="index">
+                <tr>
+                  <td style="text-align: left!important;">
                     <router-link :to="'/profile_employee/' + item.employee_details.id"
                                  class="text-dark fw-bolder text-hover-primary fs-6">
                       {{ item.employee_details.name }}
@@ -269,25 +260,23 @@
                     <div v-if="item.verdict == 'GREEN'"
                          class="form-check form-check-custom form-check-solid form-check-success"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input" readonly type="radio"
-                             value=""/>
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <div v-if="item.verdict == 'ORANGE'"
                          class="form-check form-check-custom form-check-solid form-check-warning"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input" readonly type="radio"
-                             value=""/>
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <div v-if="item.verdict == 'RED'"
                          class="form-check form-check-custom form-check-solid form-check-danger"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input"
-                             data-bs-target="#kt_modal_1" data-bs-toggle="modal"
-                             readonly
-                             type="radio" value="" @click="getTripData(item)"
-                      />
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             @click="getTripData(item)" data-bs-toggle="modal" data-bs-target="#kt_modal_1"
+                             readonly/>
                     </div>
 
                     <!--{{ item.verdict }}-->
@@ -329,17 +318,17 @@
           </div>
           <!--end::Table container-->
         </div>
+        <!--end::Body-->
 
-        <!-- end of consultation -->
 
-        <!--start of approved trip requests -->
+        <!-- Approved -->
 
         <!--begin::Header-->
-        <div class="card-header border-0 pt-5">
+        <div class="card-header border-0 pt-8">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Approved Trip requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">Approved trip requests</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ approvedData.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ approvedData?.length }} requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -368,16 +357,9 @@
             <table
                 class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
             >
-
-
               <!--begin::Table head-->
               <thead>
               <tr class="fw-bolder text-muted">
-                <!--<th class="w-25px">
-                  <div class="form-check form-check-sm form-check-custom form-check-solid" >
-                    <input class="form-check-input" type="checkbox" @change=" checkedRows = checkedRows.length === 6 ? [] : [0, 1, 2, 3, 4, 5] " />
-                  </div>
-                </th>-->
                 <th class="min-w-150px" style="text-align: left!important;">Name</th>
                 <th class="min-w-140px">Status</th>
                 <th class="min-w-120px">Destination</th>
@@ -399,15 +381,13 @@
                 </div>
               </tr>
 
-              <template v-for="(item, index) in this.approvedData" :key="index">
-                <tr>
-                  <!--<td>
-                    <div class="form-check form-check-sm form-check-custom form-check-solid" >
-                      <input class="form-check-input widget-13-check" type="checkbox" :value="index" v-model="checkedRows" />
-                    </div>
-                  </td>-->
+              <tr v-if="approvedData.length == 0">
+                <td style="text-align: left!important;">None.</td>
+              </tr>
 
-                  <td class="text-left" style="text-align: left!important;">
+              <template v-for="(item, index) in approvedData" :key="index">
+                <tr>
+                  <td style="text-align: left!important;">
                     <router-link :to="'/profile_employee/' + item.employee_details.id"
                                  class="text-dark fw-bolder text-hover-primary fs-6">
                       {{ item.employee_details.name }}
@@ -433,28 +413,24 @@
                     <div v-if="item.verdict == 'GREEN'"
                          class="form-check form-check-custom form-check-solid form-check-success"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input" readonly type="radio"
-                             value=""/>
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <div v-if="item.verdict == 'ORANGE'"
                          class="form-check form-check-custom form-check-solid form-check-warning"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input" readonly type="radio"
-                             value=""/>
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             readonly/>
                     </div>
 
                     <div v-if="item.verdict == 'RED'"
                          class="form-check form-check-custom form-check-solid form-check-danger"
                          style="display:inline-flex">
-                      <input id="flexRadioChecked" checked="checked" class="form-check-input"
-                             data-bs-target="#kt_modal_1" data-bs-toggle="modal"
-                             readonly
-                             type="radio" value="" @click="getTripData(item)"
-                      />
+                      <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
+                             @click="getTripData(item)" data-bs-toggle="modal" data-bs-target="#kt_modal_1"
+                             readonly/>
                     </div>
-
-                    <!--{{ item.verdict }}-->
                   </td>
 
                   <!--<td>
@@ -546,6 +522,34 @@
       <Map ref="map"/>
 
     </div>
+
+    <div class="modal fade" tabindex="-1" id="kt_modal_1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 class="fow-bold">Risk</h3>
+            <!--begin::Close-->
+            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" aria-label="Close" data-bs-dismiss="modal">
+              <span class="svg-icon svg-icon-2x"></span>
+            </div>
+            <!--end::Close-->
+          </div>
+
+          <div class="modal-body">
+            <p class="fs-5">
+              This request is considered high risk, find out why it is, and what to do to fix it in the checklist
+              <router-link :to="'/approve_request/' + currentTripRequest.id">[here]</router-link>
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--    <BaseModal v-model="formDialog" />-->
+
   </div>
 </template>
 
@@ -558,17 +562,21 @@ import useUserService from "@/r_services/RService.js";
 import Map from "@/Map.vue";
 // import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 
+// import BaseModal from '@/components/BaseModal.vue'
+
 export default defineComponent({
   name: "dashboard_employer",
   components: {
     Map,
     // Datatable,
     // Dropdown2
+    // BaseModal
   },
   mounted() {
     var that = this;
     var myModalEl = document.getElementById('kt_modal_1');
     useUserService.getAllRequests().then((data) => {
+      console.log('data', data);
       this.loading = false;
       this.tableData1 = data;
 
@@ -583,6 +591,42 @@ export default defineComponent({
 
       that.$refs.map.load(that.countries, company_country);
     });
+
+    var myModalEl = document.getElementById('kt_modal_1') as HTMLDivElement;
+  },
+  computed: {
+    consultationData() {
+      let newArray: any[] = [];
+      this.tableData1.filter((request) => {
+        if (request.status === "Consultation") {
+          newArray.push(request);
+        }
+      })
+      return newArray;
+    },
+    pendingData() {
+      let newArray: any[] = [];
+      this.tableData1.filter((request) => {
+        if (request.status === "Pending") {
+          newArray.push(request);
+        }
+      })
+      return newArray;
+    },
+    approvedData() {
+      let newArray: any[] = [];
+      this.tableData1.filter((request) => {
+        if (request.status === "Approved") {
+          newArray.push(request);
+        }
+      })
+      return newArray;
+    },
+  },
+  methods: {
+    getTripData(item) {
+      this.currentTripRequest = item
+    }
   },
   data() {
     return {
