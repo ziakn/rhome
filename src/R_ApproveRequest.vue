@@ -65,15 +65,14 @@
                               {{ item.destination_country }}
                               <span
                                 class="text-muted fw-bold text-muted d-block fs-7"
-                                >{{ item.destination_region }}</span
-                              >
+                              >{{ item.destination_region }}</span>
                             </td>
 
                             <td>
                               {{
                                 Math.ceil(
-                                  (Date.parse(item.end_date) -
-                                    Date.parse(item.start_date)) /
+                                    (Date.parse(item.end_date) -
+                                        Date.parse(item.start_date)) /
                                     (1000 * 60 * 60 * 24)
                                 )
                               }}
@@ -99,6 +98,7 @@
                     </div>
                   </div>
                   <div class="d-flex flex-column w-450px">
+                    <p>The employee is traveling from {{ residency }} to {{ this.destination_country }}.</p>
                     <p>
                       <b>Destination</b>: {{ this.destination_region }},
                       {{ this.destination_country }} from {{ this.start_date }} to
@@ -344,6 +344,26 @@
                       </div>
                       <!-- end of trip modal -->
 
+                      <!-- start of set status modal -->
+                      <div class="modal fade" tabindex="-1" id="setstatuspopup">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                                <span class="svg-icon svg-icon-2x"></span>
+                              </div>
+                            </div>
+                            <div class="modal-body"><h4 class="text-center">Are you sure want to do this? {{setStatusValue}} </h4></div>
+                            <div class="modal-footer">
+                              <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">Close</button>
+                              <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                                      @click="triggerSetStatus">Yes
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- end of set status modal -->
 
                       <div class="px-10 mt-5" style="padding-left: 50px!important;">
       
@@ -435,16 +455,26 @@
                     <button
                       type="button"
                       class="btn btn-primary btn-success shadow mx-2 my-5"
-                      @click="approve"
+                      data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                      @click="setStatusValue='Approved'"                      
                     >
                       Approve
                     </button>
                     <button
                       type="button"
                       class="btn btn-primary btn-success shadow mx-2 my-5"
-                      @click="consult"
+                      data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                      @click="setStatusValue='Consultation'"
                     >
                       Consult rhome experts
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-danger shadow mx-2 my-5"
+                      data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                      @click="setStatusValue='Reject'"
+                    >
+                      Reject
                     </button>
                   </div>
 
@@ -519,6 +549,7 @@ export default defineComponent({
       tableData1: [],
       router: {},
       diffDays: 0,
+      nationality: [],
       company_country: "",
       destination_country: "",
       destination_region: "",
@@ -551,6 +582,7 @@ export default defineComponent({
           sortable: false,
         },
       ],
+      setStatusValue:'',
     }
   },
   props: {
@@ -584,6 +616,7 @@ export default defineComponent({
     load() {
       useUserService.getRequest(this.id_).then((data) => {
         console.log(data);
+        this.residency = data["employee_details"]["residency"];
         this.company_country = data["company_details"]["country"];
         this.destination_country = data["destination_country"];
         this.destination_region = data["destination_region"];
@@ -756,8 +789,29 @@ export default defineComponent({
         });
       });
     },
+    triggerSetStatus()
+    {
+      if(this.setStatusValue == "Approved")
+      {
+        this.approve();
+      }
+      if(this.setStatusValue == "Reject")
+      {
+        this.reject();
+      }
+      if(this.setStatusValue == "Consultation")
+      {
+        this.consult();
+      }
+    },
     approve() {
       this.setStatus("Approved");
+    },
+    reject() {
+      this.setStatus("Reject");
+    },
+    consult() {
+      this.setStatus("Consultation");
     },
     requesta1() {
       this.a1status = "Request";
@@ -778,9 +832,6 @@ export default defineComponent({
         });
       });
     },
-    consult() {
-      this.setStatus("Consultation");
-    }
   },
   setup() {
     return {
