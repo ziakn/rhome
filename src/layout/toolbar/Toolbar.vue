@@ -84,9 +84,9 @@
       </div>
       <!--end::Actions-->
 
-    <button @click="goBack" class="breadcrumb-item text-white">
-            <i class='fas fa-reply'  @click="goBack" style='font-size:48px;color:black;opacity:96%;'></i>
-    </button>
+    <a @click="goBack" class="breadcrumb-item text-white btn btn-icon btn-info">
+        <i class='fas fa-arrow-left'  @click="goBack" style='font-size:18px;color:white;opacity:96%;'></i>
+    </a>
     </div>
     <!--end::Container-->
   </div>
