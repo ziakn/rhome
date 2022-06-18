@@ -8,13 +8,14 @@
 import { defineComponent } from "vue";
 import useUserService from "@/r_services/RService.js";
 import * as d3 from "d3";
+import * as topojson from "topojson-client"
 
 export default defineComponent({
   name: "map",
   props: {
     arrowsBetweenCountries: {
       type: Boolean,
-      default: false
+      default: true
     },
     strokeWidth: {
       type: String,
@@ -38,14 +39,15 @@ export default defineComponent({
       const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
-      d3.json("https://gist.githubusercontent.com/instance01/f6e0f325cdd230b615054e60d8fb8fcd/raw/493e71c0a621ba710d38f880cb5b4b8b6094183d/worldgeo.json").then(function (loadData) {
-        let topo = loadData; // eslint-disable-line
+      d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(function (loadData) {
+        let topo = topojson.feature(loadData, loadData.objects.countries); // eslint-disable-line
         var marker_coords = [];
         var company_coords = null;
         const g = svg.append("g")
           .selectAll("path")
           .data(topo.features)
           .join("path")
+          .attr('class', 'country')
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
             for (var country of countries) {
@@ -81,10 +83,10 @@ export default defineComponent({
                   return "#50CD89";
                 }
                 // return "#2378ae";
-                return "#009EF7";
+                return "#005a8f";
               }
             }
-            return "#eef1fc";
+            return "#DAEAF1";
           })
           .attr('stroke', '#2378ae')
           .attr('stroke-width', '0.1');
@@ -96,7 +98,7 @@ export default defineComponent({
           var y = coord[1];
           const img = svg.append('svg:image')
             .attr('x', x - 5)
-            .attr('y', y - 10)
+            .attr('y', y - 9.5)
             .attr('width', 10)
             .attr('height', 10)
             .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
@@ -104,25 +106,27 @@ export default defineComponent({
         }
 
         if (that.arrowsBetweenCountries) {
-          svg.append("defs").append("marker")
+          /* svg.append("defs").append("marker")
             .attr("id", "arrowhead")
             .attr("refX", 8)
             .attr("refY", 4)
             .attr("markerWidth", 8)
             .attr("markerHeight", 8)
             .attr("orient", "auto")
-            .style('stroke', that.stroke)
+            .style('stroke', '#e84144')
+            .style('fill', '#e84144')
             .append("path")
-                .attr("d", "M 0 0 V 8 L 8 4 Z");
+                .attr("d", "M 0 0 V 8 L 8 4 Z"); */
 
           var img_ = svg.selectAll("line").data(marker_coords)
             .enter()
             .append('svg:path')
             .attr('class', 'datamaps-arc')
             .style('stroke-linecap', 'round')
-            .style('stroke', that.stroke)
+            .style('stroke', '#e84144')
             .style('fill', 'none')
-            .style('stroke-width', that.strokeWidth)
+            .style('stroke-width', '0.3')
+            .style('stroke-dasharray', '1,1')
             .attr('d', function(datum) {
               var originXY = marker_coords[1];
               var destXY = marker_coords[0];
@@ -140,9 +144,9 @@ export default defineComponent({
               .append('svg:path')
               .attr('class', 'datamaps-arc')
               .style('stroke-linecap', 'round')
-              .style('stroke', that.stroke)
+              .style('stroke', '#e84144')
               .style('fill', 'none')
-              .style('stroke-width',  that.strokeWidth)
+              .style('stroke-width',  '0.3')
               .attr('d', function(datum) {
                 var originXY = marker_coords[midx];
                 var destXY = company_coords;
