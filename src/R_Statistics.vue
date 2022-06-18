@@ -55,12 +55,12 @@
         </template>
       </div>
       <div class="col-5">
-        <h3 class="card-title fw-bolder text-dark text-left">Total number of employees: {{employeeCounter}}</h3>
-        <template v-for="(value,key) in progressData " :key="key">
+        <h3 class="card-title fw-bolder text-dark text-left">Total number of employees: {{ employees }}</h3>
+        <template v-for="(item, index) in list" :key="index">
+          <span class="fw-bold d-block">{{item.country}} ({{item.employees}})</span>
           <div class="progress" style="height: 20px;margin: 10px 0px;">
-            <div class="progress-bar" role="progressbar" :style="`width:${value}%`">{{value}}%</div>
+            <div class="progress-bar" role="progressbar" :style="`width:${(item.employees / employees * 100).toFixed(2)}%`">{{(item.employees / employees * 100).toFixed(2)}}%</div>
           </div>
-          <span class="fw-bold d-block">{{key}}</span>
         </template>
         
       </div>
@@ -87,41 +87,17 @@ export default defineComponent({
     return {
       title: "Statistics",
       list: [],
-      employeeData: [],
-      employeeCounter: 0,
-      progressData: {},
-      invite_mail: "",
-      modal: null,
+      employees: 0,
     }
   },
   mounted() {
-    // this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
+    useUserService.getUserData().then((data) => {
+      that.employees = data["employees"];
+    });
     useUserService.getAllTrips().then((data) => {
-      console.log("!!!!!!");
-      console.log(data.data);
       that.list = data.data;
-      console.log(this.allTrips , "from all trips line 33");
     });
-    useUserService.getAllEmployees().then((data) => {
-      that.employeeData = data.map(({ residency }) => residency);
-      that.employeeCounter = that.employeeData.length
-      that.employeeData.forEach(element => {
-        if(element in that.progressData){
-          that.progressData[element]++;
-        }else{
-          that.progressData[element] = 1;
-        }
-      });
-      for(var key in that.progressData){
-        if(Object.prototype.hasOwnProperty.call(that.progressData,key)){
-          that.progressData[key] = (that.progressData[key]/Object.keys(that.progressData).length)*100;
-          that.progressData[key] = that.progressData[key].toFixed(2);
-        }
-      };
-    });
-      
-  
   },
   methods: {
   },
