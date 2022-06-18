@@ -9,7 +9,7 @@
           <h3 class="card-title align-items-start flex-column">
             <span class="card-label fw-bolder fs-3 mb-1">Pending trip requests</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ pendingData?.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ pendingData.length }} requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -133,7 +133,7 @@
                     <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
                   </td>-->
 
-                  <td class="text-end">
+                  <td class="text-end flex-center">
                     <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                       <span class="svg-icon svg-icon-3">
                         <inline-svg src="media/icons/duotune/general/gen019.svg" />
@@ -175,7 +175,7 @@
           <h3 class="card-title align-items-start flex-column">
             <span class="card-label fw-bolder fs-3 mb-1">Consultation trip requests</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ consultationData?.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ consultationData.length }} requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -286,7 +286,7 @@
                     <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
                   </td>-->
 
-                  <td class="text-end">
+                  <td class="text-end flex-center">
                     <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                       <span class="svg-icon svg-icon-3">
                         <inline-svg src="media/icons/duotune/general/gen019.svg" />
@@ -328,7 +328,7 @@
           <h3 class="card-title align-items-start flex-column">
             <span class="card-label fw-bolder fs-3 mb-1">Approved trip requests</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ approvedData?.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">In total {{ approvedData.length }} requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -437,7 +437,7 @@
                     <span :class="`badge-light-${item.status.color}`" class="badge" >{{ item.status.label }}</span>
                   </td>-->
 
-                  <td class="text-end">
+                  <td class="text-end flex-center">
                     <!--<a href="#" class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm me-1" >
                       <span class="svg-icon svg-icon-3">
                         <inline-svg src="media/icons/duotune/general/gen019.svg" />
@@ -479,13 +479,13 @@
         <div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-primary"
                style="display:inline-flex;float:right;">
-<!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
+            <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-primary"></div>
             <span class="px-2">Destination of trip</span>
           </div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success"
                style="display:inline-flex;float:right;">
-<!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
+            <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-success"></div>
             <span class="px-2">Origin country of company</span>
           </div>
@@ -591,41 +591,10 @@ export default defineComponent({
 
       that.$refs.map.load(that.countries, company_country);
     });
-
-    var myModalEl = document.getElementById('kt_modal_1') as HTMLDivElement;
-  },
-  computed: {
-    consultationData() {
-      let newArray: any[] = [];
-      this.tableData1.filter((request) => {
-        if (request.status === "Consultation") {
-          newArray.push(request);
-        }
-      })
-      return newArray;
-    },
-    pendingData() {
-      let newArray: any[] = [];
-      this.tableData1.filter((request) => {
-        if (request.status === "Pending") {
-          newArray.push(request);
-        }
-      })
-      return newArray;
-    },
-    approvedData() {
-      let newArray: any[] = [];
-      this.tableData1.filter((request) => {
-        if (request.status === "Approved") {
-          newArray.push(request);
-        }
-      })
-      return newArray;
-    },
   },
   methods: {
     getTripData(item) {
-      this.currentTripRequest = item
+      this.currentTripRequest = item;
     }
   },
   data() {
@@ -636,11 +605,6 @@ export default defineComponent({
       tableData1: [],
       formDialog: false,
       currentTripRequest: {}
-    }
-  },
-  methods: {
-    getTripData(item) {
-      this.currentTripRequest = item
     }
   },
   computed: {
