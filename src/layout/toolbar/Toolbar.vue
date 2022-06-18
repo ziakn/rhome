@@ -49,43 +49,11 @@
   
       <!--begin::Actions-->
       <div class="d-flex align-items-center py-3 py-md-1">
-        <!--begin::Wrapper-->
-        <div class="me-4">
-          <!--begin::Menu-->
-          <a
-            href="#"
-            class="btn btn-custom btn-active-white btn-flex btn-color-white btn-active-color-primary fw-bolder"
-            data-kt-menu-trigger="click"
-            data-kt-menu-placement="bottom-end"
-            data-kt-menu-flip="top-end"
-          >
-            <span class="svg-icon svg-icon-5 svg-icon-gray-500 me-1">
-              <inline-svg src="media/icons/duotune/general/gen031.svg" />
-            </span>
-            Filter
-          </a>
-
-          <Dropdown1></Dropdown1>
-          <!--end::Menu-->
-        </div>
-        <!--end::Wrapper-->
-
-        <!--begin::Button-->
-        <a
-          href="#"
-          class="btn btn-bg-white btn-active-color-primary"
-          data-bs-toggle="modal"
-          data-bs-target="#kt_modal_create_app"
-          id="kt_toolbar_primary_button"
-        >
-          Create
-        </a>
-        <!--end::Button-->
       </div>
       <!--end::Actions-->
 
     <a @click="goBack" class="breadcrumb-item text-white btn btn-icon btn-info">
-        <i class='fas fa-arrow-left'  @click="goBack" style='font-size:18px;color:white;opacity:96%;'></i>
+      <i class='fas fa-arrow-left' @click="goBack" style='font-size:18px!important;color:white;opacity:99%;'></i>
     </a>
     </div>
     <!--end::Container-->
@@ -95,7 +63,6 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import Dropdown1 from "@/components/dropdown/Dropdown1.vue";
 import { toolbarWidthFluid } from "@/core/helpers/config";
 
 export default defineComponent({
@@ -103,9 +70,6 @@ export default defineComponent({
   props: {
     breadcrumbs: Array,
     title: String,
-  },
-  components: {
-    Dropdown1,
   },
   data () {
     return { 
@@ -119,8 +83,8 @@ export default defineComponent({
   setup() {
     return {
       toolbarWidthFluid,
-       goBack() {
-        this.$router.go(-1)
+      goBack() {
+        this.$router.go(-1);
       }
     };
   },

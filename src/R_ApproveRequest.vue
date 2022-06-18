@@ -345,6 +345,48 @@
                             class="mx-2 bi bi-arrow-right"></i>Resolved</span>
                       </div>
                     </div>
+                    <!-- end of trip modal -->
+
+
+                     <!-- start of set status modal -->
+                    <div class="modal fade" tabindex="-1" id="setstatuspopup">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                              <span class="svg-icon svg-icon-2x"></span>
+                            </div>
+                          </div>
+                          <div class="modal-body"><h4 class="text-center">Are you sure want to do this? {{setStatusValue}} </h4></div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">Close</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                                    @click="triggerSetStatus">Yes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- end of trip modal -->
+
+
+                    <div class="px-10 mt-5">
+  
+                      <!-- v-if = this.risks['4.1']["type"]-->
+                      <div class="mb-2" v-for="(item, index) in this.todos" :key="index">
+                        <div class="d-flex align-items-center border">
+                          <span class="bullet bullet-vertical h-40px" :class="item.status == 'done' ? `bg-success` : `bg-secondary`"></span>
+  
+                          <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-success`">
+                            <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled checked v-if="item.status == 'done'" />
+                            <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled v-else />
+                          </div>
+  
+                          <div class="flex-grow-1" style="text-align: left;">
+                            <span class="text-gray-800 fw-bolder fs-6">{{ item['reason'] }}</span>
+                            <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>Resolved</span>
+                          </div>
+                        </div>
 
                     <div v-if="item.status != 'done'" class="d-flex">
                       <div v-for="(action, idx) in item['actions']" :key="idx" class="mb-10">
@@ -414,24 +456,35 @@
                       this trip will not bear substantial risks for the
                       company.
                     </span>
+
               </p>
               <div class="flex-break"></div>
-              <Ampel :large="true" :verdict="verdict"/>
-              <div class="flex-break"></div>
-              <button
-                  class="btn btn-primary btn-success shadow mx-2 my-5"
-                  type="button"
-                  @click="approve"
-              >
-                Approve
-              </button>
-              <button
-                  class="btn btn-primary btn-success shadow mx-2 my-5"
-                  type="button"
-                  @click="consult"
-              >
-                Consult rhome experts
-              </button>
+                  <Ampel :verdict="verdict" :large="true" />
+                  <div class="flex-break"></div>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-success shadow mx-2 my-5"
+                    data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                     @click="setStatusValue='Approved'"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-success shadow mx-2 my-5"
+                     data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                   @click="setStatusValue='Consultation'"
+                  >
+                    Consult rhome experts
+                  </button>
+                    <button
+                    type="button"
+                    class="btn btn-primary btn-danger shadow mx-2 my-5"
+                     data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                   @click="setStatusValue='Reject'"
+                  >
+                    Reject
+                  </button>
             </div>
 
             <div
@@ -540,6 +593,8 @@ export default defineComponent({
           sortable: false,
         },
       ],
+      // zm 17-06-2022
+      setStatusValue:'',
     }
   },
   props: {
@@ -555,6 +610,8 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
+    setCurrentPageBreadcrumbs(this.id_, [{title:"Trip Requests", path:'/list_requests'}]);
+
     // var kt_container2 = document.getElementById("kt_docs_vistimeline_basic");
     // if (kt_container2 != null) {
     //   kt_container2.innerHTML = "";
@@ -777,8 +834,28 @@ export default defineComponent({
         });
       });
     },
+
+    triggerSetStatus()
+    {
+      if(this.setStatusValue == "Approved")
+      {
+        this.approve();
+      }
+      if(this.setStatusValue == "Reject")
+      {
+        this.reject();
+      }
+      if(this.setStatusValue == "Consultation")
+      {
+        this.consult();
+      }
+    },
+
     approve() {
       this.setStatus("Approved");
+    },
+     reject() {
+      this.setStatus("Reject");
     },
     requesta1() {
       this.a1status = "Request";
@@ -810,15 +887,13 @@ export default defineComponent({
         }
         nationality.push(value[i]);
       }
-
       return  nationality.join('');
+    },
+    close() {
+      this.setStatusValue = "";
     }
   },
   setup() {
-    onMounted(() => {
-      setCurrentPageBreadcrumbs("Approve trip request", []);
-    });
-
     return {
       getIllustrationsPath,
     };
