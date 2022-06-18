@@ -90,30 +90,18 @@ export default defineComponent({
           .attr('stroke-width', '0.1');
 
         var imgs = [];
-        for (var idx in marker_coords) {
-          var coord = marker_coords[idx];
-          var x = coord[0];
-          var y = coord[1];
-          const img = svg.append('svg:image')
-            .attr('x', x - 5)
-            .attr('y', y - 10)
-            .attr('width', 10)
-            .attr('height', 10)
-            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
-          imgs.push(img);
-        }
 
         if (that.arrowsBetweenCountries) {
           svg.append("defs").append("marker")
             .attr("id", "arrowhead")
-            .attr("refX", 8)
-            .attr("refY", 4)
-            .attr("markerWidth", 8)
-            .attr("markerHeight", 8)
+            .attr("refX", 6)
+            .attr("refY", 3)
+            .attr("markerWidth", 6)
+            .attr("markerHeight", 6)
             .attr("orient", "auto")
             .style('stroke', that.stroke)
             .append("path")
-                .attr("d", "M 0 0 V 8 L 8 4 Z");
+                .attr("d", "M 0 0 V 6 L 6 3 Z");
 
           var img_ = svg.selectAll("line").data(marker_coords)
             .enter()
@@ -156,6 +144,19 @@ export default defineComponent({
               });
             imgs.push(img);
           }
+        }
+
+        for (var idx in marker_coords) {
+          var coord = marker_coords[idx];
+          var x = coord[0];
+          var y = coord[1];
+          const img = svg.append('svg:image')
+            .attr('x', x - 5)
+            .attr('y', y - 10)
+            .attr('width', 10)
+            .attr('height', 10)
+            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
+          imgs.push(img);
         }
 
         var zoom = d3.zoom();

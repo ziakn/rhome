@@ -1,17 +1,28 @@
 <template>
   <div class="card">
     <div class="card-body p-0">
-      <div class="card-px py-20 my-10">
-        <ul class="nav nav-tabs nav-line-tabs mb-5 fs-3">
-            <li class="nav-item">
-                <a class="nav-link text-dark active" data-bs-toggle="tab" href="#trip_information">Trip information</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link text-dark" data-bs-toggle="tab" href="#assessment">Assessment</a>
-            </li>
-        </ul>
-        <div class="tab-content" id="myTabContent">
-            <div class="tab-pane active" id="trip_information" role="tabpanel">
+      <div class="card-px py-10 my-10">
+
+        <div class="accordion accordion-icon-toggle" id="kt_accordion">
+          <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_trip_information">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_trip_information"
+                aria-expanded="true"
+                aria-controls="body_trip_information"
+              >
+                Trip Information
+              </button>
+            </h2>
+            <div
+              id="body_trip_information"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_trip_information"
+            >
+              <div class="accordion-body">
                 <!--begin::Body-->
                 <div class="card-body py-3">
                   <!--begin::Table container-->
@@ -104,169 +115,52 @@
 
                 <div class="separator my-10"></div>
 
-                <div class="d-flex flex-row px-8" style="justify-content: space-around;">
+                <div class="d-flex flex-row px-8 mb-10" style="justify-content: space-around;">
                     <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" /> <!--:from-date="new Date(this.start_date)" />-->
                 </div>
+              </div>
             </div>
-
-
-            <div class="tab-pane fade" id="assessment" role="tabpanel">
-              <div class="d-flex flex-row px-8">
-                <div class="d-flex flex-column w-450px">
-                    <p style="position:relative" class="mt-6">
-                        <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
-                            <a class=""
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
-                              tabindex="0"
-                              data-bs-trigger="focus"
-                              title="More on the assessment"
-                              data-bs-content="This section verifies that the destination fulfills internal policy rules. In general, having multiple nationalities is an orange case. Having signatory rights, a leadership position or a sales role is always a red case that has to be assessed in-depth. Further, it is checked whether the country is allowed in case the company does not allow certain destinations."
-                            >
-                              More
-                            </a>
-                            <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
-                              data-bs-content="CONTENT"
-                            >
-                              More
-                            </button>-->
-                        </span>
-                        <b>Internal policy</b>
-                    </p>
-                    <!--begin::Table container-->
-                    <div class="table-responsive">
-                      <!--begin::Table-->
-                      <table
-                        class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
-                      >
-                        <!--begin::Table body-->
-                        <tbody>
-                          <template
-                            v-for="(item, index) in this.table_internal_policy"
-                            :key="index"
-                          >
-                            <tr>
-                              <td>{{ item.key }}</td>
-                              <td class="justify-end">
-                                <Ampel :verdict="item.value" />
-                              </td>
-                            </tr>
-                          </template>
-                        </tbody>
-                        <!--end::Table body-->
-                      </table>
-                      <!--end::Table-->
-                    </div>
-                    <!--end::Table container-->
-
-                    <p style="position:relative" class="mt-6">
-                        <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
-                            <a class=""
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
-                              tabindex="0"
-                              data-bs-trigger="focus"
-                              title="More on the assessment"
-                              data-bs-content="This section verifies that the destination fulfills compliance rules. Firstly, not having the destination country in our database is a red case that requires manual review. Secondly, having client meetings and tasks in the destination countries is a potential issue."
-                            >
-                              More
-                            </a>
-                            <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
-                              data-bs-content="CONTENT"
-                            >
-                              More
-                            </button>-->
-                        </span>
-                        <b>Compliance risks</b>
-                    </p>
-                    <!--begin::Table container-->
-                    <div class="table-responsive">
-                      <!--begin::Table-->
-                      <table
-                        class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
-                      >
-                        <!--begin::Table body-->
-                        <tbody>
-                          <template
-                            v-for="(item, index) in this.table_compliance_risks"
-                            :key="index"
-                          >
-                            <tr>
-                              <td>{{ item.key }}</td>
-                              <td class="justify-end">
-                                <Ampel :verdict="item.value" />
-                              </td>
-                            </tr>
-                          </template>
-                        </tbody>
-                        <!--end::Table body-->
-                      </table>
-                      <!--end::Table-->
-                    </div>
-                    <!--end::Table container-->
-
-                    <p style="position:relative" class="mt-6">
-                        <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
-                            <a class=""
-                              tabindex="0"
-                              data-bs-trigger="focus"
-                              title="More on the assessment"
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
-                              data-bs-content="This section verifies that the destination fulfills rules in the context of social security. For instance, having been in the destination (or a different) country in the last 12 months for a certain time period is a potential risk that needs to be reviewed. Having a cross-border commute also needs to be checked in terms of social security rules that may apply."
-                            >
-                              More
-                            </a>
-                            <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
-                              data-bs-content="CONTENT"
-                            >
-                              More
-                            </button>-->
-                        </span>
-                        <b>Social security</b>
-                    </p>
-                    <!--begin::Table container-->
-                    <div class="table-responsive">
-                      <!--begin::Table-->
-                      <table
-                        class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
-                      >
-                        <!--begin::Table body-->
-                        <tbody>
-                          <template
-                            v-for="(item, index) in this.table_social_security"
-                            :key="index"
-                          >
-                            <tr>
-                              <td>{{ item.key }}</td>
-                              <td class="justify-end">
-                                <Ampel :verdict="item.value" />
-                              </td>
-                            </tr>
-                          </template>
-                        </tbody>
-                        <!--end::Table body-->
-                      </table>
-                      <!--end::Table-->
-                    </div>
-                    <!--end::Table container-->
-                  </div>
-
-                  <div class="d-flex flex-column flex-row-fluid">
-                    <div v-if="this.table_infos.length > 0" class="px-8">
+          </div>
+          <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_assessment">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_assessment"
+                aria-expanded="true"
+                aria-controls="body_assessment"
+              >
+                Assessment
+              </button>
+            </h2>
+            <div
+              id="body_assessment"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_assessment"
+            >
+              <div class="accordion-body">
+                <div class="d-flex flex-row px-8">
+                  <div class="d-flex flex-column w-450px">
                       <p style="position:relative" class="mt-6">
-                        <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
-                            <a class=""
-                              data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
-                              tabindex="0"
-                              data-bs-trigger="focus"
-                              title="Supporting information"
-                              data-bs-content="This section lists a set of further points to consider when taking this trip."
-                            >
-                              More
-                            </a>
-                        </span>
-                        <b>Further points to consider</b>
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-content="This section verifies that the destination fulfills internal policy rules. In general, having multiple nationalities is an orange case. Having signatory rights, a leadership position or a sales role is always a red case that has to be assessed in-depth. Further, it is checked whether the country is allowed in case the company does not allow certain destinations."
+                              >
+                                More
+                              </a>
+                              <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
+                                data-bs-content="CONTENT"
+                              >
+                                More
+                              </button>-->
+                          </span>
+                          <b>Internal policy</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -277,11 +171,106 @@
                           <!--begin::Table body-->
                           <tbody>
                             <template
-                              v-for="(item, index) in this.table_infos"
+                              v-for="(item, index) in this.table_internal_policy"
                               :key="index"
                             >
                               <tr>
-                                <td>{{ item }}</td>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+
+                      <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-content="This section verifies that the destination fulfills compliance rules. Firstly, not having the destination country in our database is a red case that requires manual review. Secondly, having client meetings and tasks in the destination countries is a potential issue."
+                              >
+                                More
+                              </a>
+                              <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
+                                data-bs-content="CONTENT"
+                              >
+                                More
+                              </button>-->
+                          </span>
+                          <b>Compliance risks</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_compliance_risks"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+
+                      <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                data-bs-content="This section verifies that the destination fulfills rules in the context of social security. For instance, having been in the destination (or a different) country in the last 12 months for a certain time period is a potential risk that needs to be reviewed. Having a cross-border commute also needs to be checked in terms of social security rules that may apply."
+                              >
+                                More
+                              </a>
+                              <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
+                                data-bs-content="CONTENT"
+                              >
+                                More
+                              </button>-->
+                          </span>
+                          <b>Social security</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_social_security"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
                               </tr>
                             </template>
                           </tbody>
@@ -292,159 +281,200 @@
                       <!--end::Table container-->
                     </div>
 
+                    <div class="d-flex flex-column flex-row-fluid">
+                      <div v-if="this.table_infos.length > 0" class="px-8">
+                        <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="Supporting information"
+                                data-bs-content="This section lists a set of further points to consider when taking this trip."
+                              >
+                                More
+                              </a>
+                          </span>
+                          <b>Further points to consider</b>
+                        </p>
+                        <!--begin::Table container-->
+                        <div class="table-responsive">
+                          <!--begin::Table-->
+                          <table
+                            class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                          >
+                            <!--begin::Table body-->
+                            <tbody>
+                              <template
+                                v-for="(item, index) in this.table_infos"
+                                :key="index"
+                              >
+                                <tr>
+                                  <td>{{ item }}</td>
+                                </tr>
+                              </template>
+                            </tbody>
+                            <!--end::Table body-->
+                          </table>
+                          <!--end::Table-->
+                        </div>
+                        <!--end::Table container-->
+                      </div>
 
 
-                    <!-- start of trip modal -->
-                    <div class="modal fade" tabindex="-1" id="cstatuspopup">
-                      <div class="modal-dialog">
-                        <div class="modal-content">
-                          <div class="modal-header">
-                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                              <span class="svg-icon svg-icon-2x"></span>
+
+                      <!-- start of trip modal -->
+                      <div class="modal fade" tabindex="-1" id="cstatuspopup">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                                <span class="svg-icon svg-icon-2x"></span>
+                              </div>
+                            </div>
+                            <div class="modal-body"><h4 class="text-center">Are you sure want to do this?</h4><b>Issue</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>Action</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
+                            <div class="modal-footer">
+                              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                              <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                                      @click="setCStatus(curr_todo[0], curr_todo[1])">Yes
+                              </button>
                             </div>
                           </div>
-                          <div class="modal-body"><h4 class="text-center">Are you sure want to do this?</h4><b>Issue</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>Action</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
-                                    @click="setCStatus(curr_todo[0], curr_todo[1])">Yes
-                            </button>
-                          </div>
                         </div>
                       </div>
-                    </div>
-                    <!-- end of trip modal -->
+                      <!-- end of trip modal -->
 
 
-                    <div class="px-10 mt-5">
-  
-                      <!-- v-if = this.risks['4.1']["type"]-->
-                      <div class="mb-2" v-for="(item, index) in this.todos" :key="index">
-                        <div class="d-flex align-items-center border">
-                          <span class="bullet bullet-vertical h-40px" :class="item.status == 'done' ? `bg-success` : `bg-secondary`"></span>
-  
-                          <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-success`">
-                            <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled checked v-if="item.status == 'done'" />
-                            <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled v-else />
+                      <div class="px-10 mt-5" style="padding-left: 50px!important;">
+      
+                        <!-- v-if = this.risks['4.1']["type"]-->
+                        <div class="mb-2" v-for="(item, index) in this.todos" :key="index">
+                          <div class="d-flex align-items-center border">
+                            <span class="bullet bullet-vertical h-40px" :class="item.status == 'done' ? `bg-success` : `bg-secondary`"></span>
+      
+                            <div class="form-check form-check-custom form-check-solid mx-5" :class="`form-check-success`">
+                              <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled checked v-if="item.status == 'done'" />
+                              <input class="form-check-input checkbox" type="checkbox" value="" style="opacity:1" disabled v-else />
+                            </div>
+      
+                            <div class="flex-grow-1" style="text-align: left;">
+                              <span class="text-gray-800 fw-bolder fs-6">{{ item['reason'] }}</span>
+                              <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>Resolved</span>
+                            </div>
                           </div>
-  
-                          <div class="flex-grow-1" style="text-align: left;">
-                            <span class="text-gray-800 fw-bolder fs-6">{{ item['reason'] }}</span>
-                            <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>Resolved</span>
+
+                          <div v-if="item.status != 'done'" class="d-flex">
+                            <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx">
+                              <!--<button v-if="action[0] == 'request_employee'" type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
+                              -->
+                              <span 
+                                  v-if="item.status == action[0]" type="button"
+                                  data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
+                                  <button
+                                          class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
+                                          @click="curr_todo = [item, action]"
+                                          disabled>
+                                      {{ action[1] }}
+                                  </button>
+                              </span>
+                              <button v-else type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="curr_todo = [item, action]"
+                                  data-bs-toggle="modal" data-bs-target="#cstatuspopup">
+                                {{ action[1] }}
+                              </button>
+                              <!--<button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
+                                Ask rhome experts for help
+                              </button>-->
+                            </div>
                           </div>
+                          <div v-else class="mb-15"></div>
                         </div>
+      
+                        <!--<div class="">
+      
+                          <p><b>A1 Certificate / A1 Bescheinigung</b></p>
+                          <button
+                            type="button"
+                            class="btn btn-primary btn-success shadow mx-2 mb-5"
+                            @click="requesta1"
+                            :disabled="a1status == 'Request'"
+                          >
+                            Request A1 certificate
+                          </button>
+                              <br>
+                          <span v-if="a1status == 'Request'">Certificate was requested.</span>
+                          <span v-if="a1status == 'Done'">Certificate was sent - done.</span>
+      
+                        </div>-->
 
-                        <div v-if="item.status != 'done'" class="d-flex">
-                          <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx">
-                            <!--<button v-if="action[0] == 'request_employee'" type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
-                            -->
-                            <span 
-                                v-if="item.status == action[0]" type="button"
-                                data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
-                                <button
-                                        class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
-                                        @click="curr_todo = [item, action]"
-                                        disabled>
-                                    {{ action[1] }}
-                                </button>
-                            </span>
-                            <button v-else type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="curr_todo = [item, action]"
-                                data-bs-toggle="modal" data-bs-target="#cstatuspopup">
-                              {{ action[1] }}
-                            </button>
-                            <!--<button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
-                              Ask rhome experts for help
-                            </button>-->
-                          </div>
-                        </div>
-                        <div v-else class="mb-15"></div>
                       </div>
-  
-                      <!--<div class="">
-  
-                        <p><b>A1 Certificate / A1 Bescheinigung</b></p>
-                        <button
-                          type="button"
-                          class="btn btn-primary btn-success shadow mx-2 mb-5"
-                          @click="requesta1"
-                          :disabled="a1status == 'Request'"
-                        >
-                          Request A1 certificate
-                        </button>
-                            <br>
-                        <span v-if="a1status == 'Request'">Certificate was requested.</span>
-                        <span v-if="a1status == 'Done'">Certificate was sent - done.</span>
-  
-                      </div>-->
-
                     </div>
                   </div>
-                </div>
-                <div class="separator my-10"></div>
-                <div class="d-flex flex-row px-8 flex-center flex-wrap">
-                  <p class="lead">
-                    Verdict.<br />
-                    <span v-if="verdict == 'RED'"
-                      >According to the information provided to us by the
-                      employee, we assume there could be a high potential for
-                      risk in the combination of circumstances.
-                    </span>
-                    <span v-if="verdict == 'ORANGE'"
-                      >According to the information provided to us by the
-                      employee, we assume there could be a potential risk in
-                      the combination of circumstances.
-                    </span>
-                    <span v-if="verdict == 'GREEN'"
-                      >According to the information provided to us, we assume
-                      this trip will not bear substantial risks for the
-                      company.
-                    </span>
-                  </p>
-                  <div class="flex-break"></div>
-                  <Ampel :verdict="verdict" :large="true" />
-                  <div class="flex-break"></div>
-                  <button
-                    type="button"
-                    class="btn btn-primary btn-success shadow mx-2 my-5"
-                    @click="approve"
-                  >
-                    Approve
-                  </button>
-                  <button
-                    type="button"
-                    class="btn btn-primary btn-success shadow mx-2 my-5"
-                    @click="consult"
-                  >
-                    Consult rhome experts
-                  </button>
-                </div>
-
-                <div class="alert alert-dismissible bg-light-primary border border-primary border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
-                    <span class="svg-icon svg-icon-2hx svg-icon-primary me-4 mb-5 mb-sm-0">
-                        <inline-svg src="media/icons/duotune/general/gen048.svg" />
-                    </span>
-                    <div class="d-flex flex-column pe-0 pe-sm-10">
-                        <h5 class="mb-1">IMPORTANT NOTICE</h5>
-                        <span>
-                            Rhome does not provide legal or tax advice. We
-                            assess risks according to information received
-                            directly from employees. The recommendations stated
-                            here are based on an assessment by our legal
-                            partners and may require further investigation
-                            depending on the personal circumstances.
-                        </span>
-                    </div>
-                    <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
-                        <i class="bi bi-x fs-1 text-primary"></i>
+                  <div class="separator my-10"></div>
+                  <div class="d-flex flex-row px-8 flex-center flex-wrap">
+                    <p class="lead">
+                      Verdict.<br />
+                      <span v-if="verdict == 'RED'"
+                        >According to the information provided to us by the
+                        employee, we assume there could be a high potential for
+                        risk in the combination of circumstances.
+                      </span>
+                      <span v-if="verdict == 'ORANGE'"
+                        >According to the information provided to us by the
+                        employee, we assume there could be a potential risk in
+                        the combination of circumstances.
+                      </span>
+                      <span v-if="verdict == 'GREEN'"
+                        >According to the information provided to us, we assume
+                        this trip will not bear substantial risks for the
+                        company.
+                      </span>
+                    </p>
+                    <div class="flex-break"></div>
+                    <Ampel :verdict="verdict" :large="true" />
+                    <div class="flex-break"></div>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-success shadow mx-2 my-5"
+                      @click="approve"
+                    >
+                      Approve
                     </button>
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-success shadow mx-2 my-5"
+                      @click="consult"
+                    >
+                      Consult rhome experts
+                    </button>
+                  </div>
+
+                  <div class="alert alert-dismissible bg-light-primary border border-primary border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
+                      <span class="svg-icon svg-icon-2hx svg-icon-primary me-4 mb-5 mb-sm-0">
+                          <inline-svg src="media/icons/duotune/general/gen048.svg" />
+                      </span>
+                      <div class="d-flex flex-column pe-0 pe-sm-10">
+                          <h5 class="mb-1">IMPORTANT NOTICE</h5>
+                          <span>
+                              Rhome does not provide legal or tax advice. We
+                              assess risks according to information received
+                              directly from employees. The recommendations stated
+                              here are based on an assessment by our legal
+                              partners and may require further investigation
+                              depending on the personal circumstances.
+                          </span>
+                      </div>
+                      <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
+                          <i class="bi bi-x fs-1 text-primary"></i>
+                      </button>
+                  </div>
                 </div>
               </div>
             </div>
-
+          </div>
+        </div>
 
         <div class="w-lg-500px"></div>
         <!-- w-large -->
-      </div>
     </div>
   </div>
 </template>
