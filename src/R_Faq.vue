@@ -7,62 +7,62 @@
           Frequently Asked Questions
         </h2>
         <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-6">
-    <li class="nav-item">
-        <a class="nav-link active" data-bs-toggle="tab" href="#general">    <h3 class="card-title">General</h3></a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#employer">    <h3 class="card-title">Employer</h3></a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" data-bs-toggle="tab" href="#employee">    <h3 class="card-title">Employee</h3></a>
-    </li>
-</ul>
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#general">    <h3 class="card-title">General</h3></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#employer">    <h3 class="card-title">Employer</h3></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#employee">    <h3 class="card-title">Employee</h3></a>
+            </li>
+        </ul>
 
-<div class="tab-content" id="myTabContent">
-    <div class="tab-pane fade show active" id="general" role="tabpanel">
-          <!--begin::Accordion-->
-        <div class="mx-12">
-          <div class="accordion accordion-icon-toggle" id="kt_accordion">
-            <div
-              class="accordion-item"
-              v-for="(item, index) in this.faq_data"
-              :key="index"
-            >
-              <h2 class="accordion-header" :id="'header_' + index">
-                <button
-                  class="accordion-button fs-4 fw-bold collapsed"
-                  type="button"
-                  data-bs-toggle="collapse"
-                  :data-bs-target="'#body_' + index"
-                  aria-expanded="false"
-                  :aria-controls="'body_' + index"
-                >
-                  {{ item.question }}
-                </button>
-              </h2>
-              <div
-                :id="'body_' + index"
-                class="accordion-collapse collapse"
-                :aria-labelledby="'header_' + index"
-                data-bs-parent="#kt_accordion"
-              >
-                <div class="accordion-body">
-                  {{ item.answer }}
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="general" role="tabpanel">
+                <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+                    <div
+                      class="accordion-item"
+                      v-for="(item, index) in this.faq_data"
+                      :key="index"
+                    >
+                      <h2 class="accordion-header" :id="'header_' + index">
+                        <button
+                          class="accordion-button fs-4 fw-bold collapsed"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          :data-bs-target="'#body_' + index"
+                          aria-expanded="false"
+                          :aria-controls="'body_' + index"
+                        >
+                          {{ item.question }}
+                        </button>
+                      </h2>
+                      <div
+                        :id="'body_' + index"
+                        class="accordion-collapse collapse"
+                        :aria-labelledby="'header_' + index"
+                        data-bs-parent="#kt_accordion"
+                      >
+                        <div class="accordion-body">
+                          {{ item.answer }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+                <!--end::Accordion-->
             </div>
-          </div>
-        </div>
-        <!--end::Accordion-->
-    </div>
-    <div class="tab-pane fade" id="employer" role="tabpanel">
-        employer tab data
-    </div>
-    <div class="tab-pane fade" id="employee" role="tabpanel">
-                employee tab data
+            <div class="tab-pane fade" id="employer" role="tabpanel">
+                employer tab data
+            </div>
+            <div class="tab-pane fade" id="employee" role="tabpanel">
+                        employee tab data
 
-    </div>
-</div>
+            </div>
+        </div>
       
       </div>
     </div>
