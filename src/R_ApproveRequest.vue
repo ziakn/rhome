@@ -316,6 +316,28 @@
                     <!-- end of trip modal -->
 
 
+                     <!-- start of set status modal -->
+                    <div class="modal fade" tabindex="-1" id="setstatuspopup">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                              <span class="svg-icon svg-icon-2x"></span>
+                            </div>
+                          </div>
+                          <div class="modal-body"><h4 class="text-center">Are you sure want to do this? {{setStatusValue}} </h4></div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">Close</button>
+                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                                    @click="triggerSetStatus">Yes
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- end of trip modal -->
+
+
                     <div class="px-10 mt-5">
   
                       <!-- v-if = this.risks['4.1']["type"]-->
@@ -406,16 +428,26 @@
                   <button
                     type="button"
                     class="btn btn-primary btn-success shadow mx-2 my-5"
-                    @click="approve"
+                    data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                     @click="setStatusValue='Approved'"
                   >
                     Approve
                   </button>
                   <button
                     type="button"
                     class="btn btn-primary btn-success shadow mx-2 my-5"
-                    @click="consult"
+                     data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                   @click="setStatusValue='Consultation'"
                   >
                     Consult rhome experts
+                  </button>
+                    <button
+                    type="button"
+                    class="btn btn-primary btn-danger shadow mx-2 my-5"
+                     data-bs-toggle="modal" data-bs-target="#setstatuspopup"
+                   @click="setStatusValue='Reject'"
+                  >
+                    Reject
                   </button>
                 </div>
 
@@ -521,6 +553,8 @@ export default defineComponent({
           sortable: false,
         },
       ],
+      // zm 17-06-2022
+      setStatusValue:'',
     }
   },
   props: {
@@ -691,7 +725,7 @@ export default defineComponent({
       this.router.push({ name: "dashboard" });
     },
     setStatus(status_) {
-      var that = this;
+    var that = this;
       useUserService.updateRequestStatus({ "status": status_, "id": this.id_ }).then((data) => {
         Swal.fire({
           text: "Successfully updated request status!",
@@ -726,8 +760,28 @@ export default defineComponent({
         });
       });
     },
+
+    triggerSetStatus()
+    {
+      if(this.setStatusValue == "Approved")
+      {
+        this.approve();
+      }
+      if(this.setStatusValue == "Reject")
+      {
+        this.reject();
+      }
+      if(this.setStatusValue == "Consultation")
+      {
+        this.consult();
+      }
+    },
+
     approve() {
       this.setStatus("Approved");
+    },
+     reject() {
+      this.setStatus("Reject");
     },
     requesta1() {
       this.a1status = "Request";
@@ -750,6 +804,9 @@ export default defineComponent({
     },
     consult() {
       this.setStatus("Consultation");
+    },
+     close() {
+      this.setStatusValue="";
     }
   },
   setup() {
