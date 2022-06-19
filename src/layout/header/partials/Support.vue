@@ -31,7 +31,7 @@
     <!--begin::Menu item-->
     <div  class="menu-item px-5">
       <a target="_blank" href="https://wa.me/+4917681549433?text=Hi, I have a question about rhome!" class="d-flex align-items-center">
-        <div class="symbol symbol-50px me-3">
+        <div class="symbol symbol-50px mx-2">
           <i class="bi bi-whatsapp text-success fs-2 mt-1"></i>
         </div>
         Whatsapp 
