@@ -23,7 +23,9 @@
             <inline-svg src="/media/icons/duotune/general/gen046.svg" />
           </span>
         </div>
-        <!--<KTQuickLinksMenu></KTQuickLinksMenu>-->
+        <!-- <KTUserMenu></KTUserMenu> -->
+
+        <support></support>
         <!--end::Menu-->
       </div>
       <!--end::Quick links-->
@@ -42,8 +44,10 @@
           <span class="svg-icon svg-icon-1">
             <inline-svg src="/media/icons/duotune/general/gen025.svg" />
           </span>
+
         </div>
-        <!--<KTQuickLinksMenu></KTQuickLinksMenu>-->
+
+        <!-- <KTQuickLinksMenu></KTQuickLinksMenu> -->
         <!--end::Menu-->
       </div>
       <!--end::Quick links-->
@@ -78,18 +82,20 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
-import KTSearch from "@/layout/header/partials/Search.vue";
-import KTNotificationsMenu from "@/layout/header/partials/NotificationsMenu.vue";
+// import KTSearch from "@/layout/header/partials/Search.vue";
+// import KTNotificationsMenu from "@/layout/header/partials/NotificationsMenu.vue";
 // import KTQuickLinksMenu from "@/layout/header/partials/QuickLinksMenu.vue";
 import KTUserMenu from "@/layout/header/partials/UserMenu.vue";
+import Support from "@/layout/header/partials/Support.vue";
 
 export default defineComponent({
   name: "topbar",
   components: {
     //KTNotificationsMenu,
-    //KTQuickLinksMenu,
+    // KTQuickLinksMenu,
     KTUserMenu,
     //KTSearch,
+    Support,
   },
 });
 </script>

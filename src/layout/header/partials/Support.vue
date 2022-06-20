@@ -1,0 +1,96 @@
+<template>
+  <!--begin::Menu-->
+  <div
+    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold py-4 fs-6 w-275px"
+    data-kt-menu="true"
+  >
+    <!--begin::Menu item-->
+    <div class="menu-item px-3">
+      <div class="menu-content d-flex align-items-center px-3">
+        <!--begin::Avatar-->
+        <div class="symbol symbol-50px me-5">
+          <img alt="Logo" src="/media/avatars/blank.png" />
+        </div>
+        <!--end::Avatar-->
+
+        <!--begin::Username-->
+        <div class="d-flex flex-column">
+          <div class="fw-bolder d-flex align-items-center fs-5">
+            Instant Support
+          </div>
+        </div>
+        <!--end::Username-->
+      </div>
+    </div>
+    <!--end::Menu item-->
+
+    <!--begin::Menu separator-->
+    <div class="separator my-2"></div>
+    <!--end::Menu separator-->
+
+    <!--begin::Menu item-->
+    <div  class="menu-item px-5">
+      <a target="_blank" href="https://wa.me/+4917681549433?text=Hi, I have a question about rhome!" class="d-flex align-items-center">
+        <div class="symbol symbol-50px mx-2">
+          <i class="bi bi-whatsapp text-success fs-2 mt-1"></i>
+        </div>
+        Whatsapp 
+      </a>
+    </div>
+    <!--end::Menu item-->
+
+    
+   
+
+   
+
+    <!--begin::Menu separator-->
+    <div class="separator my-2"></div>
+    <!--end::Menu separator-->
+
+   
+
+    
+
+    
+  </div>
+  <!--end::Menu-->
+</template>
+
+<script lang="ts">
+import { defineComponent } from "vue";
+
+export default defineComponent({
+  name: "Chat-support",
+  components: {},
+  data() {
+    return {
+    }
+  },
+  created() {
+
+   this.isMobile();
+  },
+
+
+  setup() {
+
+
+    return {
+    };
+  },
+
+  methods:{
+    // zm 18-06-2022
+    isMobile: () => {
+       if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){
+            // true for mobile device
+        return true;
+        }else{
+        // false for not mobile device
+        return false
+        }
+    }
+  }
+});
+</script>
