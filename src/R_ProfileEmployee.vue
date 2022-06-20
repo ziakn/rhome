@@ -3,15 +3,15 @@
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
         <div class="profile-img symbol symbol-200px m-auto symbol-circle">
-          <img alt="Logo" src="/media/avatars/blank.png" />
+          <img alt="Logo" src="/media/avatars/blank.png"/>
           <div v-if="uid == -1">
             <button
-              type="button"
-              class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
-              @click="edit_profile"
-              data-bs-toggle="tooltip"
-              data-bs-placement="right"
-              title="Edit Profile"
+                class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
+                data-bs-placement="right"
+                data-bs-toggle="tooltip"
+                title="Edit Profile"
+                type="button"
+                @click="edit_profile"
             >
               <i class="bi bi-pencil-square w-10px h-10px"></i>
             </button>
@@ -35,11 +35,11 @@
             </div>
             <div class="card-body employee-table">
               <Datatable
-                class="mx-12"
-                :table-header="tableHeader"
-                :table-data="tableData1"
-                :rows-per-page="50"
-                :enable-items-per-page-dropdown="false"
+                  :enable-items-per-page-dropdown="false"
+                  :rows-per-page="50"
+                  :table-data="tableData1"
+                  :table-header="tableHeader"
+                  class="mx-12"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
@@ -56,28 +56,28 @@
             </div>
             <div class="card-body">
               <Datatable
-                class="mx-12"
-                :table-header="tableHeader"
-                :table-data="tableData2"
-                :rows-per-page="50"
-                :enable-items-per-page-dropdown="false"
+                  :enable-items-per-page-dropdown="false"
+                  :rows-per-page="50"
+                  :table-data="tableData2"
+                  :table-header="tableHeader"
+                  class="mx-12"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
                 </template>
                 <template v-slot:cell-value="{ row: kpi }">
                   <div
-                    v-if="
+                      v-if="
                       kpi.key == 'Nationality' ||
                       kpi.key == 'Countries Home Owner' ||
                       kpi.key == 'Countries Close Bonds'
                     "
                   >
                     <span
-                      v-for="tag in JSON.parse(kpi.value)"
-                      :key="tag"
-                      class="badge badge-primary badge-lg mx-1 my-1"
-                      >{{ tag }}</span
+                        v-for="tag in JSON.parse(kpi.value)"
+                        :key="tag"
+                        class="badge badge-primary badge-lg mx-1 my-1"
+                    >{{ tag }}</span
                     >
                   </div>
                 </template>
@@ -99,12 +99,12 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
-import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
+import {defineComponent} from "vue";
+import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
+import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
-import { useRouter } from "vue-router";
+import {useRouter} from "vue-router";
 
 export default defineComponent({
   name: "profile_employee",
@@ -143,16 +143,17 @@ export default defineComponent({
     this.tableData1.length = 0;
     var that = this;
     useUserService.getEmployeeAccount(this.uid).then((data) => {
+      console.log('table data, ', data)
       for (var i in data) {
         var key = i;
         var val = data[i];
         that.profile_data[key] = val;
         if (
-          key == "leadership_role" ||
-          key == "signatory_rights" ||
-          key == "sales_role" ||
-          key == "company" ||
-          key == "role"
+            key == "leadership_role" ||
+            key == "signatory_rights" ||
+            key == "sales_role" ||
+            key == "company" ||
+            key == "role"
         ) {
 
           that.tableData1.push({
@@ -160,21 +161,28 @@ export default defineComponent({
             value: val,
           });
         }
-        if (
-          key == "nationality" ||
-          key == "countries_close_bonds" ||
-          key == "countries_home_owner"
-        ) {
+        if (data && data.type == 'employee') {
+          if (
+              key == "nationality" ||
+              key == "countries_close_bonds" ||
+              key == "countries_home_owner"
+          ) {
 
+            that.tableData2.push({
+              key: that.capitalize(key.replaceAll("_", " ")),
+              value: val,
+            });
+          }
+        } else if (key == "nationality") {
           that.tableData2.push({
             key: that.capitalize(key.replaceAll("_", " ")),
-            value: val,
-          });
+            value: val
+          })
         }
       }
       console.log(that.tableData1);
 
-      setCurrentPageBreadcrumbs(data["name"], [{title:"Employees", path:'/list_employees'}]);
+      setCurrentPageBreadcrumbs(data["name"], [{title: "Employees", path: '/list_employees'}]);
     });
   },
   methods: {
@@ -184,7 +192,7 @@ export default defineComponent({
       });
     },
     edit_profile() {
-      this.router.push({ name: "edit_profile_employee" });
+      this.router.push({name: "edit_profile_employee"});
     },
   },
   setup() {
@@ -198,6 +206,7 @@ export default defineComponent({
 .btn i {
   font-size: 2rem !important;
 }
+
 .employee-table th {
   display: none !important;
 }
