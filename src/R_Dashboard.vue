@@ -3,13 +3,13 @@
   <div v-if="this.isEmployer" class="row g-5 g-xl-8 mb-8">
     <div class="col-xl-4">
       <!--begin::Statistics Widget 5-->
-      <router-link to="/list_requests" class="card hoverable bg-success">
+      <router-link class="card hoverable bg-success" to="/list_requests">
         <div class="card-body">
           <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
             <inline-svg src="/media/icons2/stockholm/Map/Compass.svg"/>
           </span>
-          <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            {{ tableData2.length }}
+          <div ref="request" :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
+            <!--            {{ tableData2.length }}-->
           </div>
           <div :class="`text-inverse-success`" class="fw-bold fs-7">
             Requests
@@ -21,13 +21,13 @@
 
     <div class="col-xl-4">
       <!--begin::Statistics Widget 5-->
-      <router-link to="/list_employees" class="card hoverable bg-primary">
+      <router-link class="card hoverable bg-primary" to="/list_employees">
         <div class="card-body">
           <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
             <inline-svg src="/media/icons2/stockholm/General/User.svg"/>
           </span>
-          <div :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
-            {{ tableData1.length }}
+          <div ref="employee" :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
+            <!--            {{ tableData1.length }}-->
           </div>
           <div :class="`text-inverse-primary`" class="fw-bold fs-7">
             Employees
@@ -41,7 +41,7 @@
 
     <div class="col-xl-4">
       <!--begin::Statistics Widget 5-->
-      <router-link to="/trips/statistics" class="card hoverable bg-warning">
+      <router-link class="card hoverable bg-warning" to="/trips/statistics">
         <div class="card-body">
           <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
             <inline-svg src="/media/icons/duotune/graphs/gra001.svg"/>
@@ -73,24 +73,24 @@
     </div>
   </div>
 
-  <div class="modal fade" tabindex="-1" id="kt_modal_1">
+  <div id="kt_modal_1" class="modal fade" tabindex="-1">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Invite your company (i.e., your HR manager)</h5>
-          <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+          <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
             <span class="svg-icon svg-icon-2x"></span>
           </div>
         </div>
         <div class="modal-body">
           <div class="fv-row mb-10">
             <label class="form-label">Enter the E-Mail address of your HR manager or general manager.</label><br>
-            <input v-model="invite_mail" type="email" class="form-control form-control-solid"
-                   placeholder="E-Mail address"/>
+            <input v-model="invite_mail" class="form-control form-control-solid" placeholder="E-Mail address"
+                   type="email"/>
           </div>
         </div>
         <div class="modal-footer">
-          <button @click="send_invite" type="button" class="btn btn-primary">Send Invite</button>
+          <button class="btn btn-primary" type="button" @click="send_invite">Send Invite</button>
         </div>
       </div>
     </div>
@@ -112,34 +112,34 @@
                     Note: Your company does not exist in our database. You can only create trips if your company is signed up.
                     <button
                         class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
-                        data-bs-toggle="modal" data-bs-target="#kt_modal_1"
+                        data-bs-target="#kt_modal_1" data-bs-toggle="modal"
                     >
                       Invite them!
                     </button>
                 </span>
           </div>
-          <button type="button"
-                  class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto"
-                  data-bs-dismiss="alert">
+          <button class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto"
+                  data-bs-dismiss="alert"
+                  type="button">
             <i class="bi bi-x fs-1 text-danger"></i>
           </button>
         </div>
 
 
         <router-link v-if="!company_missing" to="/create_trip">
-          <button v-if="!this.isEmployer" type="button" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10">
+          <button v-if="!this.isEmployer" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" type="button">
             Create Trip
           </button>
         </router-link>
         <div v-else>
-          <button v-if="!this.isEmployer" type="button" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10"
-                  disabled>
+          <button v-if="!this.isEmployer" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" disabled
+                  type="button">
             Create Trip
           </button>
         </div>
 
         <!--begin::Table container-->
-        <div class="table-responsive" v-if="this.tripsData1.length > 0" style="max-width: 700px; margin: 0 auto">
+        <div v-if="this.tripsData1.length > 0" class="table-responsive" style="max-width: 700px; margin: 0 auto">
           <!--begin::Table-->
           <table
               class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
@@ -193,10 +193,10 @@
                         </span>
                   </router-link>
 
-                  <a href="#"
-                     @click="getTripData(item)"
-                     class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm " data-bs-toggle="modal"
-                     data-bs-target="#showDeletePopUp">
+                  <a class="btn btn-icon btn-bg-light btn-active-color-primary btn-sm "
+                     data-bs-target="#showDeletePopUp"
+                     data-bs-toggle="modal" href="#"
+                     @click="getTripData(item)">
                         <span class="svg-icon svg-icon-3">
                           <inline-svg src="media/icons/duotune/general/gen027.svg"/>
                         </span>
@@ -204,13 +204,13 @@
 
                   <!-- trip delete modal -->
 
-                  <div class="modal fade" tabindex="-1" id="showDeletePopUp">
+                  <div id="showDeletePopUp" class="modal fade" tabindex="-1">
                     <div class="modal-dialog">
                       <div class="modal-content">
                         <div class="modal-header">
                           <!--begin::Close-->
-                          <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
-                               aria-label="Close">
+                          <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2"
+                               data-bs-dismiss="modal">
                             <span class="svg-icon svg-icon-2x"></span>
                           </div>
                           <!--end::Close-->
@@ -221,8 +221,8 @@
                         </div>
 
                         <div class="modal-footer">
-                          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
-                          <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                          <button class="btn btn-light" data-bs-dismiss="modal" type="button">Close</button>
+                          <button class="btn btn-danger" data-bs-dismiss="modal" type="button"
                                   @click="deleteTrip(currentTripRequest.id)">Delete trip
                           </button>
                         </div>
@@ -247,6 +247,7 @@
 
 </template>
 
+
 <script>
 import {defineComponent, onMounted} from "vue";
 import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
@@ -254,6 +255,8 @@ import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
+
+import {CountUp} from "@/assets/countUp";
 
 export default defineComponent({
   name: "getting-started",
@@ -269,23 +272,31 @@ export default defineComponent({
       currentTripRequest: {},
     }
   },
-  mounted() {
+  async mounted() {
     this.modal = new bootstrap.Modal(document.getElementById('kt_modal_1'));
     var that = this;
     useUserService.getUserData().then((data) => {
       that.isEmployer = data["type"] == "company";
       this.company_missing = data["company_details"] == null;
     });
-    useUserService.getAllEmployees().then((data) => {
+    await useUserService.getAllEmployees().then((data) => {
       that.tableData1 = data || [];
     });
-    useUserService.getAllRequests().then((data) => {
+    await useUserService.getAllRequests().then((data) => {
       that.tableData2 = data || [];
     });
     useUserService.getTrips().then((data) => {
       that.tripsData1 = data || [];
     });
     console.log(this.tripsData1);
+    const requestsCount = this.$refs.request;
+    const employeesCount = this.$refs.employee;
+    let demo1 = new CountUp(requestsCount, this.tableData1.length);
+    let demo2 = new CountUp(employeesCount, this.tableData2.length);
+    if (!demo1.error || !demo2.error) {
+      demo1.start();
+      demo2.start();
+    }
   },
   methods: {
     send_invite() {
