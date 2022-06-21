@@ -56,10 +56,76 @@
                 <!--end::Accordion-->
             </div>
             <div class="tab-pane fade" id="employer" role="tabpanel">
-                employer tab data
+               <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+                    <div
+                      class="accordion-item"
+                      v-for="(item, index) in employer_faq_data"
+                      :key="index"
+                    >
+                      <h2 class="accordion-header" :id="'header_' + index">
+                        <button
+                          class="accordion-button fs-4 fw-bold collapsed"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          :data-bs-target="'#body_' + index"
+                          aria-expanded="false"
+                          :aria-controls="'body_' + index"
+                        >
+                          {{ item.question }}
+                        </button>
+                      </h2>
+                      <div
+                        :id="'body_' + index"
+                        class="accordion-collapse collapse"
+                        :aria-labelledby="'header_' + index"
+                        data-bs-parent="#kt_accordion"
+                      >
+                        <div class="accordion-body">
+                          {{ item.answer }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Accordion-->
             </div>
             <div class="tab-pane fade" id="employee" role="tabpanel">
-                        employee tab data
+                      <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+                    <div
+                      class="accordion-item"
+                      v-for="(item, index) in employee_faq_data"
+                      :key="index"
+                    >
+                      <h2 class="accordion-header" :id="'header_' + index">
+                        <button
+                          class="accordion-button fs-4 fw-bold collapsed"
+                          type="button"
+                          data-bs-toggle="collapse"
+                          :data-bs-target="'#body_' + index"
+                          aria-expanded="false"
+                          :aria-controls="'body_' + index"
+                        >
+                          {{ item.question }}
+                        </button>
+                      </h2>
+                      <div
+                        :id="'body_' + index"
+                        class="accordion-collapse collapse"
+                        :aria-labelledby="'header_' + index"
+                        data-bs-parent="#kt_accordion"
+                      >
+                        <div class="accordion-body">
+                          {{ item.answer }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!--end::Accordion-->
 
             </div>
         </div>
@@ -104,7 +170,68 @@ export default defineComponent({
           question: "How quickly will you get back to us when we request assistance with a case?",
           answer: "One business day!"
         },
-      ]
+      ],
+        employer_faq_data:[
+        {
+          question: "How much do you charge for your services?",
+          answer: "Answer!"
+        },
+        {
+          question: "What is the benefit of working with Rhome?",
+          answer: "Answer!"
+        },
+        {
+          question: "What industries do you specialize in?",
+          answer: "Answer!"
+        },
+        {
+          question: "What type of workforce solutions do you offer for large-scale staffing needs?",
+          answer: "Answer!"
+        },
+        {
+          question: "Is my employer required to supply office equipment?",
+          answer: "Answer!"
+        },
+        {
+          question: "Do you take care of payroll and taxes for flexible employees?",
+          answer: "Answer!"
+        },
+        {
+          question: "Are candidates offered benefits with their employment?",
+          answer: "Answer!"
+        },
+        {
+          question: "Can I change my work schedule?",
+          answer: "Answer!"
+        },
+        {
+          question: "If I am unsatisfied with a candidate’s performance, what will you do?",
+          answer: "Answer!"
+        },
+      ],
+       employee_faq_data:[
+        {
+          question: "Where can I find guidance on contracts of employment?",
+          answer: "Answer!"
+        },
+        {
+          question: "Where can I find user guides for HR?",
+          answer: "Answer!"
+        },
+        {
+          question: "Where can I find Information and guidance on right to work requirements, immigration, certificates of sponsorship and student workers?",
+          answer: "Answer!"
+        },
+        {
+          question: "How will I report exception time (vacation, sick, and personal time)?.",
+          answer: "Answer!"
+        },
+        {
+          question: "How will I report overtime?",
+          answer: "Answer!"
+        },
+       
+      ],
     }
   },
   setup() {
