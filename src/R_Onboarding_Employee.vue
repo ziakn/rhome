@@ -259,7 +259,7 @@
                   type="text"
                   class="form-control form-control-solid"
                   name="role"
-                  placeholder="aqaaqaqaqaq"
+                  placeholder=""
                   value=""
                 />
                 <div class="fv-plugins-message-container">
