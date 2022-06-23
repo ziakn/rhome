@@ -253,7 +253,7 @@
                 </div> -->
               </div>
 
-              <div class="fv-row mb-10">
+              <!-- <div class="fv-row mb-10">
                 <label class="form-label">Company Role</label>
                 <Field
                   type="text"
@@ -267,6 +267,19 @@
                     <ErrorMessage name="role" />
                   </div>
                 </div>
+              </div> -->
+
+              <div class="fv-row mb-10">
+                <label class="form-label">Company Role</label>
+                <select
+                    class="form-control form-select form-control-solid"
+                    name="role"
+                    data-control="select2"
+                    data-placeholder="Select role..."
+                    id="roleselect"
+                >
+                  <option></option>
+                </select>
               </div>
 
               <div class="fv-row mb-10">
@@ -471,6 +484,7 @@ import { useRouter } from "vue-router";
 import Tagify from '@yaireo/tagify';
 import $ from 'jquery';
 import select2 from 'select2'
+// import roleselect from "roleselect"
 import { ErrorMessage, Field, Form } from "vee-validate";
 import * as yup from 'yup';
 import { PasswordMeterComponent } from "@/assets/ts/components";
@@ -495,7 +509,8 @@ export default defineComponent({
       residency: yup.string().required().label("Country of residency"),
       company: yup.string().required().label("Company"),
       // nationality:yup.string().required().label("Nationality"),
-      role: yup.string().required().label("Role in the company")
+      // role: yup.string().required().label("Role in the company"),
+      // role1: yup.string().required().label("Role in the company")
 
     })]
     const currentSchema = computed(() => {
@@ -518,6 +533,7 @@ export default defineComponent({
       prev_step,
       next_step,
       // disabled_input:false,
+      // roles: [],
       comment: "",
       userService: null,
       selectSignatoryRights: null,
@@ -548,9 +564,27 @@ export default defineComponent({
     this.router = useRouter();
   },
   mounted() {
-    if(this.company){
-      document.getElementById("company_input").readOnly = true;
-    }
+    //get list of roles from flask
+    console.log("role select")
+    // if(this.company){
+    //   document.getElementById("company_input").readOnly = true;
+    // }
+
+    this.userService.getRoles().then((data) => {
+      var el = document.querySelector("#roleselect");
+      
+      for (var i in data) {
+        var option = document.createElement("option");
+        option.text = data[i];
+        el.add(option);
+
+      }
+    });
+
+    $('#roleselect').select2();
+
+
+
     PasswordMeterComponent.bootstrap();
     // this.userService.getCompanies().then((data) => {
     //   console.log(data);
