@@ -149,7 +149,7 @@
                                 tabindex="0"
                                 data-bs-trigger="focus"
                                 title="More on the assessment"
-                                data-bs-content="This section verifies that the destination fulfills internal policy rules. In general, having multiple nationalities is an orange case. Having signatory rights, a leadership position or a sales role is always a red case that has to be assessed in-depth. Further, it is checked whether the country is allowed in case the company does not allow certain destinations."
+                                data-bs-content="In this section rhome checks, if the requested trip is in line with internal policy of you as an employer. In case you haven't entered any specific rules, these sections’ assessments will stay grey. If you want to enter specific general rules in retrospect please visit your company profile."
                               >
                                 More
                               </a>
@@ -195,7 +195,7 @@
                                 tabindex="0"
                                 data-bs-trigger="focus"
                                 title="More on the assessment"
-                                data-bs-content="This section verifies that the destination fulfills compliance rules. Firstly, not having the destination country in our database is a red case that requires manual review. Secondly, having client meetings and tasks in the destination countries is a potential issue."
+                                data-bs-content="In this section rhome checks, if the requested trip could potentially lead to a risk regarding corporate tax regulations. This includes a check for permanent establishment risk per country, per request and in a company-wide view. "
                               >
                                 More
                               </a>
@@ -206,7 +206,7 @@
                                 More
                               </button>-->
                           </span>
-                          <b>Compliance risks</b>
+                          <b>Corporate Tax & Permanent Establishment</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -217,7 +217,7 @@
                           <!--begin::Table body-->
                           <tbody>
                             <template
-                              v-for="(item, index) in this.table_compliance_risks"
+                              v-for="(item, index) in this.table_corporate_tax_pe"
                               :key="index"
                             >
                               <tr>
@@ -279,6 +279,167 @@
                         <!--end::Table-->
                       </div>
                       <!--end::Table container-->
+
+                      <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-content="In this section rhome checks whether the requested trip could potentially lead to a risk regarding Data Security."
+                              >
+                                More
+                              </a>
+                          </span>
+                          <b>Data Security</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_data_security"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+
+                      <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-content="In this section rhome checks whether the requested trip could potentially lead to a risk regarding Immigration Law.  "
+                              >
+                                More
+                              </a>
+                          </span>
+                          <b>Immigration Law</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_immigration_law"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+
+                      <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-content="In this section rhome checks whether the requested trip could potentially lead to a risk regarding Employment Law.  "
+                              >
+                                More
+                              </a>
+                          </span>
+                          <b>Employment Law</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_employment_law"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+
+                      <p style="position:relative" class="mt-6">
+                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
+                              <a class=""
+                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
+                                tabindex="0"
+                                data-bs-trigger="focus"
+                                title="More on the assessment"
+                                data-bs-content="In this section rhome checks, if the requested trip could potentially lead to a risk regarding your ISO 27-001 certification."
+                              >
+                                More
+                              </a>
+                          </span>
+                          <b>ISO 27-001</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_iso27001"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item.key }}</td>
+                                <td class="justify-end">
+                                  <Ampel :verdict="item.value" />
+                                </td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+
                     </div>
 
                     <div class="d-flex flex-column flex-row-fluid">
@@ -564,10 +725,22 @@ export default defineComponent({
       table_internal_policy: [
         { "key": "-", "value": "-" }
       ],
-      table_compliance_risks: [
+      table_corporate_tax_pe: [
         { "key": "-", "value": "-" }
       ],
       table_social_security: [
+        { "key": "-", "value": "-" }
+      ],
+      table_data_security: [
+        { "key": "-", "value": "-" }
+      ],
+      table_immigration_law: [
+        { "key": "-", "value": "-" }
+      ],
+      table_employment_law: [
+        { "key": "-", "value": "-" }
+      ],
+      table_iso27001: [
         { "key": "-", "value": "-" }
       ],
       header: [
@@ -645,29 +818,54 @@ export default defineComponent({
         this.table_internal_policy.length = 0;
         this.table_internal_policy.push.apply(this.table_internal_policy, [
           { "key": this.risks['3.2']["reason"] || "Nationality/citizenship bears no risk.", "value": this.risks['3.2']["type"] },
-          { "key": this.risks['3.4']["reason"] || "Employee has no signatory rights.", "value": this.risks['3.4']["type"] },
-          { "key": this.risks['3.5']["reason"] || "Employee has no leadership role.", "value": this.risks['3.5']["type"] },
-          { "key": this.risks['3.6']["reason"] || "Employee has no sales role.", "value": this.risks['3.6']["type"] },
-          { "key": this.risks['4.1']["reason"] || "Trip duration does not exceed treshold.", "value": this.risks['4.1']["type"] },
-          { "key": this.risks['4.2.1']["reason"] || "Destination country is allowed.", "value": this.risks['4.2.1']["type"] },
-          { "key": "Coming home span is sufficient.", "value": "UNKNOWN" },
+          { "key": this.risks['4.1']["reason"] || "Number of days requested in line with company policy.", "value": this.risks['4.1']["type"] },
+          { "key": this.risks['4.2.1']["reason"] || "No No-Go country requested according to company policy", "value": this.risks['4.2.1']["type"] },
+          { "key": this.risks['4.2.2']["reason"] || "Timezone in line with company policy.", "value": this.risks['4.2.2']["type"] },
+          { "key": "Return-to office time in line with company policy", "value": "UNKNOWN" },
+          { "key": "According to employee, the trip request was first checked with line manager", "value": "UNKNOWN" },
         ]);
 
-        this.table_compliance_risks.length = 0;
-        this.table_compliance_risks.push.apply(this.table_compliance_risks, [
-          { "key": this.risks['4.2']["reason"] || "The destination country is in the EU/in our database.", "value": this.risks['4.2']["type"] },
+        this.table_corporate_tax_pe.length = 0;
+        this.table_corporate_tax_pe.push.apply(this.table_corporate_tax_pe, [
+          { "key": this.risks['3.4']["reason"] || "Employee has no signatory rights (according to employee).", "value": this.risks['3.4']["type"] },
+          { "key": this.risks['3.5']["reason"] || "Employee has no leadership role.", "value": this.risks['3.5']["type"] },
+          { "key": this.risks['3.6']["reason"] || "Employee has no sales role.", "value": this.risks['3.6']["type"] },
           { "key": this.risks['4.3']["reason"] || "There are no client meetings in the destination country.", "value": this.risks['4.3']["type"] },
-          { "key": this.risks['4.4']["reason"] || "The main place of tasks stays in the country the company is in.", "value": this.risks['4.4']["type"] },
-          { "key": this.risks['5.0']["reason"] ||"GDPR needs to be considered.", "value": this.risks['5.0']["type"] },
+
+          { "key": this.risks['4.1.1']["reason"] || "Overall days spent in this country doesn’t exceed critical threshold.", "value": this.risks['4.1.1']["type"] },
+          { "key": this.risks['4.4']["reason"] || "The place of task stays within residence country.", "value": this.risks['4.4']["type"] },
+          { "key": this.risks['4.5']["reason"] || "This is not a cross-border commute.", "value": this.risks['4.5']["type"] },
+          { "key": "The overall number of employees travelling to the destination country does not exceed critical threshold of 5% of total workforce.", "value": "UNKNOWN" },
+          { "key": "Employee does not hold a critical role.", "value": "UNKNOWN" },
+
+          // { "key": this.risks['4.2']["reason"] || "The destination country is in the EU/in our database.", "value": this.risks['4.2']["type"] },
         ]);
 
         this.table_social_security.length = 0;
         this.table_social_security.push.apply(this.table_social_security, [
-          { "key": this.risks['4.5']["reason"] || "No cross-border commute.", "value": this.risks['4.5']["type"] },
           { "key": this.risks['4.6']["reason"] || "Previous visits to destination country in last 12 months do not exceed threshold.", "value": this.risks['4.6']["type"] },
           { "key": this.risks['4.7']["reason"] || "Previous visits to other countries in the last 12 months do not exceed threshold.", "value": this.risks['4.7']["type"] },
-          { "key": "Number of employees does not exceed 5% of the total workforce in the destination country.", "value": "UNKNOWN" },
-          { "key": "Citizenship is not critical for a Visa application.", "value": "UNKNOWN" },
+          // { "key": "Citizenship is not critical for a Visa application.", "value": "UNKNOWN" },
+        ]);
+
+        this.table_data_security.length = 0;
+        this.table_data_security.push.apply(this.table_data_security, [
+          { "key": this.risks['5.0']["reason"] ||"The destination country is in the EU and therefore GDPR regulations are valid.", "value": this.risks['5.0']["type"] },
+        ]);
+
+        this.table_immigration_law.length = 0;
+        this.table_immigration_law.push.apply(this.table_immigration_law, [
+          { "key": "There is no special visa required for this trip.", "value": "UNKNOWN" },
+        ]);
+
+        this.table_employment_law.length = 0;
+        this.table_employment_law.push.apply(this.table_employment_law, [
+          { "key": "There are no specific tasks due in regards to employment law in the destination country.", "value": "UNKNOWN" },
+        ]);
+
+        this.table_iso27001.length = 0;
+        this.table_iso27001.push.apply(this.table_iso27001, [
+          { "key": this.risks['6.0']["reason"] || "You do not have a ISO 27-001 certification and thus there is no risk.", "value": this.risks['6.0']["type"] },
         ]);
 
         var items = [
