@@ -7,6 +7,7 @@ const IP = "https://dashboard.rhome.world/api/";
 
 let cors = "cors";
 
+import { parseClassNames } from "@fullcalendar/core";
 import { VueCookieNext } from "vue-cookie-next";
 
 var isAuthenticated_ = false;
@@ -38,8 +39,11 @@ class UserService {
     }).then((res) => res.json());
   }
 
-  getRoles() {
-    return fetch(IP + "/roles", {
+  getRoles(user_input) {
+    return fetch(IP + "/roles" + "?" + new URLSearchParams({
+      user_input: user_input,
+  }), {
+    // return fetch(IP + "/roles", {
       mode: cors,
       credentials: "include",
     }).then((res) => res.json());
