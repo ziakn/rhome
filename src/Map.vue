@@ -15,7 +15,7 @@ export default defineComponent({
   props: {
     arrowsBetweenCountries: {
       type: Boolean,
-      default: true
+      default: false
     },
     strokeWidth: {
       type: String,
@@ -39,7 +39,9 @@ export default defineComponent({
       const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
-      d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(function (loadData) {
+      d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(function (loadData) {
+        console.log(topojson.feature(loadData, loadData.objects.countries))
+        console.log("countries",countries)
         let topo = topojson.feature(loadData, loadData.objects.countries); // eslint-disable-line
         var marker_coords = [];
         var company_coords = null;
@@ -50,6 +52,7 @@ export default defineComponent({
           .attr('class', 'country')
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
+            console.log("d",d.properties.name)
             for (var country of countries) {
               if (d.properties["name"] == country) {
                 var xsum = 0;
@@ -63,9 +66,13 @@ export default defineComponent({
                     return a[0].length - b[0].length;
                   });
                   coords = d.geometry.coordinates.pop()[0];
-                  if (country == "United States") {
+                  if (country == "United States" || country == "United States of America") {
                     coords = d.geometry.coordinates.pop()[0];
                   }
+                  if (country == "Antarctica") {
+                    coords = d.geometry.coordinates.pop()[0];
+                 }
+
                 }
                 for (var tuple_idx in coords) {
                   var tuple = coords[tuple_idx];
@@ -76,7 +83,11 @@ export default defineComponent({
                 var x = projection([xsum / n, ysum / n])[0]; // eslint-disable-line
                 var y = projection([xsum / n, ysum / n])[1] - 1; // eslint-disable-line
                 // @ts-expect-error "stop it."
+                if (country == "Antarctica") {
+                  marker_coords.push(projection([60.242914,-70.970447])); // eslint-disable-line
+                } else{
                 marker_coords.push([x, y]); // eslint-disable-line
+                }
                 if (country == company_country) {
                   company_coords = [x, y];
                   // return "#50CD89";
@@ -97,10 +108,10 @@ export default defineComponent({
           var x = coord[0];
           var y = coord[1];
           const img = svg.append('svg:image')
-            .attr('x', x - 5)
-            .attr('y', y - 9.5)
-            .attr('width', 10)
-            .attr('height', 10)
+            .attr('x', x - 4)
+            .attr('y', y - 7.5)
+            .attr('width', 8)
+            .attr('height', 8)
             .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
           imgs.push(img);
         }
@@ -147,12 +158,13 @@ export default defineComponent({
               .style('stroke', '#e84144')
               .style('fill', 'none')
               .style('stroke-width',  '0.3')
+              .style('stroke-dasharray', '1,1')
               .attr('d', function(datum) {
                 var originXY = marker_coords[midx];
                 var destXY = company_coords;
                 // originXY[1] -= 10;
                 // destXY[1] -= 10;
-                console.log(originXY, destXY);
+                // console.log(originXY, destXY);
                 var midXY = [ (originXY[0] + destXY[0]) / 2, (originXY[1] + destXY[1]) / 2];
                 var sharpness = 0.2;
                 return "M" + originXY[0] + ',' + originXY[1] + "S" + (midXY[0] + (50 * sharpness))
@@ -168,7 +180,7 @@ export default defineComponent({
           imgs.forEach((img) => { img.attr("transform", transform) });
         }));
 
-        svg.call(zoom.transform, d3.zoomIdentity.scale(1.2).translate(0, 50));
+        svg.call(zoom.transform, d3.zoomIdentity.scale(1.1).translate(0, 50));
 
       });
     }
