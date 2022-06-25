@@ -19,11 +19,15 @@ export default defineComponent({
     },
     strokeWidth: {
       type: String,
-      default: '0.2'
+      default: '0.3'
     },
-    stroke: {
+    strokeColor: {
       type: String,
-      default: '#009EF7'
+      default: '#e84144'//#009EF7
+    },
+    StrokeDash: {
+      type: String,
+      default: '1,1'
     },
   },
   components: {},
@@ -42,12 +46,14 @@ export default defineComponent({
       d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(function (loadData) {
         let topo = topojson.feature(loadData, loadData.objects.countries); // eslint-disable-line
         var marker_coords = [];
+        let companyIndex = null; // get company index from country array
         var company_coords = null;
         const g = svg.append("g")
           .selectAll("path")
           .data(topo.features)
           .join("path")
           .attr('class', 'country')
+          .attr('id', d => d.id)
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
             for (var country of countries) {
@@ -83,10 +89,12 @@ export default defineComponent({
                 if (country == "Antarctica") {
                   marker_coords.push(projection([60.242914,-70.970447])); // eslint-disable-line
                 } else{
-                marker_coords.push([x, y]); // eslint-disable-line
+                  marker_coords.push([x, y]); // eslint-disable-line
                 }
                 if (country == company_country) {
                   company_coords = [x, y];
+                  // set company index using marker_coords length
+                  companyIndex = marker_coords.length;
                   // return "#50CD89";
                   return "#50CD89";
                 }
@@ -104,12 +112,20 @@ export default defineComponent({
           var coord = marker_coords[idx];
           var x = coord[0];
           var y = coord[1];
+          let markerWidth = 8;
+          let markerHeight= 8;
+
+          if ((companyIndex - 1) == idx) {
+              markerWidth = 14;
+              markerHeight= 14;
+          }
           const img = svg.append('svg:image')
-            .attr('x', x - 4)
-            .attr('y', y - 7.5)
-            .attr('width', 8)
-            .attr('height', 8)
+            .attr('x', x - (markerWidth / 2))
+            .attr('y', y - (markerHeight - 0.5))
+            .attr('width', markerWidth)
+            .attr('height', markerHeight)
             .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
+          
           imgs.push(img);
         }
 
@@ -131,10 +147,10 @@ export default defineComponent({
             .append('svg:path')
             .attr('class', 'datamaps-arc')
             .style('stroke-linecap', 'round')
-            .style('stroke', '#e84144')
+            .style('stroke', that.strokeColor)
             .style('fill', 'none')
-            .style('stroke-width', '0.3')
-            .style('stroke-dasharray', '1,1')
+            .style('stroke-width', that.strokeWidth)
+            .style('stroke-dasharray', that.StrokeDash)
             .attr('d', function(datum) {
               var originXY = marker_coords[1];
               var destXY = marker_coords[0];
@@ -143,7 +159,7 @@ export default defineComponent({
               return "M" + originXY[0] + ',' + originXY[1] + "S" + (midXY[0] + (50 * sharpness))
                     + "," + (midXY[1] - (75 * sharpness)) + "," + destXY[0] + "," + destXY[1];
             })
-            .attr("marker-end", "url(#arrowhead)");
+            // .attr("marker-end", "url(#arrowhead)");
           imgs.push(img_);
         } else if (company_coords !== null) {
           for (var midx in marker_coords) {
@@ -152,10 +168,10 @@ export default defineComponent({
               .append('svg:path')
               .attr('class', 'datamaps-arc')
               .style('stroke-linecap', 'round')
-              .style('stroke', '#e84144')
+              .style('stroke', that.strokeColor)
               .style('fill', 'none')
-              .style('stroke-width',  '0.3')
-              .style('stroke-dasharray', '1,1')
+              .style('stroke-width',  that.strokeWidth)
+              .style('stroke-dasharray', that.StrokeDash)
               .attr('d', function(datum) {
                 var originXY = marker_coords[midx];
                 var destXY = company_coords;
@@ -170,8 +186,9 @@ export default defineComponent({
             imgs.push(img);
           }
         }
-
+        
         var zoom = d3.zoom();
+        zoom.scaleExtent([1, 4])// limit zoom level
         svg.call(zoom.on("zoom", function ({ transform }) {
           g.attr("transform", transform);
           imgs.forEach((img) => { img.attr("transform", transform) });
