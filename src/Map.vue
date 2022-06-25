@@ -40,8 +40,6 @@ export default defineComponent({
 
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
       d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(function (loadData) {
-        console.log(topojson.feature(loadData, loadData.objects.countries))
-        console.log("countries",countries)
         let topo = topojson.feature(loadData, loadData.objects.countries); // eslint-disable-line
         var marker_coords = [];
         var company_coords = null;
@@ -52,7 +50,6 @@ export default defineComponent({
           .attr('class', 'country')
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
-            console.log("d",d.properties.name)
             for (var country of countries) {
               if (d.properties["name"] == country) {
                 var xsum = 0;
