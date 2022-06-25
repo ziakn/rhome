@@ -174,63 +174,42 @@ export default defineComponent({
         employer_faq_data:[
         {
           question: "How much do you charge for your services?",
-          answer: "Answer!"
+          answer: "The current pricing is a flat yearly fee for your whole company (incl. all employees you currently employ). The packages are as follows: 5.000 EUR / year if you have less than 100 employees; 7.000 EUR / year if you have between 100 and 5000 employees; 15.000 EUR / year if you have between 5000 and 20000 employees; finally, 25.000 EUR / year for large corporations."
         },
         {
           question: "What is the benefit of working with Rhome?",
-          answer: "Answer!"
+          answer: "It's simple: You never have to worry about compliance anymore - we take you by your hand and show you how to safely enable remote work for your employees. On the other side, we also take your employees by their hand and help them plan their trip and remote work."
         },
         {
           question: "What industries do you specialize in?",
-          answer: "Answer!"
+          answer: "We support every industry."
         },
-        {
-          question: "What type of workforce solutions do you offer for large-scale staffing needs?",
-          answer: "Answer!"
-        },
-        {
-          question: "Is my employer required to supply office equipment?",
-          answer: "Answer!"
-        },
+        // {
+        //   question: "What type of workforce solutions do you offer for large-scale staffing needs?",
+        //   answer: "Answer!"
+        // },
         {
           question: "Do you take care of payroll and taxes for flexible employees?",
-          answer: "Answer!"
+          answer: "Not yet - planned for Q1 of 2023."
         },
         {
-          question: "Are candidates offered benefits with their employment?",
-          answer: "Answer!"
-        },
-        {
-          question: "Can I change my work schedule?",
-          answer: "Answer!"
-        },
-        {
-          question: "If I am unsatisfied with a candidate’s performance, what will you do?",
-          answer: "Answer!"
+          question: "Are employees offered benefits/perks with their employment?",
+          answer: "We are working on adding a special perks program by the end of 2022."
         },
       ],
        employee_faq_data:[
         {
-          question: "Where can I find guidance on contracts of employment?",
-          answer: "Answer!"
+          question: "Where can I find guidance on paperwork my employer requires for my remote work trip?",
+          answer: "We take you by your hand and show you your exact tasks to enable your remote work trip. "
         },
+        // {
+        //   question: "Where can I find user guides for HR?",
+        //   answer: "Answer!"
+        // },
         {
-          question: "Where can I find user guides for HR?",
-          answer: "Answer!"
+          question: "How will I report exception time (vacation, sick, and personal time) relevant for remote work?",
+          answer: "We will ask you in case that is needed!"
         },
-        {
-          question: "Where can I find Information and guidance on right to work requirements, immigration, certificates of sponsorship and student workers?",
-          answer: "Answer!"
-        },
-        {
-          question: "How will I report exception time (vacation, sick, and personal time)?.",
-          answer: "Answer!"
-        },
-        {
-          question: "How will I report overtime?",
-          answer: "Answer!"
-        },
-       
       ],
     }
   },
