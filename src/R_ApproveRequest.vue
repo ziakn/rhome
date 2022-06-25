@@ -817,7 +817,6 @@ export default defineComponent({
 
         this.table_internal_policy.length = 0;
         this.table_internal_policy.push.apply(this.table_internal_policy, [
-          { "key": this.risks['3.2']["reason"] || "Nationality/citizenship bears no risk.", "value": this.risks['3.2']["type"] },
           { "key": this.risks['4.1']["reason"] || "Number of days requested in line with company policy.", "value": this.risks['4.1']["type"] },
           { "key": this.risks['4.2.1']["reason"] || "No No-Go country requested according to company policy", "value": this.risks['4.2.1']["type"] },
           { "key": this.risks['4.2.2']["reason"] || "Timezone in line with company policy.", "value": this.risks['4.2.2']["type"] },
@@ -855,6 +854,7 @@ export default defineComponent({
 
         this.table_immigration_law.length = 0;
         this.table_immigration_law.push.apply(this.table_immigration_law, [
+          { "key": this.risks['3.2']["reason"] || "Employee does not have multiple citizenships.", "value": this.risks['3.2']["type"] },
           { "key": "There is no special visa required for this trip.", "value": "UNKNOWN" },
         ]);
 
