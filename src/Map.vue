@@ -171,19 +171,6 @@ export default defineComponent({
           }
         }
 
-        for (var idx in marker_coords) {
-          var coord = marker_coords[idx];
-          var x = coord[0];
-          var y = coord[1];
-          const img = svg.append('svg:image')
-            .attr('x', x - 4)
-            .attr('y', y - 7.5)
-            .attr('width', 8)
-            .attr('height', 8)
-            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
-          imgs.push(img);
-        }
-
         var zoom = d3.zoom();
         svg.call(zoom.on("zoom", function ({ transform }) {
           g.attr("transform", transform);
