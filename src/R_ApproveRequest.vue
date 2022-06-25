@@ -98,14 +98,24 @@
                     </div>
                   </div>
                   <div class="d-flex flex-column w-450px">
-                    <p>The employee is traveling from {{ residency }} to {{ this.destination_country }}.</p>
+                    <p>The employee is traveling from
+                        <span class="d-inline-block position-relative">
+                            <span class="d-inline-block">{{ residency }}</span>
+                            <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
+                        </span>
+                        to
+                        <span class="d-inline-block position-relative">
+                            <span class="d-inline-block">{{ this.destination_country }}</span>
+                            <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
+                        </span>
+                    .</p>
                     <p>
                       <b>Destination</b>: {{ this.destination_region }},
                       {{ this.destination_country }} from {{ this.start_date }} to
                       {{ this.end_date }}.
                     </p>
                     <p><b>Amount of days</b>: {{ this.diffDays }}</p>
-                    <p><b>Time difference to HQ</b>: {{ this.tz_diff }}</p>
+                    <p><b>Time difference to HQ</b>: {{ this.tz_diff }} hours</p>
                     <p><b>EU</b>: {{ this.is_eu }}</p>
 
                     <div id="kt_docs_vistimeline_basic"></div>
