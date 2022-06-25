@@ -10,6 +10,7 @@
           </span>
           <div ref="request" :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
             <!--            {{ tableData2.length }}-->
+            0
           </div>
           <div :class="`text-inverse-success`" class="fw-bold fs-7">
             Requests
@@ -28,6 +29,7 @@
           </span>
           <div ref="employee" :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
             <!--            {{ tableData1.length }}-->
+            0
           </div>
           <div :class="`text-inverse-primary`" class="fw-bold fs-7">
             Employees
@@ -291,11 +293,11 @@ export default defineComponent({
     console.log(this.tripsData1);
     const requestsCount = this.$refs.request;
     const employeesCount = this.$refs.employee;
-    let demo1 = new CountUp(requestsCount, this.tableData1.length);
-    let demo2 = new CountUp(employeesCount, this.tableData2.length);
-    if (!demo1.error || !demo2.error) {
-      demo1.start();
-      demo2.start();
+    let countup1 = new CountUp(requestsCount, this.tableData2.length);
+    let countup2 = new CountUp(employeesCount, this.tableData1.length);
+    if (!countup1.error || !countup2.error) {
+      countup1.start();
+      countup2.start();
     }
   },
   methods: {

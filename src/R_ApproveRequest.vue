@@ -110,6 +110,35 @@
 
                     <div id="kt_docs_vistimeline_basic"></div>
                     <br /><br />
+
+                    <div v-if="this.table_infos.length > 0" class="px-0">
+                      <p style="position:relative" class="mt-4 mb-1">
+                        <b>Further points to consider</b>
+                      </p>
+                      <!--begin::Table container-->
+                      <div class="table-responsive">
+                        <!--begin::Table-->
+                        <table
+                          class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
+                        >
+                          <!--begin::Table body-->
+                          <tbody>
+                            <template
+                              v-for="(item, index) in this.table_infos"
+                              :key="index"
+                            >
+                              <tr>
+                                <td>{{ item }}</td>
+                              </tr>
+                            </template>
+                          </tbody>
+                          <!--end::Table body-->
+                        </table>
+                        <!--end::Table-->
+                      </div>
+                      <!--end::Table container-->
+                    </div>
+
                   </div>
                 </div>
 
@@ -153,12 +182,6 @@
                               >
                                 More
                               </a>
-                              <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
-                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
-                                data-bs-content="CONTENT"
-                              >
-                                More
-                              </button>-->
                           </span>
                           <b>Internal policy</b>
                       </p>
@@ -199,12 +222,6 @@
                               >
                                 More
                               </a>
-                              <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
-                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
-                                data-bs-content="CONTENT"
-                              >
-                                More
-                              </button>-->
                           </span>
                           <b>Corporate Tax & Permanent Establishment</b>
                       </p>
@@ -245,12 +262,6 @@
                               >
                                 More
                               </a>
-                              <!--<button class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm"
-                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right" title="Popover on right"
-                                data-bs-content="CONTENT"
-                              >
-                                More
-                              </button>-->
                           </span>
                           <b>Social security</b>
                       </p>
@@ -443,47 +454,6 @@
                     </div>
 
                     <div class="d-flex flex-column flex-row-fluid">
-                      <div v-if="this.table_infos.length > 0" class="px-8">
-                        <p style="position:relative" class="mt-6">
-                          <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
-                              <a class=""
-                                data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
-                                tabindex="0"
-                                data-bs-trigger="focus"
-                                title="Supporting information"
-                                data-bs-content="This section lists a set of further points to consider when taking this trip."
-                              >
-                                More
-                              </a>
-                          </span>
-                          <b>Further points to consider</b>
-                        </p>
-                        <!--begin::Table container-->
-                        <div class="table-responsive">
-                          <!--begin::Table-->
-                          <table
-                            class="table table-row-bordered table-row-gray-100 align-middle gs-0 gy-3"
-                          >
-                            <!--begin::Table body-->
-                            <tbody>
-                              <template
-                                v-for="(item, index) in this.table_infos"
-                                :key="index"
-                              >
-                                <tr>
-                                  <td>{{ item }}</td>
-                                </tr>
-                              </template>
-                            </tbody>
-                            <!--end::Table body-->
-                          </table>
-                          <!--end::Table-->
-                        </div>
-                        <!--end::Table container-->
-                      </div>
-
-
-
                       <!-- start of trip modal -->
                       <div class="modal fade" tabindex="-1" id="cstatuspopup">
                         <div class="modal-dialog">
