@@ -479,13 +479,13 @@
         <div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-primary"
                style="display:inline-flex;float:right;">
-<!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
+            <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-primary"></div>
             <span class="px-2">Destination of trip</span>
           </div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success"
                style="display:inline-flex;float:right;">
-<!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
+            <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-success"></div>
             <span class="px-2">Origin country of company</span>
           </div>

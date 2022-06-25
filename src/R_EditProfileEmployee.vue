@@ -60,16 +60,18 @@
               />
             </div>
 
-            <div class="fv-row mb-10">
-              <label class="form-label">Company Role</label>
-              <input
-                type="text"
-                class="form-control form-control-solid"
-                name="role"
-                placeholder=""
-                :value="profile_data.role"
-              />
-            </div>
+              <div class="fv-row mb-10">
+                <label class="form-label">Company Role</label>
+                    <select
+                    class="form-control form-select form-control-solid"
+                    name="role"
+                    data-control="select2"
+                    data-placeholder="Select role..."
+                    id="roleselect"
+                    >
+                    <option></option>
+                </select>
+              </div>
 
             <div class="fv-row mb-10">
               <label class="form-label"
@@ -180,7 +182,7 @@ import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
 import Tagify from "@yaireo/tagify";
 import $ from "jquery";
-// import select2 from "select2";
+import select2 from "select2";
 // import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 
 export default defineComponent({
@@ -238,6 +240,30 @@ export default defineComponent({
       setCurrentPageBreadcrumbs(data["name"], ["Employee"]);
     });
     console.log(this.profile_data);
+    
+    const userService = this.userService
+
+     $('#roleselect').select2({
+  ajax: {
+    delay: 250,
+    transport: function (params, success, failure) {
+      // this.userService.getRoles().then(data)
+      console.log(params.data.term)
+      userService.getRoles(params.data.term)
+    // .then(result => result.toString())
+    .then(result => result.map(item => ({id:item, text:item})))
+    .then(data => ({results : data}))
+    .then(result=> {
+      console.log(result)
+      success(result)
+      })
+    .catch(failure)
+    },
+    },
+    minimumInputLength: 1,
+    tags: true,
+    
+})
     // var selected=0
     // this.userService.getCompanies().then((data) => {
     //   console.log(data);

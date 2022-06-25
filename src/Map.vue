@@ -119,10 +119,10 @@ export default defineComponent({
         if (that.arrowsBetweenCountries) {
           /* svg.append("defs").append("marker")
             .attr("id", "arrowhead")
-            .attr("refX", 8)
-            .attr("refY", 4)
-            .attr("markerWidth", 8)
-            .attr("markerHeight", 8)
+            .attr("refX", 6)
+            .attr("refY", 3)
+            .attr("markerWidth", 6)
+            .attr("markerHeight", 6)
             .attr("orient", "auto")
             .style('stroke', '#e84144')
             .style('fill', '#e84144')
@@ -172,6 +172,19 @@ export default defineComponent({
               });
             imgs.push(img);
           }
+        }
+
+        for (var idx in marker_coords) {
+          var coord = marker_coords[idx];
+          var x = coord[0];
+          var y = coord[1];
+          const img = svg.append('svg:image')
+            .attr('x', x - 4)
+            .attr('y', y - 7.5)
+            .attr('width', 8)
+            .attr('height', 8)
+            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
+          imgs.push(img);
         }
 
         var zoom = d3.zoom();
