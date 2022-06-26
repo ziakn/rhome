@@ -96,3 +96,19 @@ $mode: default;
     top: 100px;
     right: 100px;
 }
+
+.datamaps-arc {
+  animation: marching-ants 4s linear 0s infinite;
+}
+
+.country {
+  transition: fill .1s ease-in-out;
+  &:hover {
+    fill: #DFF6FF;
+  }
+}
+
+@keyframes marching-ants {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 12; }
+}

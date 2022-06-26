@@ -8,6 +8,7 @@
 import { defineComponent } from "vue";
 import useUserService from "@/r_services/RService.js";
 import * as d3 from "d3";
+import * as topojson from "topojson-client"
 
 export default defineComponent({
   name: "map",
@@ -18,11 +19,15 @@ export default defineComponent({
     },
     strokeWidth: {
       type: String,
-      default: '0.2'
+      default: '0.3'
     },
-    stroke: {
+    strokeColor: {
       type: String,
-      default: '#009EF7'
+      default: '#e84144'//#009EF7
+    },
+    StrokeDash: {
+      type: String,
+      default: '1,1'
     },
   },
   components: {},
@@ -38,14 +43,17 @@ export default defineComponent({
       const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
-      d3.json("https://gist.githubusercontent.com/instance01/f6e0f325cdd230b615054e60d8fb8fcd/raw/493e71c0a621ba710d38f880cb5b4b8b6094183d/worldgeo.json").then(function (loadData) {
-        let topo = loadData; // eslint-disable-line
+      d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then(function (loadData) {
+        let topo = topojson.feature(loadData, loadData.objects.countries); // eslint-disable-line
         var marker_coords = [];
+        let companyIndex = null; // get company index from country array
         var company_coords = null;
         const g = svg.append("g")
           .selectAll("path")
           .data(topo.features)
           .join("path")
+          .attr('class', 'country')
+          .attr('id', d => d.id)
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
             for (var country of countries) {
@@ -61,9 +69,13 @@ export default defineComponent({
                     return a[0].length - b[0].length;
                   });
                   coords = d.geometry.coordinates.pop()[0];
-                  if (country == "United States") {
+                  if (country == "United States" || country == "United States of America") {
                     coords = d.geometry.coordinates.pop()[0];
                   }
+                  if (country == "Antarctica") {
+                    coords = d.geometry.coordinates.pop()[0];
+                 }
+
                 }
                 for (var tuple_idx in coords) {
                   var tuple = coords[tuple_idx];
@@ -74,43 +86,71 @@ export default defineComponent({
                 var x = projection([xsum / n, ysum / n])[0]; // eslint-disable-line
                 var y = projection([xsum / n, ysum / n])[1] - 1; // eslint-disable-line
                 // @ts-expect-error "stop it."
-                marker_coords.push([x, y]); // eslint-disable-line
+                if (country == "Antarctica") {
+                  marker_coords.push(projection([60.242914,-70.970447])); // eslint-disable-line
+                } else{
+                  marker_coords.push([x, y]); // eslint-disable-line
+                }
                 if (country == company_country) {
                   company_coords = [x, y];
+                  // set company index using marker_coords length
+                  companyIndex = marker_coords.length;
                   // return "#50CD89";
                   return "#50CD89";
                 }
                 // return "#2378ae";
-                return "#009EF7";
+                return "#005a8f";
               }
             }
-            return "#eef1fc";
+            return "#DAEAF1";
           })
           .attr('stroke', '#2378ae')
           .attr('stroke-width', '0.1');
 
         var imgs = [];
+        for (var idx in marker_coords) {
+          var coord = marker_coords[idx];
+          var x = coord[0];
+          var y = coord[1];
+          let markerWidth = 8;
+          let markerHeight= 8;
+
+          if ((companyIndex - 1) == idx) {
+              markerWidth = 14;
+              markerHeight= 14;
+          }
+          const img = svg.append('svg:image')
+            .attr('x', x - (markerWidth / 2))
+            .attr('y', y - (markerHeight - 0.5))
+            .attr('width', markerWidth)
+            .attr('height', markerHeight)
+            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
+          
+          imgs.push(img);
+        }
 
         if (that.arrowsBetweenCountries) {
-          svg.append("defs").append("marker")
+          /* svg.append("defs").append("marker")
             .attr("id", "arrowhead")
             .attr("refX", 6)
             .attr("refY", 3)
             .attr("markerWidth", 6)
             .attr("markerHeight", 6)
             .attr("orient", "auto")
-            .style('stroke', that.stroke)
+            .style('stroke', '#e84144')
+            .style('fill', '#e84144')
             .append("path")
-                .attr("d", "M 0 0 V 6 L 6 3 Z");
+                .attr("d", "M 0 0 V 8 L 8 4 Z"); */
 
           var img_ = svg.selectAll("line").data(marker_coords)
             .enter()
             .append('svg:path')
             .attr('class', 'datamaps-arc')
             .style('stroke-linecap', 'round')
-            .style('stroke', that.stroke)
+            .style('stroke', that.strokeColor)
             .style('fill', 'none')
             .style('stroke-width', that.strokeWidth)
+            .style('stroke-dasharray', that.StrokeDash)
             .attr('d', function(datum) {
               var originXY = marker_coords[1];
               var destXY = marker_coords[0];
@@ -119,7 +159,7 @@ export default defineComponent({
               return "M" + originXY[0] + ',' + originXY[1] + "S" + (midXY[0] + (50 * sharpness))
                     + "," + (midXY[1] - (75 * sharpness)) + "," + destXY[0] + "," + destXY[1];
             })
-            .attr("marker-end", "url(#arrowhead)");
+            // .attr("marker-end", "url(#arrowhead)");
           imgs.push(img_);
         } else if (company_coords !== null) {
           for (var midx in marker_coords) {
@@ -128,15 +168,16 @@ export default defineComponent({
               .append('svg:path')
               .attr('class', 'datamaps-arc')
               .style('stroke-linecap', 'round')
-              .style('stroke', that.stroke)
+              .style('stroke', that.strokeColor)
               .style('fill', 'none')
               .style('stroke-width',  that.strokeWidth)
+              .style('stroke-dasharray', that.StrokeDash)
               .attr('d', function(datum) {
                 var originXY = marker_coords[midx];
                 var destXY = company_coords;
                 // originXY[1] -= 10;
                 // destXY[1] -= 10;
-                console.log(originXY, destXY);
+                // console.log(originXY, destXY);
                 var midXY = [ (originXY[0] + destXY[0]) / 2, (originXY[1] + destXY[1]) / 2];
                 var sharpness = 0.2;
                 return "M" + originXY[0] + ',' + originXY[1] + "S" + (midXY[0] + (50 * sharpness))
@@ -145,27 +186,15 @@ export default defineComponent({
             imgs.push(img);
           }
         }
-
-        for (var idx in marker_coords) {
-          var coord = marker_coords[idx];
-          var x = coord[0];
-          var y = coord[1];
-          const img = svg.append('svg:image')
-            .attr('x', x - 5)
-            .attr('y', y - 10)
-            .attr('width', 10)
-            .attr('height', 10)
-            .attr("xlink:href", "/rhome_Logo_Pin_Verlauf.png")
-          imgs.push(img);
-        }
-
+        
         var zoom = d3.zoom();
+        zoom.scaleExtent([1, 4])// limit zoom level
         svg.call(zoom.on("zoom", function ({ transform }) {
           g.attr("transform", transform);
           imgs.forEach((img) => { img.attr("transform", transform) });
         }));
 
-        svg.call(zoom.transform, d3.zoomIdentity.scale(1.2).translate(0, 50));
+        svg.call(zoom.transform, d3.zoomIdentity.scale(1.1).translate(0, 50));
 
       });
     }
