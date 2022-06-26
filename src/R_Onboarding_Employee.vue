@@ -235,6 +235,23 @@
                 </div>
               </div>
 
+<!-- TEST I18N -->
+              <!-- <div class="fv-row mb-10">
+                <label class="form-label">{{$t('about')}}</label>
+                <Field
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="residency"
+                  placeholder=""
+                  value=""
+                />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="residency" />
+                  </div>
+                </div> -->
+              <!-- </div> -->
+
               <div class="fv-row mb-10">
                 <label class="form-label"
                   >Citizenship (multiple possible)</label
@@ -503,7 +520,6 @@ import { useRouter } from "vue-router";
 import Tagify from '@yaireo/tagify';
 import $ from 'jquery';
 import select2 from 'select2'
-// import roleselect from "roleselect"
 import { ErrorMessage, Field, Form } from "vee-validate";
 import * as yup from 'yup';
 import { PasswordMeterComponent } from "@/assets/ts/components";
