@@ -121,6 +121,16 @@
           <router-link to="/onboarding_employee" class="link-primary fw-bolder">
               Create an <mark>Employee</mark> Account
           </router-link>
+
+          <div class="d-flex align-items-center mb-3 mt-3">
+            <div class="mw-50 w-100"></div>
+            <span class="fw-bold text-gray-400 fs-7 mx-2">OR</span>
+            <div class="mw-50 w-100"></div>
+          </div>
+
+          <router-link to="/onboarding_self_employed" class="link-primary fw-bolder">
+            Create an <mark>Self Employed</mark> Account
+          </router-link>
         </div>
         <!--end::Link-->
 

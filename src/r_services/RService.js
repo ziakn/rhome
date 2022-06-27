@@ -1,9 +1,9 @@
 // const IP = "http://127.0.0.1:5105";
 // const IP = "https://rhomeapi.overpassage.com";
-const IP = "https://dashboard.rhome.world/api/";
+// const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
-//const IP = "http://127.0.0.1:5000";
+const IP = "http://127.0.0.1:5000";
 
 let cors = "cors";
 
@@ -72,6 +72,19 @@ class UserService {
     };
     return fetch(IP + "/employees/create", requestOptions).then((res) =>
       res.json()
+    );
+  }
+
+  createSelfEmployed(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/self-employed/create", requestOptions).then((res) =>
+        res.json()
     );
   }
 
