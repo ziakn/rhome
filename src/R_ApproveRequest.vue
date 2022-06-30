@@ -530,6 +530,7 @@
                               -->
                               <span 
                                   v-if="item.status == action[0]" type="button"
+                                  style="-webkit-appearance: auto; display: inline-block;"
                                   data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
                                   <button
                                           class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
