@@ -7,7 +7,7 @@
         title=""
         data-bs-original-title="Copy code"
       >
-        copy
+        {{$t("copy")}}
       </button>
       <div class="highlight-code">
         <pre

@@ -23,7 +23,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Account</h3>
+              <h3 class="stepper-title">{{$t("Account")}}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -44,7 +44,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Company</h3>
+              <h3 class="stepper-title">{{$t("Company")}}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -65,7 +65,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Policy</h3>
+              <h3 class="stepper-title">{{$t("Policy")}}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -86,7 +86,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Review</h3>
+              <h3 class="stepper-title">{{$t("Review")}}</h3>
             </div>
             <!--end::Label-->
 
@@ -111,7 +111,7 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
-                <label class="form-label">E-Mail *</label>
+                <label class="form-label">{{$t("EMail")}} *</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
@@ -134,7 +134,7 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10" data-kt-password-meter="true">
                 <!--begin::Label-->
-                <label class="form-label">Password *</label>
+                <label class="form-label">{{$t("Password")}} *</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
@@ -179,7 +179,7 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                <label class="form-label">Legal Company Name *</label>
+                <label class="form-label">{{$t("LegalCompanyName")}} *</label>
                 <Field
                     type="text"
                     class="form-control form-control-solid"
@@ -194,13 +194,13 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Country the company is registered in *</label>
+                <label class="form-label">{{$t("txt86")}} *</label>
 
                 <select
                     class="form-control form-select form-control-solid"
                     name="country"
                     data-control="select2"
-                    data-placeholder="Select country..."
+                    :data-placeholder="$t('Select2')"
                     id="countryselect2"
                 >
                   <option></option>
@@ -208,7 +208,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Legal Company Address *</label>
+                <label class="form-label">{{$t("LegalCompanyAddress")}} *</label>
                 <Field
                     type="text"
                     class="form-control form-control-solid"
@@ -223,7 +223,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">City *</label>
+                <label class="form-label">{{$t("City")}} *</label>
                 <Field
                     type="text"
                     class="form-control form-control-solid"
@@ -238,7 +238,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Industry *</label>
+                <label class="form-label">{{$t("Industry")}} *</label>
                 <Field
                     type="text"
                     class="form-control form-control-solid"
@@ -253,7 +253,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Number of Employees *</label>
+                <label class="form-label">{{$t("NumberOfEmployees")}} *</label>
                 <Field
                     type="number"
                     class="form-control form-control-solid"
@@ -269,15 +269,15 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Are you ISO 27-001 certified?</label><br />
+                <label class="form-label">{{$t("txt59")}}</label><br />
 
                 <el-select
                     v-model="selectIsoCertified"
-                    placeholder="Select..."
+                    :placeholder="$t('Select1')"
                     name="iso_certified"
                 >
-                  <el-option label="Yes" value="yes">Yes</el-option>
-                  <el-option label="No" value="no">No</el-option>
+                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                  <el-option label="No" value="no">{{$t("No")}}</el-option>
                 </el-select>
               </div>
             </div>
@@ -287,13 +287,11 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                Specify your company policy towards remote work. For instance,
-                how many days do you allow employees to work remote? Which
-                countries are allowed?
+                {{$t("txt87")}}
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Number of allowed days</label>
+                <label class="form-label">{{$t("txt88")}}</label>
                 <Field
                     type="number"
                     class="form-control form-control-solid"
@@ -308,13 +306,13 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Specific No-Go countries for your employees</label>
+                <label class="form-label">{{$t("txt89")}}</label>
 
                 <select
                     class="form-control form-select form-control-solid"
                     name="disallowed_countries"
                     data-control="select2"
-                    data-placeholder="Select disallowed countries..."
+                    :data-placeholder="$t('Select3')"
                     id="countryselect"
                     multiple="multiple"
                 >
@@ -323,7 +321,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Allowed timezones</label>
+                <label class="form-label">{{$t("AllowedTimezones")}}</label>
                 <el-select
                     v-model="selectValTimezones"
                     placeholder="Select allowed timezones..."
@@ -342,16 +340,15 @@
                   <el-option label="±9" value="±9">±9</el-option>
                   <el-option label="±10" value="±10">±10</el-option>
                   <el-option label="±11" value="±11">±11</el-option>
-                  <el-option label="No preference" value="No preference"
-                  >No preference
+                  <el-option :label="$t('NoPreference')" :value="$t('NoPreference')"
+                  >{{$t("NoPreference")}}
                   </el-option
                   >
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Max. Return-to-office time in hours (e.g. max. 24hrs to return to
-                  office)</label>
+                <label class="form-label">{{$t("txt90")}}</label>
                 <Field
                     type="number"
                     class="form-control form-control-solid"
@@ -368,15 +365,14 @@
 
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                >Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify
-                  them here.</label
+                >{{$t("txt91")}}</label
                 >
                 <el-input
                     v-model="other_rules"
                     type="textarea"
                     rows="5"
                     name="other_rules"
-                    placeholder="E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?"
+                    :placeholder="$t('txt109')"
                 />
               </div>
             </div>
@@ -385,8 +381,7 @@
 
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
-              Thank you - this is all we need for now. Please review your input,
-              and click submit to finish creating your account.
+              {{$t("txt92")}}
               <Datatable
                   :table-header="tableHeader"
                   :table-data="tableData1"
@@ -420,7 +415,7 @@
               <!--begin::Input group-->
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                >Anything else we should know?</label
+                >{{$t("txt93")}}</label
                 >
                 <el-input
                     v-model="comment"
@@ -446,7 +441,7 @@
                   data-kt-stepper-action="previous"
                   @click="prev_step"
               >
-                Back
+                {{$t("Back")}}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -459,9 +454,9 @@
                   data-kt-stepper-action="submit"
                   @click="submit"
               >
-                <span class="indicator-label"> Submit </span>
+                <span class="indicator-label"> {{$t("Submit")}} </span>
                 <span class="indicator-progress">
-                  Please wait...
+                  {{$t("PleaseWait")}}...
                   <span
                       class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
@@ -475,7 +470,7 @@
                   :disabled="!(meta.dirty && meta.valid)"
                   @click="next_step"
               >
-                Continue
+                {{$t("Continue")}}
               </button>
             </div>
             <!--end::Wrapper-->

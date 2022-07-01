@@ -7,8 +7,8 @@ TIP: To get started with clean router change path to @/router/clean.ts.
 import router from "./router";
 import store from "./store";
 import ElementPlus from "element-plus";
+// import i18n from "@/core/plugins/i18n";
 import i18n from "@/locales/i18n";
-
 //imports for app initialization
 import ApiService from "@/core/services/ApiService";
 import { initApexCharts } from "@/core/plugins/apexcharts";

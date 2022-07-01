@@ -5,7 +5,7 @@
     <div class="card-header border-0">
       <!--begin::Card title-->
       <div class="card-title">
-        <h2>Invoices</h2>
+        <h2>{{$t("Invoices")}}</h2>
       </div>
       <!--end::Card title-->
 
@@ -24,7 +24,7 @@
               role="tab"
               href="#kt_customer_details_invoices_1"
             >
-              This Year
+              {{$t("ThisYear")}}
             </a>
           </li>
 
@@ -103,7 +103,7 @@
             </template>
             <template v-slot:cell-invoice>
               <button class="btn btn-sm btn-light btn-active-light-primary">
-                Download
+                {{$t("Download")}}
               </button>
             </template>
           </Datatable>
@@ -137,7 +137,7 @@
             </template>
             <template v-slot:cell-invoice>
               <button class="btn btn-sm btn-light btn-active-light-primary">
-                Download
+                {{$t("Download")}}
               </button>
             </template>
           </Datatable>
@@ -171,7 +171,7 @@
             </template>
             <template v-slot:cell-invoice>
               <button class="btn btn-sm btn-light btn-active-light-primary">
-                Download
+                {{$t("Download")}}
               </button>
             </template>
           </Datatable>
@@ -205,7 +205,7 @@
             </template>
             <template v-slot:cell-invoice>
               <button class="btn btn-sm btn-light btn-active-light-primary">
-                Download
+                {{$t("Download")}}
               </button>
             </template>
           </Datatable>
