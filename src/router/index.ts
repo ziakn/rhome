@@ -165,6 +165,19 @@ const routes: Array<RouteRecordRaw> = [
             },
         ],
     },
+    {
+        path: "/",
+        redirect: "/profile_self_employed",
+        component: () => import("@/layout/Layout.vue"),
+        children: [
+            {
+                path: '/profile_self_employed/:uid',
+                name: 'profile_self_employed',
+                component: () => import("@/R_ProfileSelfEmployed.vue"),
+                props: true
+            },
+        ],
+    },
 
 
     {

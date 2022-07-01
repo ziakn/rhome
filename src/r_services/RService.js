@@ -321,6 +321,13 @@ class UserService {
         }).then((res) => res.json());
     }
 
+    getSelfEmployedAccount(id_) {
+        return fetch(IP + "/accounts/self-employed/get/" + id_, {
+            mode: cors,
+            credentials: "include",
+        }).then((res) => res.json());
+    }
+
     getAllEmployees() {
         return fetch(IP + "/employer/getallemployees", {
             mode: cors,
@@ -352,6 +359,19 @@ class UserService {
             credentials: "include",
         };
         return fetch(IP + "/companies/update", requestOptions).then((res) =>
+            res.json()
+        );
+    }
+
+    editSelfEmployed(data) {
+        const requestOptions = {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data),
+            mode: cors,
+            credentials: "include",
+        };
+        return fetch(IP + "/self-employed/update", requestOptions).then((res) =>
             res.json()
         );
     }
