@@ -70,6 +70,11 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import("@/R_About.vue"),
       },
       {
+        path: "/import-data",
+        name: "import_data",
+        component: () => import("@/ImportData.vue"),
+      },
+      {
         path: "/faq",
         name: "faq",
         component: () => import("@/R_Faq.vue"),
