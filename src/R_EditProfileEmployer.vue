@@ -5,7 +5,7 @@
         <div style="display: inline-block; text-align: left">
           <form action="" method="post" id="EditProfile">
             <div class="fv-row mb-10">
-              <label class="form-label">Legal Company Name</label>
+              <label class="form-label">{{$t("LegalCompanyName")}}</label>
               <input
                   type="text"
                   class="form-control form-control-solid"
@@ -15,7 +15,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Legal Company Address</label>
+              <label class="form-label">{{$t("LegalCompanyAddress")}}</label>
               <input
                   type="text"
                   class="form-control form-control-solid"
@@ -25,7 +25,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">City</label>
+              <label class="form-label">{{$t("City")}}</label>
               <input
                   type="text"
                   class="form-control form-control-solid"
@@ -35,7 +35,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Industry</label>
+              <label class="form-label">{{$t("Industry")}}</label>
               <input
                   type="text"
                   class="form-control form-control-solid"
@@ -45,7 +45,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Number of Employees</label>
+              <label class="form-label">{{$t("NumberOfEmployees")}}</label>
               <input
                   type="number"
                   class="form-control form-control-solid"
@@ -55,25 +55,23 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Are you ISO 27-001 certified?</label><br />
+              <label class="form-label">{{$t("txt59")}}</label><br />
 
               <el-select
                   v-model="profile_data.iso_certified"
                   placeholder="Select..."
                   name="iso_certified"
               >
-                <el-option label="Yes" value="yes">Yes</el-option>
-                <el-option label="No" value="no">No</el-option>
+                <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                <el-option label="No" value="no">{{$t("No")}}</el-option>
               </el-select>
             </div>
             <div class="fv-row mb-10">
-              Specify your company policy towards remote work. For instance, how
-              many days do you allow employees to work remote? Which countries
-              are allowed?
+              {{$t("txt60")}}
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Allowed days remote</label>
+              <label class="form-label">{{$t("txt61")}}</label>
               <input
                   type="number"
                   class="form-control form-control-solid"
@@ -83,7 +81,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Disallowed countries</label>
+              <label class="form-label">{{$t("DisallowedCountries")}}</label>
               <select
                   class="form-control form-select form-control-solid"
                   name="disallowed_countries"
@@ -97,7 +95,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Allowed timezones</label>
+              <label class="form-label">{{$t("AllowedTimezones")}}</label>
               <el-select
                   v-model="selectValTimezones"
                   id="selectValTimezones"
@@ -117,14 +115,14 @@
                 <el-option label="±10" value="±10">±10</el-option>
                 <el-option label="±11" value="±11">±11</el-option>
                 <el-option label="No preference" value="No preference"
-                >No preference
+                >{{$t("NoPreference")}}
                 </el-option
                 >
               </el-select>
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Allowed coming home span</label>
+              <label class="form-label">{{$t("txt62")}}</label>
               <input
                   type="number"
                   class="form-control form-control-solid"
@@ -134,7 +132,7 @@
             </div>
             <div class="fv-row mb-10">
               <label class="fs-6 fw-bold mb-2"
-              >Anything else we should know?</label
+              >{{$t("txt63")}}</label
               >
               <!-- <el-form-item> -->
               <el-input
@@ -152,10 +150,10 @@
                 class="btn btn-light btn-active-light-primary mx-1"
                 @click="this.$router.go(-1)"
             >
-              Back
+              {{$t("Back")}}
             </button>
             <button type="button" class="btn btn-primary mx-1" @click="submit">
-              Save Profile
+              {{$t("SaveProfile")}}
             </button>
           </div>
         </div>

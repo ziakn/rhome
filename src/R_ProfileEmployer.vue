@@ -31,7 +31,7 @@
         <div class="mx-12" style="text-align: left">
           <div class="card mt-10 shadow-sm">
             <div class="card-header">
-              <h1 class="card-title">Company Details:</h1>
+              <h1 class="card-title">{{$t("CompanyDetails")}}:</h1>
             </div>
             <div class="card-body">
               <Datatable
@@ -52,7 +52,7 @@
           </div>
           <div class="card my-10 shadow-sm">
             <div class="card-header">
-              <h1 class="card-title">Company Rules:</h1>
+              <h1 class="card-title">{{$t("Company Rules")}}:</h1>
             </div>
             <div class="card-body">
               <Datatable
@@ -88,7 +88,7 @@
           </div>
           <div class="card mt-10 shadow-sm">
             <div class="card-header">
-              <h1 class="card-title">About the company:</h1>
+              <h1 class="card-title">{{$t("txt104")}}:</h1>
             </div>
             <div class="card-body">
               <p>{{ profile_data.comment }}</p>

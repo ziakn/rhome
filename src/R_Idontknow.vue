@@ -12,7 +12,7 @@
         </div>
         <!--end::Nav-->
         <div class="d-flex flex-column flex-center flex-column-fluid p-10">
-          <h1 class="fw-bold mb-10" style="color: rgb(163, 163, 199);"> This feature is coming soon. </h1>
+          <h1 class="fw-bold mb-10" style="color: rgb(163, 163, 199);"> {{$t("txt74")}}. </h1>
         </div>
       </div>
       <!--end::Stepper-->

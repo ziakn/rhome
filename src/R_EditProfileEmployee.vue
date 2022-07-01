@@ -5,7 +5,7 @@
         <div style="display: inline-block; text-align: left">
           <form action="" method="post" id="EditProfile">
             <div class="fv-row mb-10">
-              <label class="form-label">Name</label>
+              <label class="form-label">{{$t("Name")}}</label>
               <input
                 type="text"
                 class="form-control form-control-solid"
@@ -16,7 +16,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Company you work for</label>
+              <label class="form-label">{{$t("txt51")}}</label>
               <input
                 type="text"
                 class="form-control form-control-solid"
@@ -39,7 +39,7 @@
             </div> -->
 
             <div class="fv-row mb-10">
-              <label class="form-label">Residency</label>
+              <label class="form-label">{{$t("Residency")}}</label>
               <input
                 type="text"
                 class="form-control form-control-solid"
@@ -50,7 +50,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Citizenship (multiple possible)</label>
+              <label class="form-label">{{$t("txt52")}}</label>
               <!--<inp"ut type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
               <input
                 class="form-control form-control-solid"
@@ -61,12 +61,12 @@
             </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Company Role</label>
+                <label class="form-label">{{$t("CompanyRole")}}</label>
                     <select
                     class="form-control form-select form-control-solid"
                     name="role"
                     data-control="select2"
-                    data-placeholder="Select role..."
+                    :data-placeholder="$t('CompanyRole1')"
                     id="roleselect"
                     >
                     <option></option>
@@ -75,46 +75,47 @@
 
             <div class="fv-row mb-10">
               <label class="form-label"
-                >Do you have signatory rights within your company?</label
+                >{{$t("txt53")}}</label
               >
               <br />
 
               <el-select
                 v-model="selectSignatoryRights"
-                placeholder="Select..."
+                :placeholder="$t('Select1')"
                 name="signatory_rights"
               >
-                <el-option label="Yes" value="yes">Yes</el-option>
-                <el-option label="No" value="no">No</el-option>
+                <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                <el-option label="No" value="no">{{$t("No")}}</el-option>
               </el-select>
             </div>
 
             <div class="fv-row mb-10">
               <label class="form-label"
-                >Are you in a leadership role? (e.g. Managing Director)</label
+                >{{$t("txt54")}}</label
               >
+              
               <br />
 
-              <el-select v-model="selectLeadershipRole" name="leadership_role">
-                <el-option label="Yes" value="yes">Yes</el-option>
-                <el-option label="No" value="no">No</el-option>
+              <el-select v-model="selectLeadershipRole" name="leadership_role" :placeholder="$t('Select1')">
+                <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                <el-option label="No" value="no">{{$t("No")}}</el-option>
               </el-select>
             </div>
 
             <div class="fv-row mb-10">
               <label class="form-label"
-                >Are you in a sales role?</label
+                >{{$t("txt55")}}</label
               >
               <br>
 
-              <el-select v-model="selectSalesRole" name="sales_role">
-                <el-option label="Yes" value="yes">Yes</el-option>
-                <el-option label="No" value="no">No</el-option>
+              <el-select v-model="selectSalesRole" name="sales_role" :placeholder="$t('Select1')">
+                <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                <el-option label="No" value="no">{{$t("No")}}</el-option>
               </el-select>
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Countries where you own property</label>
+              <label class="form-label">{{$t("txt56")}}</label>
               <input
                 type="text"
                 id="tagsinput2"
@@ -127,7 +128,7 @@
 
             <div class="fv-row mb-10">
               <label class="form-label"
-                >Countries you have close bonds with (e.g. family, estate,
+                >{{$t("txt57")}}
                 ...)</label
               >
               <input
@@ -142,7 +143,7 @@
 
             <div class="fv-row mb-10">
               <label class="fs-6 fw-bold mb-2"
-                >Anything else we should know?</label
+                >{{$t("txt58")}}</label
               >
               <!-- <el-form-item> -->
               <el-input
@@ -160,10 +161,10 @@
               class="btn btn-light btn-active-light-primary mx-1"
               @click="this.$router.go(-1)"
             >
-              Back
+              {{$t("Back")}}
             </button>
             <button type="button" class="btn btn-primary mx-1" @click="submit">
-              Save Profile
+              {{$t("SaveProfile")}}
             </button>
           </div>
         </div>
