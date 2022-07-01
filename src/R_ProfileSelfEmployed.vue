@@ -80,7 +80,7 @@
           </div>
           <div class="card mt-10 shadow-sm">
             <div class="card-header">
-              <h1 class="card-title">About m hsadfj e:</h1>
+              <h1 class="card-title">About me:</h1>
             </div>
             <div class="card-body">
               <p>{{ profile_data.comment }}</p>
