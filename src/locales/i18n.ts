@@ -252,7 +252,7 @@ const messages = {
     txt54: "Are you in a leadership role? (e.g. Managing Director)",
     txt55: "Are you in a sales role?",
     txt56: "Countries where you own property",
-    txt57: "Countries you have close bonds with (e.g. family, estate,",
+    txt57: "Countries you have close bonds with (e.g. family, estate, ..)",
     txt58: "Anything else we should know?",
     SaveProfile: "Save Profile",
 
@@ -269,13 +269,13 @@ const messages = {
     DisallowedCountries: "Disallowed countries",
     AllowedTimezones: "Allowed timezones",
     NoPreference: "No preference",
-    txt62: "Allowed coming home span",
+    txt62: "Max. Return-to-office time in hours",
     txt63: "Anything else we should know?",
 
     //src/EditTrip
     txt64: "Pick the date range of your trip",
     txt65: "Duration (days)",
-    DestinationCountry: "DestinationCountry",
+    DestinationCountry: "Destination country",
     DestinationRegion: "Destination region",
     txt66: "Will you have client meetings in the destination country?",
     txt67: "Will the place of tasks performance stay in the country of the company?",
@@ -312,7 +312,7 @@ const messages = {
     txt80: "Do you have signatory rights within your company?",
     txt81: "Are you in a leadership role? (e.g. Managing Director)",
     txt82: "Countries where you own property",
-    txt83: "Countries you have close bonds with (e.g. family, estate,",
+    txt83: "Countries you have close bonds with (e.g. family, estate, ..)",
     txt84: "Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
     txt85: "Anything else we should know?",
 
@@ -434,388 +434,388 @@ const messages = {
 
   },
   de: {
-     //Main Menu
-     dashboard: "de-Dashboard",
-     ImportData: "de-Import Data",
-     FAQ: "de-FAQ",
-     about: "de-About",
-     Blog: "de-Blog",
+    //Main Menu
+    dashboard: "Dashboard",
+    ImportData: "Daten importieren",
+    FAQ: "FAQ",
+    about: "Über uns",
+    Blog: "Blog",
  
  
-     //Support
-     instantsupport: "de-Instant Support",
-     Whatsapp: "de-Whatsapp",
+    //Support
+    instantsupport: "Instant Support",
+    Whatsapp: "Whatsapp",
  
  
-     //User menu
-     MyProfile: "de-My Profile",
-     Pro: "de-Pro",
-     Referrals: "de-Referrals",
-     Billing: "de-Billing",
-     Payments: "de-Payments",
-     Notifications: "de-Notifications",
-     InviteEmployee: "de-Invite Employee",
-     AccountSettings: "de-Account Settings",
-     SignOut: "de-Sign Out",
-     Language: "de-Language",
+    //User menu
+    MyProfile: "Mein Profil",
+    Pro: "Pro",
+    Referrals: "Referrals",
+    Billing: "Billing",
+    Payments: "Zahlungen",
+    Notifications: "Benachrichtigungen",
+    InviteEmployee: "Mitarbeiter einladen",
+    AccountSettings: "Einstellungen",
+    SignOut: "Ausloggen",
+    Language: "Sprache",
  
  
-     //components/calendar/CalendarAppq
-     Calendar: "de-Calendar",
-     AddEvent: "de-Add Event",
+    //components/calendar/CalendarAppq
+    Calendar: "Kalender",
+    AddEvent: "Event hinzufügen",
  
  
-     //components/cards/Card1
-     DueDate: "de-Due Date",
-     Budget: "de-Budget",
+    //components/cards/Card1
+    DueDate: "Fälligkeit",
+    Budget: "Budget",
  
  
-     //components/cards/Card3
-     AvgEarnings: "de-Avg. Earnings",
-     TotalSales: "de-Total Sales",
-     Connected: "de-Connected",
-     Connect: "de-Connect",
+    //components/cards/Card3
+    AvgEarnings: "de-Avg. Earnings",
+    TotalSales: "de-Total Sales",
+    Connected: "de-Connected",
+    Connect: "de-Connect",
  
  
-     //components/custom/card/events-and-logs/Events
-     Events: "de-Events",
-     DownloadReport: "de-Download Report",
+    //components/custom/card/events-and-logs/Events
+    Events: "Events",
+    DownloadReport: "Report downloaden",
  
  
-     //components/custom/card/events-and-logs/Logs
-     Logs: "de-Logs",
+    //components/custom/card/events-and-logs/Logs
+    Logs: "Logs",
  
  
-     //components/custom/card/overview/CreditBalance
-     CreditBalance: "de-Credit Balance",
-     AdjustBalance: "de-Adjust Balance",
-     USD: "de-USD",
-     txt01: "de-Balance will increase the amount due on the customer's next invoice.",
+    //components/custom/card/overview/CreditBalance
+    CreditBalance: "de-Credit Balance",
+    AdjustBalance: "de-Adjust Balance",
+    USD: "de-USD",
+    txt01: "de-Balance will increase the amount due on the customer's next invoice.",
  
  
-     //components/custom/card/overview/Invoices
-     Invoices: "de-Invoices",
-     ThisYear: "de-This Year",
-     Download: "de-Download",
+    //components/custom/card/overview/Invoices
+    Invoices: "de-Invoices",
+    ThisYear: "de-This Year",
+    Download: "de-Download",
  
  
-     //components/custom/card/overview/PaymentMetod
-     PaymentMethods: "de-Payment Methods",
-     Addnewmethod: "de-Add new method",
-     Mastercard: "de-Mastercard",
-     Primary: "de-Primary",
-     SetasPrimary: "de-Set as Primary",
-     //lot of text below on this page, but seems like that page is inactive
+    //components/custom/card/overview/PaymentMetod
+    PaymentMethods: "de-Payment Methods",
+    Addnewmethod: "de-Add new method",
+    Mastercard: "de-Mastercard",
+    Primary: "de-Primary",
+    SetasPrimary: "de-Set as Primary",
+    //lot of text below on this page, but seems like that page is inactive
  
  
-     //components/dropdown/Dropdown1
-     FilterOptions: "de-Filter Options",
-     Status: "de-Status",
-     Approved: "de-Approved",
-     Pending: "de-Pending",
-     InProcess: "de-In Process",
-     Rejected: "de-Rejected",
-     MemberType: "de-Member Type",
-     Author: "de-Author",
-     Customer: "de-Customer",
-     NEnabled: "de-Enabled",
-     Reset: "de-Reset",
-     Apply: "de-Apply",
+    //components/dropdown/Dropdown1
+    FilterOptions: "de-Filter Options",
+    Status: "de-Status",
+    Approved: "de-Approved",
+    Pending: "de-Pending",
+    InProcess: "de-In Process",
+    Rejected: "de-Rejected",
+    MemberType: "de-Member Type",
+    Author: "de-Author",
+    Customer: "de-Customer",
+    NEnabled: "de-Enabled",
+    Reset: "de-Reset",
+    Apply: "de-Apply",
  
  
-     //components/dropdown/Dropdown2
-     QuickActions: "de-Quick Actions",
-     Inviteemployee: "de-Invite employee",
-     CreateInvoice: "de-Create invoice",
-     CreatePayments: "de-Create payments",
-     Subscription: "de-Subscription",
-     Apps: "de-Apps",
-     Statements: "de-Statements",
-     Account: "de-Account",
-     Reports: "de-Reports",
-     DeleteCustomer: "de-Delete Customer",
-     AddContact: "de-Add Contact",
-     Contacts: "de-Contacts",
-     InviteContacts: "de-Invite Contacts",
-     Groups: "de-Groups",
-     CreateGroup: "de-Create Group",
-     InviteMembers: "de-Invite Members",
-     Settings: "de-Settings",
+    //components/dropdown/Dropdown2
+    QuickActions: "de-Quick Actions",
+    Inviteemployee: "de-Invite employee",
+    CreateInvoice: "de-Create invoice",
+    CreatePayments: "de-Create payments",
+    Subscription: "de-Subscription",
+    Apps: "de-Apps",
+    Statements: "de-Statements",
+    Account: "de-Account",
+    Reports: "de-Reports",
+    DeleteCustomer: "de-Delete Customer",
+    AddContact: "de-Add Contact",
+    Contacts: "de-Contacts",
+    InviteContacts: "de-Invite Contacts",
+    Groups: "de-Groups",
+    CreateGroup: "de-Create Group",
+    InviteMembers: "de-Invite Members",
+    Settings: "de-Settings",
  
  
-     //components/Folder
-     Finance: "de-Finance",
+    //components/Folder
+    Finance: "de-Finance",
  
  
-     //components/highliters/CodeHighlihter
-     copy: "de-copy",
+    //components/highliters/CodeHighlihter
+    copy: "de-copy",
  
 
-     //components/highliters/CodeHighlihter
-     //what is it?
+    //components/highliters/CodeHighlihter
+    //what is it?
  
  
-     //src/R_About
-     txt02: "de-What is this all about?",
-     txt03: "de-Working from home is the new normal. What was a necessity during the pandemic is now finding its place in the post-pandemic world. However, while most companies are discussing the question of how much time employees spend working outside the office (hybrid models and completely remote teams), employees start wondering where they could spend that time. Couldn’t office be anywhere if a remote home was there too?",
-     txt04: "de-The new normal came with a huge demand for more flexibility. Employees are requesting to work not only from home but from anywhere. In our surveys and interviews, we found out that employees could imagine trading a certain amount of their variable payment for the benefit of working remotely for a certain amount of time per year.",
-     txt05: "de-However, we also know that you as employers have a hard time conquering the compliance risks and other administrational efforts for this kind of employee benefit.",
-     txt06: "de-This is why we have decided to build rhome - to help you manage these, and to allow your employees to rhome much more easily! We are currently two cofounders - Julia as the CEO and Daniel as the CTO. If you would like to contact us, do not hesitate to write an E-mail to ",
-     or: "de-or",
-     txt07: "de-Looking forward to fruitful discussions!",
+    //src/R_About
+    txt02: "Um was geht es hier?",
+    txt03: "Arbeiten von zu Hause aus ist die neue Normalität. Was während der Pandemie eine Notwendigkeit war, findet nun seinen Platz in der Welt nach der Pandemie. Während jedoch die meisten Unternehmen die Frage diskutieren, wie viel Zeit Mitarbeiter außerhalb des Büros verbringen (Hybridmodelle und vollständig remote Teams), fragen sich die Mitarbeiter, wo sie diese Zeit verbringen könnten. Könnte das Büro nicht überall sein, wenn auch ein entferntes Zuhause da wäre?",
+    txt04: "Die neue Normalität brachte eine enorme Nachfrage nach mehr Flexibilität mit sich. Mitarbeiter möchten nicht nur von zu Hause aus, sondern von überall aus arbeiten. In unseren Umfragen und Interviews haben wir herausgefunden, dass Mitarbeiter sich vorstellen können, einen bestimmten Betrag ihrer variablen Vergütung gegen eine gewisse Zeit pro Jahr im Home Office einzutauschen.",
+    txt05: "Wir wissen aber auch, dass Sie als Arbeitgeber es schwer haben, die Compliance-Risiken und anderen administrativen Aufwand für diese Art von Sozialleistungen zu bewältigen.",
+    txt06: "Aus diesem Grund haben wir uns entschieden, rhome zu bauen - um Ihnen bei der Verwaltung dieser Aufgaben zu helfen und Ihren Mitarbeitern das rhome viel einfacher zu ermöglichen! Wir sind derzeit zwei Mitgründer – Julia als CEO und Daniel als CTO. Wenn Sie mit uns Kontakt aufnehmen möchten, zögern Sie nicht, eine E-Mail zu schreiben an ",
+    or: "oder",
+    txt07: "Wir freuen uns!",
  
  
-     //src/R_ApproveRequest
-     TripInformation: "de-Trip Information",
-     Name: "de-Name",
-     Destination: "de-Destination",
-     Days: "de-Days",
-     Risk: "de-Risk",
-     txt08: "de-The employee is traveling from",
-     to: "de-to",
-     Amountofdays: "de-Amount of days",
-     TimeDifferenceToHQ: "de-Time difference to HQ",
-     from: "de-from",
-     hours: "de-hours",
-     txt09: "de-Further points to consider",
-     Assessment: "de-Assessment",
-     txt10: "de-In this section rhome checks, if the requested trip is in line with internal policy of you as an employer. In case you haven't entered any specific rules, these sections’ assessments will stay grey. If you want to enter specific general rules in retrospect please visit your company profile.",
-     More: "de-More",
-     InternalPolicy: "de-Internal policy",
-     txt11: "de-Corporate Tax & Permanent Establishment",
-     SocialSecurity: "de-Social security",
-     DataSecurity: "de-Data Security",
-     ImmigrationLaw: "de-Immigration Law",
-     EmploymentLaw: "de-Employment Law",
-     txt12: "de-Are you sure want to do this?",
-     Issue: "de-Issue",
-     Action: "de-Action",
-     Close: "de-Close",
-     Yes: "de-Yes",
-     txt13: "de-Are you sure want to do this?",
-     Resolved: "de-Resolved",
-     Verdict: "de-Verdict",
-     txt14: "de-According to the information provided to us by the employee, we assume there could be a high potential for risk in the combination of circumstances.",
-     txt15: "de-According to the information provided to us by the employee, we assume there could be a potential risk in the combination of circumstances.",
-     txt16: "de-According to the information provided to us, we assume this trip will not bear substantial risks for the company.",
-     Approve: "de-Approve",
-     ConsultRhomeExperts: "de-Consult rhome experts",
-     Reject: "de-Reject",
-     IMPORTANTNOTICE: "de-IMPORTANT NOTICE",
-     txt17: "de-Rhome does not provide legal or tax advice. We assess risks according to information received directly from employees. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.",
+    //src/R_ApproveRequest
+    TripInformation: "Trip Details",
+    Name: "Name",
+    Destination: "Reiseziel",
+    Days: "Tage",
+    Risk: "Risiko",
+    txt08: "Der Mitarbeiter reist von",
+    to: "nach",
+    Amountofdays: "Anzahl an Tagen",
+    TimeDifferenceToHQ: "Zeitunterschied zum HQ",
+    from: "von",
+    hours: "Stunden",
+    txt09: "Weiteres",
+    Assessment: "Assessment",
+    txt10: "In diesem Abschnitt prüft rhome, ob die angeforderte Reise mit den internen Richtlinien von Ihnen als Arbeitgeber vereinbar ist. Falls Sie keine spezifischen Regeln eingegeben haben, bleiben die Bewertungen dieser Abschnitte grau. Wenn Sie bestimmte allgemeine Regeln nachträglich eingeben möchten, besuchen Sie bitte Ihr Unternehmensprofil.",
+    More: "Mehr",
+    InternalPolicy: "Interne Policy",
+    txt11: "Corporate Tax & Permanent Establishment",
+    SocialSecurity: "Social Security",
+    DataSecurity: "Data Security",
+    ImmigrationLaw: "Immigration Law",
+    EmploymentLaw: "Employment Law",
+    txt12: "Sind Sie sich sicher?",
+    Issue: "Problem",
+    Action: "Aktion",
+    Close: "Schließen",
+    Yes: "Ja",
+    txt13: "Sind Sie sich sicher?",
+    Resolved: "Gelöst",
+    Verdict: "Verdikt",
+    txt14: "Nach den uns zur Verfügung gestellten Informationen des Mitarbeiters gehen wir davon aus, dass in der Kombination der Umstände ein hohes Gefährdungspotenzial bestehen könnte.",
+    txt15: "Nach den uns von dem Mitarbeiter zur Verfügung gestellten Informationen gehen wir davon aus, dass in der Kombination der Umstände ein potenzielles Risiko bestehen könnte.",
+    txt16: "Nach den uns vorliegenden Informationen gehen wir davon aus, dass diese Reise keine wesentlichen Risiken für das Unternehmen birgt.",
+    Approve: "Akzeptieren",
+    ConsultRhomeExperts: "rhome Experten konsultieren",
+    Reject: "Ablehnen",
+    IMPORTANTNOTICE: "WICHTIGE NOTIZ",
+    txt17: "Rhome bietet keine Rechts- oder Steuerberatung an. Wir bewerten Risiken anhand von Informationen, die wir direkt von Mitarbeitern erhalten. Die hier genannten Empfehlungen beruhen auf einer Einschätzung unserer Rechtspartner und bedürfen je nach persönlicher Situation ggf. weiterer Prüfung.",
  
  
-     //src/R_ApproveRequest
-     AmountOfDays: "de-Amount of days",
-     txt18: "de-Checklist for your journey",
-     txt19: "de-The following checklist ensures you are ready and prepared for your journey. This includes compliance topics that are mandatory, but also simple checks for whether you have good Wifi or a good place to work in your destination country.",
-     txt20: "de-We encourage you to go through this checklist!",
-     txt21: "de-To Do - Basics [MANDATORY]",
-     txt22: "de-To Do - Stay & Work",
-     txt23: "de-To Do - Community & Fun",
+    //src/R_ApproveRequest
+    AmountOfDays: "Anzahl an Tagen",
+    txt18: "de-Checklist für Ihre Reise",
+    txt19: "Die folgende Checkliste stellt sicher, dass Sie für Ihre Reise gut vorbereitet sind. Dazu gehören obligatorische Compliance-Themen, aber auch einfache Checks, ob Sie im Zielland ein gutes WLAN oder einen guten Arbeitsplatz haben.",
+    txt20: "Wir empfehlen Ihnen, diese Checkliste durchzugehen!",
+    txt21: "To Do - Basics [WICHTIG]",
+    txt22: "To Do - Stay & Work",
+    txt23: "To Do - Community & Fun",
  
  
-     //src/R_CreateTrip
-     txt24: "de-Pick the date range of your trip",
-     txt25: "de-Duration (days)",
-     txt26: "de-Destination country",
-     txt27: "de-Destination region or city",
-     txt28: "de-Will you have meetings with local clients in the destination country?",
-     No: "de-No",
-     txt29: "de-Is this a cross-border commute?",
-     txt30: "de-No",
-     txt31: "de-I don't know",
-     txt32: "de-How many days (including vacations) have you been to",
-     txt33: "de-How many days (including vacations) have you been in another country in the last 12 months?",
-     txt34: "de-before in the last 12 months?",
-     Back: "de-Back",
-     txt35: "de-Please wait...",
-     
+    //src/R_CreateTrip
+    txt24: "Wählen Sie den Zeitraum Ihrer Reise aus",
+    txt25: "Dauer (Tage)",
+    txt26: "Zielland",
+    txt27: "Zielregion oder -stadt",
+    txt28: "Werden Sie sich mit lokalen Kunden im Zielland treffen?",
+    No: "Nein",
+    txt29: "Ist dies ein Grenzübergang (grenzübergreifendes Pendeln)?",
+    txt30: "Nein",
+    txt31: "Ich weiß es nicht",
+    txt32: "Wie viele Tage (einschließlich Urlaub) waren Sie schon in",
+    txt33: "Wie viele Tage (einschließlich Urlaub) waren Sie in den letzten 12 Monaten in einem anderen Land?",
+    txt34: "in den letzten 12 Monaten?",
+    Back: "Zurück",
+    txt35: "Warten Sie...",
+    
  
-     //src/Dashboard
-     Requests: "de-Requests",
-     Employees: "de-Employees",
-     Statistics: "de-Statistics",
-     WelcomeRhome: "de-Welcome rhome!",
-     txt36: "de-You support remote work - we think this is awesome.",
-     txt37: "de-Invite your company (i.e., your HR manager)",
-     txt38: "de-Enter the E-Mail address of your HR manager or general manager.",
-     SendInvite: "de-Send Invite",
-     txt39: "de-Note: Your company does not exist in our database. You can only create trips if your company is signed up.",
-     txt40: "de-Invite them!",
-     CreateTrip: "de-Create Trip",
-     StartDate: "de-Start date",
-     EndDate: "de-End date",
-     Actions: "de-Actions",
-     txt41: "de-Are you sure want to delete this trip?",
-     DeleteTrip: "de-Delete trip",
-     
-     
-     //src/DashboardEmployerListEmplo...
-     InTotal: "de-In total",
-     employees: "de-employees",
-     Email: "de-Email",
-     Nationality: "de-Nationality",
-     Residency: "de-Residency",
-     PlaceOfEmployment: "de-Place of employment",
-     Role: "de-Role",
-     
-     
-     //src/DashboardEmployerListRequest
-     txt42: "de-Pending trip requests",
-     txt43: "de-In total",
-     Loading: "de-Loading",
-     None: "de-None",
-     txt44: "de-Consultation trip requests",
-     txt45: "de-In total",
-     requests: "de-requests",
-     txt46: "de-Approved trip requests",
-     txt47: "de-Destination of trip",
-     txt48: "de-Origin country of company",
-     txt49: "de-This request is considered high risk, find out why it is, and what to do to fix it in the checklist",
-     here: "de-[here]",
-     txt50: "de-This request is considered high risk, find out why it is, and what to do to fix it in the checklist",
-     
-     
-     //src/EditProfileEmployee
-     txt51: "de-Company you work for",
-     txt52: "de-Citizenship (multiple possible)",
-     CompanyRole: "de-Company Role",
-     txt53: "de-Do you have signatory rights within your company?",
-     txt54: "de-Are you in a leadership role? (e.g. Managing Director)",
-     txt55: "de-Are you in a sales role?",
-     txt56: "de-Countries where you own property",
-     txt57: "de-Countries you have close bonds with (e.g. family, estate,",
-     txt58: "de-Anything else we should know?",
-     SaveProfile: "de-Save Profile",
- 
- 
-     //src/EditProfileEmployer
-     LegalCompanyName: "de-Legal Company Name",
-     LegalCompanyAddress: "de-Legal Company Address",
-     City: "de-City",
-     Industry: "de-Industry",
-     NumberOfEmployees: "de-Number of Employees",
-     txt59: "de-Are you ISO 27-001 certified?",
-     txt60: "de-Specify your company policy towards remote work. For instance, how many days do you allow employees to work remote? Which countries are allowed?",
-     txt61: "de-Allowed days remote",
-     DisallowedCountries: "de-Disallowed countries",
-     AllowedTimezones: "de-Allowed timezones",
-     NoPreference: "de-No preference",
-     txt62: "de-Allowed coming home span",
-     txt63: "de-Anything else we should know?",
- 
-     //src/EditTrip
-     txt64: "de-Pick the date range of your trip",
-     txt65: "de-Duration (days)",
-     DestinationCountry: "de-DestinationCountry",
-     DestinationRegion: "de-Destination region",
-     txt66: "de-Will you have client meetings in the destination country?",
-     txt67: "de-Will the place of tasks performance stay in the country of the company?",
-     txt68: "de-Is this a cross-border commute?",
-     txt69: "de-I don't know",
-     txt70: "de-How many days have you been to ",
-     txt71: "de-before in the last 12 months?",
-     txt72: "de-How many days have you been in another country in the last 12 months?",
-     Update: "de-Update",
-     PleaseWait: "de-Please wait",
-     
-     
-     //src/Faq
-     txt73: "de-Frequently Asked Questions",
+    //src/Dashboard
+    Requests: "Anfragen",
+    Employees: "Mitarbeiter",
+    Statistics: "Statistiken",
+    WelcomeRhome: "Welcome rhome!",
+    txt36: "Sie unterstützen Remote Work – das finden wir super!",
+    txt37: "Laden Sie Ihr Unternehmen ein (z. B. Ihren HR Personalleiter)",
+    txt38: "Geben Sie die E-Mail-Adresse Ihres Personalleiters oder Geschäftsführers ein.",
+    SendInvite: "Einladung senden",
+    txt39: "Hinweis: Ihr Unternehmen existiert nicht in unserer Datenbank. Sie können Reiseanfragen nur stellen, wenn Ihr Unternehmen angemeldet ist.",
+    txt40: "Einladen!",
+    CreateTrip: "Reiseanfrage erstellen",
+    StartDate: "Anfangsdatum",
+    EndDate: "Enddatum",
+    Actions: "Aktionen",
+    txt41: "Sind Sie sich sicher, dass Sie diese Reiseanfrage entfernen wollen?",
+    DeleteTrip: "Reiseanfrage entfernen",
+    
+    
+    //src/DashboardEmployerListEmplo...
+    InTotal: "Insgesamt",
+    employees: "Mitarbeiter",
+    Email: "Email",
+    Nationality: "Staatsangehörigkeit",
+    Residency: "Wohnsitz",
+    PlaceOfEmployment: "Arbeitsort",
+    Role: "Rolle",
+    
+    
+    //src/DashboardEmployerListRequest
+    txt42: "Offene Reiseanfragen",
+    txt43: "Insgesamt",
+    Loading: "Loading",
+    None: "Nichts",
+    txt44: "Reiseanfragen in Beratung",
+    txt45: "Insgesamt",
+    requests: "Reiseanfragen",
+    txt46: "Akzeptierte Reiseanfragen",
+    txt47: "Zielland",
+    txt48: "Ursprungsland der Firma",
+    txt49: "Diese Anfrage wird als hohes Risiko eingestuft. Finden Sie in der Checkliste heraus, warum dies der Fall ist und wie Sie das Problem beheben können:",
+    here: "[klicken]",
+    txt50: "Diese Anfrage wird als hohes Risiko eingestuft. Finden Sie in der Checkliste heraus, warum dies der Fall ist und wie Sie das Problem beheben können:",
+    
+    
+    //src/EditProfileEmployee
+    txt51: "Firma",
+    txt52: "Staatsangehörigkeit (mehrere möglich)",
+    CompanyRole: "Rolle",
+    txt53: "Haben Sie Unterschriftsrechte in Ihrer Firma?",
+    txt54: "Sind Sie in einer Führungsrolle? (z. B. Geschäftsführer)",
+    txt55: "Sind Sie in einer Vertriebsrolle?",
+    txt56: "Länder, in denen Sie Immobilien/Grundstücke besitzen",
+    txt57: "Länder, zu denen Sie enge Bindungen haben (z.B. Familie, Nachlass, ..)",
+    txt58: "Gibt es sonst noch etwas, das wir wissen sollten?",
+    SaveProfile: "Profil speichern",
  
  
-     //src/idontknow
-     txt74: "de-This feature is coming soon",
+    //src/EditProfileEmployer
+    LegalCompanyName: "Rechtlicher Firmenname",
+    LegalCompanyAddress: "Rechtliche Firmenadresse",
+    City: "Stadt",
+    Industry: "Industrie",
+    NumberOfEmployees: "Anzahl Mitarbeiter",
+    txt59: "Sind Sie ISO 27-001 zertifiziert?",
+    txt60: "Legen Sie Ihre Unternehmensrichtlinie für Remote-Arbeit fest. Wie viele Tage gestatten Sie Ihren Mitarbeitern beispielsweise, aus der Ferne zu arbeiten? Welche Länder sind erlaubt?",
+    txt61: "Erlaubte Tage remote",
+    DisallowedCountries: "No-go Länder",
+    AllowedTimezones: "Erlaubter Zeitzonenunterschied",
+    NoPreference: "Keine Präferenz",
+    txt62: "max. Rückkehrzeit ins Büro in Stunden",
+    txt63: "Gibt es sonst noch etwas, das wir wissen sollten?",
+ 
+    //src/EditTrip
+    txt64: "Wählen Sie den Zeitraum Ihrer Reiseanfrage aus",
+    txt65: "Dauer (Tage)",
+    DestinationCountry: "Zielland",
+    DestinationRegion: "Zielregion",
+    txt66: "Haben Sie Kundentermine im Zielland?",
+    txt67: "Bleibt der Ort der Aufgabenvergabe im Land des Unternehmens?",
+    txt68: "Ist dies ein Grenzübergang (grenzübergreifendes Pendeln)?",
+    txt69: "Ich weiß es nicht",
+    txt70: "Wie viele Tage waren Sie schon in",
+    txt71: "in den letzten 12 Monaten?",
+    txt72: "Wie viele Tage waren Sie in den letzten 12 Monaten in einem anderen Land?",
+    Update: "Updaten",
+    PleaseWait: "Warten Sie...",
+    
+    
+    //src/Faq
+    txt73: "Oft gestellte Fragen",
  
  
-     //src/InviteEmployee
-     txt75: "de-Invite an employee of your organization to join rhome",
-     txt76: "de-After a successful signup, the employee will show up in the",
-     txt77: "de-general list of employees",
-     
-     
-     //src/Onboarding_Employee
-     Persona: "de-Persona",
-     Review: "de-Review",
-     EMail: "de-E-Mail",
-     Password: "de-Password",
-     txt78: "de-Company you work for",
-     txt79: "de-Citizenship (multiple possible)",
-     txt80: "de-Do you have signatory rights within your company?",
-     txt81: "de-Are you in a leadership role? (e.g. Managing Director)",
-     txt82: "de-Countries where you own property",
-     txt83: "de-Countries you have close bonds with (e.g. family, estate,",
-     txt84: "de-Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
-     txt85: "de-Anything else we should know?",
+    //src/idontknow
+    txt74: "Dieses Feature kommt bald.",
  
  
-     //src/Onboarding_Employer
-     Policy: "de-Policy",
-     txt86: "de-Country the company is registered in",
-     NumberofEmployees: "de-Number of Employees",
-     txt87: "de-Specify your company policy towards remote work. For instance, how many days do you allow employees to work remote? Which countries are allowed?",
-     txt88: "de-Number of allowed days",
-     txt89: "de-Specific No-Go countries for your employees",
-     txt90: "de-Max. Return-to-office time in hours (e.g. max. 24hrs to return to office)",
-     txt91: "de-Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify them here.",
-     txt92: "de-Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
-     txt93: "de-Anything else we should know?",
-     
- 
-     
-     //src/Onboarding_Rhomer_iframe
-     txt94: "de-Where are you going?",
-     txt95: "de-We will help you plan the trip from 0 to 100.",
-     txt96: "de-Have a specific destination in mind? If not.. try Fuerteventura, Spain!",
-     txt97: "de-Is there a specific reason? (family, wife's origin, ..)",
-     txt98: "de-For how long are you planning to stay?",
-     txt99: "de-Pick the start/end date of your travel",
-     txt100: "de-You are looking to go to",
-     for: "de-for",
-     txt101: "de-As reason you mention:",
-     txt102: "de-Sounds like an awesome plan!",
-     txt103: "de-The preliminary assessment leads us to the conclusion that further information is required.",
-     ContinueToSignup: "de-Continue to signup",
-     days: "de-days",
- 
-     //src/ProfileEmployee
-     AboutMe: "de-About me",
-     LocationDetails: "de-Location Details",
-     EmploymentDetails: "de-Employment Details",
-     
-     
-     //src/ProfileEmployer
-     CompanyDetails: "de-Company Details",
-     CompanyRules: "de-Company Rules",
-     txt104: "de-About the company",
- 
-     //src/Statistics
-     txt105: "de-Total number of employees and days per country",
-     TotalEmployees: "de-Total employees",
-     TotalDays: "de-Total days",
-     txt106: "de-Total number of employees",
+    //src/InviteEmployee
+    txt75: "Laden Sie einen Mitarbeiter Ihrer Organisation ein, rhome beizutreten",
+    txt76: "Nach erfolgreicher Anmeldung erscheint der Mitarbeiter in",
+    txt77: "Liste von Mitarbeiter",
+    
+    
+    //src/Onboarding_Employee
+    Persona: "de-Persona",
+    Review: "de-Review",
+    EMail: "E-Mail",
+    Password: "Passwort",
+    txt78: "Firma",
+    txt79: "Staatsangehörigkeit (mehrere möglich)",
+    txt80: "Haben Sie Unterschriftsrechte in Ihrer Firma?",
+    txt81: "Sind Sie in einer Führungsrolle? (z. B. Geschäftsführer)",
+    txt82: "Länder, in denen Sie Immobilien/Grundstücke besitzen",
+    txt83: "Länder, zu denen Sie enge Bindungen haben (z.B. Familie, Nachlass, ..)",
+    txt84: "Danke - das ist alles, was wir jetzt brauchen. Bitte überprüfen Sie Ihre Eingabe und klicken Sie auf „Senden“, um die Erstellung Ihres Kontos abzuschließen.",
+    txt85: "Gibt es sonst noch etwas, das wir wissen sollten?",
  
  
-     //src/Trip
-     txt107: "de-Awesome - it looks like your trip is approved!",
-     txt108: "de-The employer is notified",
+    //src/Onboarding_Employer
+    Policy: "Policy",
+    txt86: "Land, in dem das Unternehmen registriert ist",
+    NumberofEmployees: "Anzahl Mitarbeiter",
+    txt87: "Legen Sie Ihre Unternehmensrichtlinie für Remote-Arbeit fest. Wie viele Tage gestatten Sie Ihren Mitarbeitern beispielsweise, aus der Ferne zu arbeiten? Welche Länder sind erlaubt?",
+    txt88: "Anzahl erlaubter Tage remote",
+    txt89: "No-go Länder",
+    txt90: "max. Rückkehrzeit ins Büro in Stunden",
+    txt91: "Optional: Wenn Sie spezielle Regeln oder eine interne Richtlinie bezüglich Fernarbeit aus dem Ausland haben, geben Sie diese hier an.",
+    txt92: "Danke - das ist alles, was wir jetzt brauchen. Bitte überprüfen Sie Ihre Eingabe und klicken Sie auf „Senden“, um die Erstellung Ihres Kontos abzuschließen.",
+    txt93: "Gibt es sonst noch etwas, das wir wissen sollten?",
+
+ 
+    
+    //src/Onboarding_Rhomer_iframe
+    txt94: "Wohin soll es gehen?",
+    txt95: "Wir helfen Ihnen bei der Reiseplanung von A bis Z.",
+    txt96: "Haben Sie ein bestimmtes Ziel im Auge? Wenn nicht ... versuchen Sie Fuerteventura, Spanien!",
+    txt97: "Gibt es einen bestimmten Grund? (Familie, Herkunft der Frau, ..)",
+    txt98: "Wie lange planen Sie zu bleiben?",
+    txt99: "Wählen Sie das Start-/Enddatum Ihrer Reise",
+    txt100: "Sie möchten nach",
+    for: "für",
+    txt101: "Als Grund nennen Sie:",
+    txt102: "Klingt nach einem guten Plan!",
+    txt103: "Das vorläufige Assessment führt uns zu dem Schluss, dass weitere Informationen erforderlich sind.",
+    ContinueToSignup: "Weiter zur Registrierung",
+    days: "Tage",
+ 
+    //src/ProfileEmployee
+    AboutMe: "Über mich",
+    LocationDetails: "Ortsdetails",
+    EmploymentDetails: "Beschäftigung-Details",
+    
+    
+    //src/ProfileEmployer
+    CompanyDetails: "Details zur Firma",
+    CompanyRules: "Firmenregeln",
+    txt104: "Über die Firma",
+ 
+    //src/Statistics
+    txt105: "Gesamtzahl der Mitarbeiter und Tage pro Land",
+    TotalEmployees: "Gesamtzahl an Mitarbeitern",
+    TotalDays: "Gesamtzahl an Tagen",
+    txt106: "Gesamtzahl an Mitarbeiter",
+ 
+ 
+    //src/Trip
+    txt107: "Super - es sieht so aus, als wäre Ihre Reiseanfrage genehmigt worden!",
+    txt108: "Der Arbeitgeber wurde benachrichtigt",
 
 
-     //src/layout/footer/Footer
-    Support: "de-Support",
-    Home: "de-Home",
-    Consultation: "de-Consultation",
-    Dashboard: "de-Dashboard",
-    AboutUs: "de-About Us",
-    TripRequests: "de-Trip Requests",
-    FAQs: "de-FAQs",
+    //src/layout/footer/Footer
+    Support: "Support",
+    Home: "Home",
+    Consultation: "Consultation",
+    Dashboard: "Dashboard",
+    AboutUs: "Über uns",
+    TripRequests: "Reiseanfragen",
+    FAQs: "FAQ",
 
 
     //faq
-    General: "de-General",
-    Employer: "de-Employer",
-    Employee: "de-Employee",
+    General: "Allgemein",
+    Employer: "Arbeitgeber",
+    Employee: "Arbeitnehmer",
 
     //qa
     //gen
@@ -853,11 +853,11 @@ const messages = {
 
 
 
-    CompanyRole1: "de-Company Role...",
-    Select1: "de-Select...",
-    Select2: "de-Select country...",
-    Select3: "de-Select disallowed countries...",
-    txt109: "de-E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?",
+    CompanyRole1: "Rolle in der Firma...",
+    Select1: "Auswählen...",
+    Select2: "Land auswählen...",
+    Select3: "No-go Länder auswählen...",
+    txt109: "Bsp.: Wie viele Tage dürfen Ihre Mitarbeiter von einem anderen Land aus remote arbeiten? Welche Länder sind No-Go-Länder?",
 
 
 

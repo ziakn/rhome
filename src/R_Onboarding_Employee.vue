@@ -349,7 +349,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("Are you in a sales role?")}}</label><br />
+                <label class="form-label">{{$t("txt55")}}</label><br />
 
                 <el-select
                   v-model="selectSalesRole"
