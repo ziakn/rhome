@@ -100,6 +100,100 @@
 
 
   <div v-if="!this.isEmployer" class="card">
+    <!--begin::Header-->
+    <div class="card-header align-items-center border-0 mt-4">
+
+
+    </div>
+    <!--end::Header-->
+
+    <!--begin::Body-->
+    <div class="card-body pt-5">
+      <!--begin::Timeline-->
+      <div class="timeline-label">
+        <!--begin::Item-->
+        <div class="timeline-item">
+          <!--begin::Label-->
+          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+          <!--end::Label-->
+
+          <!--begin::Badge-->
+          <div class="timeline-badge">
+            <i class="fa fa-genderless text-warning fs-1"></i>
+          </div>
+          <!--end::Badge-->
+
+          <!--begin::Text-->
+          <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
+           Create a new trip below
+          </div>
+          <!--end::Text-->
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="timeline-item">
+          <!--begin::Label-->
+          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+          <!--end::Label-->
+
+          <!--begin::Badge-->
+          <div class="timeline-badge">
+            <i class="fa fa-genderless text-success fs-1"></i>
+          </div>
+          <!--end::Badge-->
+
+          <!--begin::Content-->
+          <div class="timeline-content d-flex">
+            <span class="fw-bolder text-gray-800 ps-3">We automatically assess the request and let your employer know</span>
+          </div>
+          <!--end::Content-->
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="timeline-item">
+          <!--begin::Label-->
+          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+          <!--end::Label-->
+
+          <!--begin::Badge-->
+          <div class="timeline-badge">
+            <i class="fa fa-genderless text-danger fs-1"></i>
+          </div>
+          <!--end::Badge-->
+
+          <!--begin::Desc-->
+          <div class="timeline-content fw-bolder text-gray-800 ps-3">
+            The employer fixes any outstanding issues and accepts your request.
+          </div>
+          <!--end::Desc-->
+        </div>
+        <!--end::Item-->
+
+        <!--begin::Item-->
+        <div class="timeline-item">
+          <!--begin::Label-->
+          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+          <!--end::Label-->
+
+          <!--begin::Badge-->
+          <div class="timeline-badge">
+            <i class="fa fa-genderless text-primary fs-1"></i>
+          </div>
+          <!--end::Badge-->
+
+          <!--begin::Text-->
+          <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
+            We help you with checklists to actually plan the trip!
+          </div>
+          <!--end::Text-->
+        </div>
+        <!--end::Item-->
+      </div>
+      <!--end::Timeline-->
+    </div>
+  <!--end: List Widget 5-->
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
         <h2 class="fs-2x fw-bolder mb-10">Welcome rhome!</h2>
