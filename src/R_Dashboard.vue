@@ -338,6 +338,9 @@
         <!--end::Table container-->
 
       </div>
+      <div>
+        <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" />
+      </div>      
     </div>
   </div>
 
@@ -351,6 +354,7 @@ import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
+import 'v-calendar/dist/style.css';
 
 import {CountUp} from "@/assets/countUp";
 
@@ -366,6 +370,8 @@ export default defineComponent({
       invite_mail: "",
       modal: null,
       currentTripRequest: {},
+      calendarAttrs: [],        
+      colors: ['yellow', 'red', 'blue', 'green', "orange", "purple", "pink"],
     }
   },
   async mounted() {
@@ -383,6 +389,17 @@ export default defineComponent({
     });
     useUserService.getTrips().then((data) => {
       that.tripsData1 = data || [];
+      for (let i in data) {
+        let col = this.rndElement(this.colors)
+        this.calendarAttrs[i] = {
+          ["highlight"]: {
+            start: {color: col, fillMode: 'outline'},
+            base: {color: col, fillMode: 'light'},
+            end: {color: col, fillMode: 'outline'}
+          }
+        };
+        this.calendarAttrs[i]["dates"] = {["start"]: new Date(data[i]["start_date"]), ["end"]: new Date(data[i]["end_date"])};
+      };
     });
     console.log(this.tripsData1);
     const requestsCount = this.$refs.request;
@@ -395,6 +412,12 @@ export default defineComponent({
     }
   },
   methods: {
+    rnd (a, b) {
+      return Math.floor((b - a + 1) * Math.random()) + a
+    },
+    rndElement (arr) {
+      return arr[this.rnd(0, arr.length - 1)]
+    },
     send_invite() {
       this.modal.hide();
       useUserService.sendInvite({"email": this.invite_mail}).then((data) => {
