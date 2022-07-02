@@ -7,21 +7,21 @@
     <!--begin::Menu item-->
     <div class="menu-item px-5">
       <div class="menu-content text-muted pb-2 px-5 fs-7 text-uppercase">
-        Payments
+        {{$t("Payments")}}
       </div>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a href="#" class="menu-link px-5"> Create invoice </a>
+      <a href="#" class="menu-link px-5"> {{$t("reateInvoice")}} </a>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
       <a href="#" class="menu-link flex-stack px-5">
-        Create payments
+        {{$t("CreatePayments")}}
 
         <i
           class="fas fa-exclamation-circle ms-2 fs-7"
@@ -39,7 +39,7 @@
       data-kt-menu-placement="left-start"
     >
       <a href="#" class="menu-link px-5">
-        <span class="menu-title">Subscription</span>
+        <span class="menu-title">{{$t("Subscription")}}</span>
         <span class="menu-arrow"></span>
       </a>
 
@@ -47,19 +47,19 @@
       <div class="menu-sub menu-sub-dropdown w-175px py-4">
         <!--begin::Menu item-->
         <div class="menu-item px-3">
-          <a href="#" class="menu-link px-5"> Apps </a>
+          <a href="#" class="menu-link px-5"> {{$t("Apps")}} </a>
         </div>
         <!--end::Menu item-->
 
         <!--begin::Menu item-->
         <div class="menu-item px-3">
-          <a href="#" class="menu-link px-5"> Billing </a>
+          <a href="#" class="menu-link px-5"> {{$t("Billing")}} </a>
         </div>
         <!--end::Menu item-->
 
         <!--begin::Menu item-->
         <div class="menu-item px-3">
-          <a href="#" class="menu-link px-5"> Statements </a>
+          <a href="#" class="menu-link px-5"> {{$t("Statements")}} </a>
         </div>
         <!--end::Menu item-->
 
@@ -85,7 +85,7 @@
                 class="form-check-label text-muted fs-6"
                 for="kt_user_menu_notifications"
               >
-                Notifications
+                {{$t("Notifications")}}
               </span>
             </label>
           </div>
@@ -103,26 +103,26 @@
     <!--begin::Menu item-->
     <div class="menu-item px-5">
       <div class="menu-content text-muted pb-2 px-5 fs-7 text-uppercase">
-        Account
+        {{$t("Account")}}
       </div>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a href="#" class="menu-link px-5"> Reports </a>
+      <a href="#" class="menu-link px-5"> {{$t("Reports")}} </a>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
     <div class="menu-item px-5 my-1">
-      <a href="#" class="menu-link px-5"> Account Settings </a>
+      <a href="#" class="menu-link px-5"> {{$t("AccountSettings")}} </a>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a href="#" class="menu-link text-danger px-5"> Delete customer </a>
+      <a href="#" class="menu-link text-danger px-5"> {{$t("DeleteCustomer")}} </a>
     </div>
     <!--end::Menu item-->
   </div>

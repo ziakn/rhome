@@ -16,7 +16,7 @@
         <!--begin::Username-->
         <div class="d-flex flex-column">
           <div class="fw-bolder d-flex align-items-center fs-4">
-            Instant Support
+            {{$t("instantsupport")}}
           </div>
         </div>
         <!--end::Username-->
@@ -34,7 +34,7 @@
         <div class="symbol symbol-50px mx-2 mt-1">
           <i class="bi bi-whatsapp text-success fs-2 mt-1"></i>
         </div>
-        Whatsapp 
+        {{$t("Whatsapp")}}
       </a>
     </div>
     <!--end::Menu item-->

@@ -9,15 +9,15 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
 
             <div class="card-header border-0">
-              <h2 class="fw-bolder text-dark">Checklist for your journey</h2>
-              <p>The following checklist ensures you are ready and prepared for your journey. This includes compliance topics that are mandatory, but also simple checks for whether you have good Wifi or a good place to work in your destination country.</p>
-              <p>We encourage you to go through this checklist!</p>
+              <h2 class="fw-bolder text-dark">{{$t("txt18")}}</h2>
+              <p>{{$t("txt19")}}</p>
+              <p>{{$t("txt20")}}</p>
             </div>
 
 
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">To Do - Basics [MANDATORY]</h3>
+              <h3 class="card-title fw-bolder text-dark">{{$t("txt21")}}</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -41,6 +41,7 @@
             <div class="card-body pt-2">
               <template v-for="(item, index) in listBasic" :key="index">
                 <!--begin::Item-->
+                {{console.log(item)}}
                 <div :class="{ 'mb-7': listBasic.length - 1 !== index }" class="d-flex align-items-center">
                   <span class="bullet bullet-vertical h-40px" :class="item.checked ? `bg-${item.color}` : `bg-secondary`"></span>
 
@@ -86,7 +87,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">To Do - Stay & Work</h3>
+              <h3 class="card-title fw-bolder text-dark">{{$t("txt22")}}</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->
@@ -155,7 +156,7 @@
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
             <!--begin::Header-->
             <div class="card-header border-0">
-              <h3 class="card-title fw-bolder text-dark">To Do - Community & Fun</h3>
+              <h3 class="card-title fw-bolder text-dark">{{$t("txt23")}}</h3>
 
               <div class="card-toolbar">
                 <!--begin::Menu-->

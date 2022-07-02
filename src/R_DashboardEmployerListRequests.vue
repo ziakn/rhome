@@ -7,9 +7,9 @@
         <!--begin::Header-->
         <div class="card-header border-0 pt-5">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Pending trip requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">{{$t("txt42")}}</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ pendingData.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">{{$t("txt43")}} {{ pendingData.length }} {{$t("")}}requests</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -46,11 +46,11 @@
                     <input class="form-check-input" type="checkbox" @change=" checkedRows = checkedRows.length === 6 ? [] : [0, 1, 2, 3, 4, 5] " />
                   </div>
                 </th>-->
-                <th class="min-w-150px" style="text-align: left!important;">Name</th>
-                <th class="min-w-140px">Status</th>
-                <th class="min-w-120px">Destination</th>
-                <th class="min-w-120px">Days</th>
-                <th class="min-w-120px">Risk</th>
+                <th class="min-w-150px" style="text-align: left!important;">{{$t("Name")}}</th>
+                <th class="min-w-140px">{{$t("Status")}}</th>
+                <th class="min-w-120px">{{$t("Destination")}}</th>
+                <th class="min-w-120px">{{$t("Days")}}</th>
+                <th class="min-w-120px">{{$t("Risk")}}</th>
                 <th class="min-w-100px text-end"></th>
               </tr>
               </thead>
@@ -62,13 +62,13 @@
               <tr v-if="this.loading" style="position: relative; height:50px;">
                 <div style="position: absolute; left:50%">
                   <div class="spinner-border" role="status">
-                    <span class="sr-only">Loading...</span>
+                    <span class="sr-only">{{$t("Loading")}}...</span>
                   </div>
                 </div>
               </tr>
 
               <tr v-if="pendingData.length == 0">
-                <td style="text-align: left!important;">None.</td>
+                <td style="text-align: left!important;">{{$t("None")}}.</td>
               </tr>
 
               <template v-for="(item, index) in pendingData" :key="index">
@@ -153,7 +153,7 @@
                     </a>-->
                     <router-link :to="'/approve_request/' + item.id"
                                  class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">
-                      More
+                      {{$t("More")}}
                     </router-link>
                   </td>
                 </tr>
@@ -173,9 +173,9 @@
         <!--begin::Header-->
         <div class="card-header border-0 pt-8">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Consultation trip requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">{{$t("txt44")}}</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ consultationData.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">{{$t("txt45")}} {{ consultationData.length }} {{$t("requests")}}</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -207,11 +207,11 @@
               <!--begin::Table head-->
               <thead>
               <tr class="fw-bolder text-muted">
-                <th class="min-w-150px" style="text-align: left!important;">Name</th>
-                <th class="min-w-140px">Status</th>
-                <th class="min-w-120px">Destination</th>
-                <th class="min-w-120px">Days</th>
-                <th class="min-w-120px">Risk</th>
+                <th class="min-w-150px" style="text-align: left!important;">{{$t("Name")}}</th>
+                <th class="min-w-140px">{{$t("Status")}}</th>
+                <th class="min-w-120px">{{$t("Destination")}}</th>
+                <th class="min-w-120px">{{$t("Days")}}</th>
+                <th class="min-w-120px">{{$t("Risk")}}</th>
                 <th class="min-w-100px text-end"></th>
               </tr>
               </thead>
@@ -223,13 +223,13 @@
               <tr v-if="this.loading" style="position: relative; height:50px;">
                 <div style="position: absolute; left:50%">
                   <div class="spinner-border" role="status">
-                    <span class="sr-only">Loading...</span>
+                    <span class="sr-only">{{$t("Loading")}}...</span>
                   </div>
                 </div>
               </tr>
 
               <tr v-if="consultationData.length == 0">
-                <td style="text-align: left!important;">None.</td>
+                <td style="text-align: left!important;">{{$t("None")}}.</td>
               </tr>
 
               <template v-for="(item, index) in consultationData" :key="index">
@@ -306,7 +306,7 @@
                     </a>-->
                     <router-link :to="'/approve_request/' + item.id"
                                  class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">
-                      More
+                      {{$t("More")}}
                     </router-link>
                   </td>
                 </tr>
@@ -326,9 +326,9 @@
         <!--begin::Header-->
         <div class="card-header border-0 pt-8">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Approved trip requests</span>
+            <span class="card-label fw-bolder fs-3 mb-1">{{$t("txt46")}}</span>
 
-            <span class="text-muted mt-1 fw-bold fs-7">In total {{ approvedData.length }} requests</span>
+            <span class="text-muted mt-1 fw-bold fs-7">{{$t("txt43")}} {{ approvedData.length }} {{$t("request")}}s</span>
           </h3>
           <div class="card-toolbar">
             <!--begin::Menu-->
@@ -360,11 +360,11 @@
               <!--begin::Table head-->
               <thead>
               <tr class="fw-bolder text-muted">
-                <th class="min-w-150px" style="text-align: left!important;">Name</th>
-                <th class="min-w-140px">Status</th>
-                <th class="min-w-120px">Destination</th>
-                <th class="min-w-120px">Days</th>
-                <th class="min-w-120px">Risk</th>
+                <th class="min-w-150px" style="text-align: left!important;">{{$t("Name")}}</th>
+                <th class="min-w-140px">{{$t("Status")}}</th>
+                <th class="min-w-120px">{{$t("Destination")}}</th>
+                <th class="min-w-120px">{{$t("Days")}}</th>
+                <th class="min-w-120px">{{$t("Risk")}}</th>
                 <th class="min-w-100px text-end"></th>
               </tr>
               </thead>
@@ -376,13 +376,13 @@
               <tr v-if="this.loading" style="position: relative; height:50px;">
                 <div style="position: absolute; left:50%">
                   <div class="spinner-border" role="status">
-                    <span class="sr-only">Loading...</span>
+                    <span class="sr-only">{{$t("Loading")}}...</span>
                   </div>
                 </div>
               </tr>
 
               <tr v-if="approvedData.length == 0">
-                <td style="text-align: left!important;">None.</td>
+                <td style="text-align: left!important;">{{$t("None")}}.</td>
               </tr>
 
               <template v-for="(item, index) in approvedData" :key="index">
@@ -457,7 +457,7 @@
                     </a>-->
                     <router-link :to="'/approve_request/' + item.id"
                                  class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm">
-                      More
+                      {{$t("More")}}
                     </router-link>
                   </td>
                 </tr>
@@ -481,13 +481,13 @@
                style="display:inline-flex;float:right;">
             <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-primary"></div>
-            <span class="px-2">Destination of trip</span>
+            <span class="px-2">{{$t("txt47")}}</span>
           </div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success"
                style="display:inline-flex;float:right;">
             <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-success"></div>
-            <span class="px-2">Origin country of company</span>
+            <span class="px-2">{{$t("txt48")}}</span>
           </div>
         </div>
       </div>
@@ -497,7 +497,7 @@
         <div class="modal-dialog">
           <div class="modal-content">
             <div class="modal-header">
-              <h3 class="fow-bold">Risk</h3>
+              <h3 class="fow-bold">{{$t("Risk")}}</h3>
               <!--begin::Close-->
               <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
                 <span class="svg-icon svg-icon-2x"></span>
@@ -507,13 +507,13 @@
 
             <div class="modal-body">
               <p class="fs-5">
-                This request is considered high risk, find out why it is, and what to do to fix it in the checklist
-                <router-link :to="'/approve_request/' + currentTripRequest.id">[here]</router-link>
+                {{$t("txt49")}}
+                <router-link :to="'/approve_request/' + currentTripRequest.id">{{$t("here")}}</router-link>
               </p>
             </div>
 
             <div class="modal-footer">
-              <button class="btn btn-light" data-bs-dismiss="modal" type="button">Close</button>
+              <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{$t("Close")}}</button>
             </div>
           </div>
         </div>
@@ -527,7 +527,7 @@
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h3 class="fow-bold">Risk</h3>
+            <h3 class="fow-bold">{{$t("Risk")}}</h3>
             <!--begin::Close-->
             <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" aria-label="Close" data-bs-dismiss="modal">
               <span class="svg-icon svg-icon-2x"></span>
@@ -537,13 +537,13 @@
 
           <div class="modal-body">
             <p class="fs-5">
-              This request is considered high risk, find out why it is, and what to do to fix it in the checklist
-              <router-link :to="'/approve_request/' + currentTripRequest.id">[here]</router-link>
+              {{$t("txt50")}}
+              <router-link :to="'/approve_request/' + currentTripRequest.id">{{$t("here")}}</router-link>
             </p>
           </div>
 
           <div class="modal-footer">
-            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">{{$t("Close")}}</button>
           </div>
         </div>
       </div>

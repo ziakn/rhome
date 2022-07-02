@@ -23,7 +23,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Account</h3>
+              <h3 class="stepper-title">{{$t("Account")}}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -44,7 +44,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Persona</h3>
+              <h3 class="stepper-title">{{$t("Persona")}}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -65,7 +65,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">Review</h3>
+              <h3 class="stepper-title">{{$t("Review")}}</h3>
             </div>
             <!--end::Label-->
 
@@ -101,7 +101,7 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
-                <label class="form-label">E-Mail</label>
+                <label class="form-label">{{$t("EMail")}}</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
@@ -126,7 +126,7 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10" data-kt-password-meter="true">
                 <!--begin::Label-->
-                <label class="form-label">Password</label>
+                <label class="form-label">{{$t("Password")}}</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
@@ -173,7 +173,7 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                <label class="form-label">Name</label>
+                <label class="form-label">{{$t("Name")}}</label>
                 <Field
                   type="text"
                   class="form-control form-control-solid"
@@ -190,7 +190,7 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Company you work for</label>
+                <label class="form-label">{{$t("txt78")}}</label>
                 <Field
                   type="text"
                   class="form-control form-control-solid"
@@ -220,7 +220,7 @@
               </div> -->
 
               <div class="fv-row mb-10">
-                <label class="form-label">Residency</label>
+                <label class="form-label">{{$t("Residency")}}</label>
                 <Field
                   type="text"
                   class="form-control form-control-solid"
@@ -235,9 +235,26 @@
                 </div>
               </div>
 
+<!-- TEST I18N -->
+              <!-- <div class="fv-row mb-10">
+                <label class="form-label">{{$t('about')}}</label>
+                <Field
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="residency"
+                  placeholder=""
+                  value=""
+                />
+                <div class="fv-plugins-message-container">
+                  <div class="fv-help-block">
+                    <ErrorMessage name="residency" />
+                  </div>
+                </div>
+               </div>  -->
+
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >Citizenship (multiple possible)</label
+                  >{{$t("txt79")}}</label
                 >
                 <!--<Field type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
                 <Field
@@ -270,12 +287,12 @@
               </div> -->
 
               <div class="fv-row mb-10">
-                <label class="form-label">Company Role</label>
+                <label class="form-label">{{$t("CompanyRole")}}</label>
                     <select
                     class="form-control form-select form-control-solid"
                     name="role"
                     data-control="select2"
-                    data-placeholder="Select role..."
+                    :data-placeholder="$t('CompanyRole1')"
                     id="roleselect"
                     >
                     <option></option>
@@ -303,50 +320,50 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >Do you have signatory rights within your company?</label
+                  >{{$t("txt80")}}</label
                 >
 
                 <el-select
                   v-model="selectSignatoryRights"
-                  placeholder="Select..."
+                  :placeholder="$t('Select1')"
                   name="signatory_rights"
                 >
-                  <el-option label="Yes" value="yes">Yes</el-option>
-                  <el-option label="No" value="no">No</el-option>
+                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                  <el-option label="No" value="no">{{$t("No")}}</el-option>
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >Are you in a leadership role? (e.g. Managing Director)</label
+                  >{{$t("txt81")}}</label
                 >
 
                 <el-select
                   v-model="selectLeadershipRole"
-                  placeholder="Select..."
+                  :placeholder="$t('Select1')"
                   name="leadership_role"
                 >
-                  <el-option label="Yes" value="yes">Yes</el-option>
-                  <el-option label="No" value="no">No</el-option>
+                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                  <el-option label="No" value="no">{{$t("No")}}</el-option>
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">Are you in a sales role?</label><br />
+                <label class="form-label">{{$t("Are you in a sales role?")}}</label><br />
 
                 <el-select
                   v-model="selectSalesRole"
-                  placeholder="Select..."
+                  :placeholder="$t('Select1')"
                   name="sales_role"
                 >
-                  <el-option label="Yes" value="yes">Yes</el-option>
-                  <el-option label="No" value="no">No</el-option>
+                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                  <el-option label="No" value="no">{{$t("No")}}</el-option>
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >Countries where you own property</label
+                  >{{$t("txt82")}}</label
                 >
                 <input
                   type="text"
@@ -365,7 +382,7 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >Countries you have close bonds with (e.g. family, estate,
+                  >{{$t("txt83")}}
                   ...)</label
                 >
                 <Field
@@ -387,8 +404,7 @@
 
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
-              Thank you - this is all we need for now. Please review your input,
-              and click submit to finish creating your account.
+              {{$t("txt84")}}
               <Datatable
                 :table-header="tableHeader"
                 :table-data="tableData1"
@@ -422,7 +438,7 @@
               <!--begin::Input group-->
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                  >Anything else we should know?</label
+                  >{{$t("txt85")}}</label
                 >
                 <el-input
                   v-model="comment"
@@ -448,7 +464,7 @@
                 data-kt-stepper-action="previous"
                 @click="prev_step"
               >
-                Back
+                {{$t("Back")}}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -461,9 +477,9 @@
                 data-kt-stepper-action="submit"
                 @click="submit"
               >
-                <span class="indicator-label"> Submit </span>
+                <span class="indicator-label"> {{$t("Submit")}} </span>
                 <span class="indicator-progress">
-                  Please wait...
+                  {{$t("PleaseWait")}}...
                   <span
                     class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
@@ -477,7 +493,7 @@
                 data-kt-stepper-action="next"
                 @click="next_step"
               >
-                Continue
+                {{$t("Continue")}}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -503,7 +519,6 @@ import { useRouter } from "vue-router";
 import Tagify from '@yaireo/tagify';
 import $ from 'jquery';
 import select2 from 'select2'
-// import roleselect from "roleselect"
 import { ErrorMessage, Field, Form } from "vee-validate";
 import * as yup from 'yup';
 import { PasswordMeterComponent } from "@/assets/ts/components";

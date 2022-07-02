@@ -7,7 +7,7 @@
     <!--begin::Heading-->
     <div class="menu-item px-3">
       <div class="menu-content text-muted pb-2 px-3 fs-7 text-uppercase">
-        Contacts
+        {{$t("Contacts")}}
       </div>
     </div>
     <!--end::Heading-->
@@ -20,7 +20,7 @@
         data-bs-toggle="modal"
         data-bs-target="#kt_modal_users_search"
       >
-        Add Contact
+        {{$t("AddContact")}}
       </a>
     </div>
     <!--end::Menu item-->
@@ -33,7 +33,7 @@
         data-bs-toggle="modal"
         data-bs-target="#kt_modal_invite_friends"
       >
-        Invite Contacts
+        {{$t("InviteContacts")}}
 
         <i
           class="fas fa-exclamation-circle ms-2 fs-7"
@@ -52,7 +52,7 @@
       data-kt-menu-flip="left, center, top"
     >
       <a href="#" class="menu-link px-3">
-        <span class="menu-title">Groups</span>
+        <span class="menu-title">{{$t("Groups")}}</span>
         <span class="menu-arrow"></span>
       </a>
 
@@ -66,7 +66,7 @@
             data-bs-toggle="tooltip"
             title="Coming soon"
           >
-            Create Group
+            {{$t("CreateGroup")}}
           </a>
         </div>
         <!--end::Menu item-->
@@ -79,7 +79,7 @@
             data-bs-toggle="tooltip"
             title="Coming soon"
           >
-            Invite Members
+            {{$t("InviteMembers")}}
           </a>
         </div>
         <!--end::Menu item-->
@@ -92,7 +92,7 @@
             data-bs-toggle="tooltip"
             title="Coming soon"
           >
-            Settings
+            {{$t("Settings")}}
           </a>
         </div>
         <!--end::Menu item-->
@@ -109,7 +109,7 @@
         data-bs-toggle="tooltip"
         title="Coming soon"
       >
-        Settings
+        {{$t("Settings")}}
       </a>
     </div>
     <!--end::Menu item-->

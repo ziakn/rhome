@@ -21,7 +21,8 @@
         <div v-if="item.heading" class="menu-item">
           <div class="menu-content pt-8 pb-2">
             <span class="menu-section text-muted text-uppercase fs-8 ls-1">
-              {{ translate(item.heading) }}
+              <!-- {{ translate(item.heading) }} -->
+             {{ $te(item.heading) }}
             </span>
           </div>
         </div>
@@ -49,9 +50,12 @@
                     <inline-svg :src="menuItem.svgIcon" />
                   </span>
                 </span>
-                <span class="menu-title">{{
+                <span class="menu-title">
+                  <!-- {{
                   translate(menuItem.heading)
-                }}</span>
+                }} -->
+                {{ $te(menuItem.heading) }}
+                </span>
               </router-link>
             </div>
           </template>
@@ -79,9 +83,12 @@
                   <inline-svg :src="menuItem.svgIcon" />
                 </span>
               </span>
-              <span class="menu-title">{{
+              <span class="menu-title">
+                <!-- {{
                 translate(menuItem.sectionTitle)
-              }}</span>
+              }} -->
+              {{ $te(menuItem.sectionTitle) }}
+              </span>
               <span class="menu-arrow"></span>
             </span>
             <div
@@ -187,6 +194,7 @@ import { version } from "@/core/helpers/documentation";
 import { asideMenuIcons } from "@/core/helpers/config";
 import MainMenuConfig from "@/core/config/MainMenuConfig";
 
+
 export default defineComponent({
   name: "kt-menu",
   components: {},
@@ -200,6 +208,7 @@ export default defineComponent({
         scrollElRef.value.scrollTop = 0;
       }
     });
+
 
     const translate = (text) => {
       if (te(text)) {
