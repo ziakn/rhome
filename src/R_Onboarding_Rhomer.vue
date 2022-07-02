@@ -23,7 +23,7 @@
             <div class="flex-column current" data-kt-stepper-element="content">
               <span class="d-inline-block position-relative mb-10">
                 <span class="d-inline-block mb-1 fs-2 fw-bolder">
-                  Where are you going?
+                  {{$t("txt94")}}
                 </span>
                 <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
               </span>
@@ -59,7 +59,7 @@
             <div class="flex-column" data-kt-stepper-element="content">
               <span class="d-inline-block position-relative mb-10">
                 <span class="d-inline-block mb-1 fs-2 fw-bolder">
-                  Is there a specific reason? (family, wife's origin, ..)
+                  {{$t("txt97")}}
                 </span>
                 <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
               </span>
@@ -81,14 +81,14 @@
             <div class="flex-column" data-kt-stepper-element="content">
               <span class="d-inline-block position-relative mb-10">
                 <span class="d-inline-block mb-1 fs-2 fw-bolder">
-                  For how long are you planning to stay?
+                  {{$t("txt98")}}
                 </span>
                 <span class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
               </span>
 
               <div class="fv-row mb-10">
                 <div class="fv-row mb-10">
-                  <label class="form-label">Pick the start/end date of your travel</label><br>
+                  <label class="form-label">{{$t("txt99")}}</label><br>
                   <input class="form-control form-control-solid" placeholder="Pick date range" id="kt_daterangepicker_1"/>
                 </div>
               </div>
@@ -99,10 +99,10 @@
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10 text-center">
                 <p class="fs-3">
-                  You are looking to go to <b>{{ destination_country }}, {{ destination_region }}</b> for <b>{{ diffDays }}</b> days.
+                  {{$t("txt100")}} <b>{{ destination_country }}, {{ destination_region }}</b> {{$t("for")}} <b>{{ diffDays }}</b> {{$t("days")}}.
                   <br>
                   <span v-if="reason">
-                    As reason you mention: {{ reason }}
+                    {{$t("txt101")}} {{ reason }}
                   </span>
                 </p>
 
@@ -114,10 +114,10 @@
                     <inline-svg src="media/icons2/stockholm/Navigation/Check.svg" />
                 </span>
                 <p>
-                  Sounds like an awesome plan!
+                  {{$t("txt102")}}
                 </p>
                 <p>
-                  The preliminary assessment leads us to the conclusion that further information is required.
+                  {{$t("txt103")}}
                 </p>
               </div>
             </div>
@@ -136,7 +136,7 @@
                 data-kt-stepper-action="previous"
                 @click="goBack"
               >
-                Back
+                {{$t("Back")}}
               </button>
               
               <router-link to="/idontknow">
@@ -144,7 +144,7 @@
                   type="button"
                   class="btn btn-light"
                 >
-                  I dont know
+                  {{$t("txt31")}}
                 </button>
               </router-link>
             </div>
@@ -158,9 +158,9 @@
                 data-kt-stepper-action="submit"
                 @click="submit"
               >
-                <span class="indicator-label"> Continue to signup </span>
+                <span class="indicator-label"> {{$t("ContinueToSignup")}} </span>
                 <span class="indicator-progress">
-                  Please wait...
+                  {{$t("txt35")}}...
                   <span
                     class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
@@ -173,7 +173,7 @@
                 data-kt-stepper-action="next"
                 @click="goNext"
               >
-                Continue
+                {{$t("Continue")}}
               </button>
             </div>
             <!--end::Wrapper-->

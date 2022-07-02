@@ -42,7 +42,7 @@
             class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 mx-3 mb-3"
           >
             <div class="fs-6 fw-bolder text-gray-700">{{ avgEarnings }}</div>
-            <div class="fw-bold text-gray-400">Avg. Earnings</div>
+            <div class="fw-bold text-gray-400">{{$t("AvgEarnings")}}</div>
           </div>
           <!--end::Stats-->
 
@@ -51,7 +51,7 @@
             class="border border-gray-300 border-dashed rounded min-w-125px py-3 mx-3 px-4 mb-3"
           >
             <div class="fs-6 fw-bolder text-gray-700">{{ totalSales }}</div>
-            <div class="fw-bold text-gray-400">Total Sales</div>
+            <div class="fw-bold text-gray-400">{{$t("TotalSales")}}</div>
           </div>
           <!--end::Stats-->
         </div>

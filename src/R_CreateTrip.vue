@@ -9,17 +9,17 @@
             <!--begin::Step 1-->
             <div class="flex-column current" data-kt-stepper-element="content">
                 <div class="fv-row mb-10">
-                    <label class="form-label">Pick the date range of your trip</label><br>
+                    <label class="form-label">{{$t("txt24")}}</label><br>
                     <input class="form-control form-control-solid" placeholder="Pick date range" id="kt_daterangepicker_1"/>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Duration (days)</label>
+                    <label class="form-label">{{$t("txt25")}}</label>
                     <input v-model="this.diffDays" readonly type="number" class="form-control form-control-solid" name="duration"/>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Destination country</label>
+                    <label class="form-label">{{$t("txt26")}}</label>
                     <!--<input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>-->
 
                     <select
@@ -35,42 +35,42 @@
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Destination region or city</label>
+                    <label class="form-label">{{$t("txt27")}}</label>
                     <input type="text" class="form-control form-control-solid" name="destination_region" v-model="destination_region"/>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Will you have meetings with local clients in the destination country?</label><br>
+                    <label class="form-label">{{$t("txt28")}}</label><br>
                     <el-select v-model="selectClientMeetings" placeholder="Select..." name="client_meetings">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
+                      <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                      <el-option label="No" value="no">{{$t("No")}}</el-option>
                     </el-select>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Will the place of tasks performance stay in the country of the company? ({{ company_country }})</label><br>
+                    <label class="form-label">{{$t("txt29")}} ({{ company_country }})</label><br>
                     <el-select v-model="selectPlaceTasksPerformance" placeholder="Select..." name="place_tasks_performance">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
+                      <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                      <el-option label="No" value="no">{{$t("No")}}</el-option>
                     </el-select>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">Is this a cross-border commute?</label><br>
+                    <label class="form-label">{{$t("txt29")}}</label><br>
                     <el-select v-model="selectCrossBorderCommute" placeholder="Select..." name="cross_border_commute">
-                      <el-option label="Yes" value="yes">Yes</el-option>
-                      <el-option label="No" value="no">No</el-option>
-                      <el-option label="I don't know" value="dont_know">I don't know</el-option>
+                      <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                      <el-option label="No" value="no">{{$t("No")}}</el-option>
+                      <el-option label="I don't know" value="dont_know">{{$t("txt31")}}</el-option>
                     </el-select>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">How many days (including vacations) have you been to {{ destination_country || 'the destination country' }} before in the last 12 months?</label><br>
+                    <label class="form-label">{{$t("txt32")}} {{ destination_country || 'the destination country' }} {{$t("txt34")}}</label><br>
                     <input type="number" class="form-control form-control-solid" name="destination_before" v-model="destination_before"/>
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">How many days (including vacations) have you been in another country in the last 12 months?</label><br>
+                    <label class="form-label">{{$t("txt33")}}</label><br>
                     <input type="number" class="form-control form-control-solid" name="other_country" v-model="other_country"/>
                 </div>
 
@@ -82,14 +82,14 @@
                 <!--begin::Wrapper-->
                 <div>
                     <button type="button" class="btn btn-secondary mx-2" @click="back">
-                        Back
+                        {{$t("Back")}}
                     </button>
                     <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
                         <span class="indicator-label">
-                            Submit
+                            {{$t("Submit")}}
                         </span>
                         <span class="indicator-progress">
-                            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                            {{$t("txt35")}} <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
                         </span>
                     </button>
                 </div>

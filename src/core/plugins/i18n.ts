@@ -2,7 +2,7 @@ import { createI18n } from "vue-i18n/index";
 
 const messages = {
   en: {
-    about: "About",
+    about: "About eng",
     dashboard: "Dashboard",
     layoutBuilder: "Layout builder",
     craft: "Crafted",
@@ -72,6 +72,7 @@ const messages = {
     viewSubscription: "View Subscription",
   },
   es: {
+    about: "About de",
     dashboard: "Tablero",
     layoutBuilder: "Constructor de maquetación",
     craft: "Elaborado",
@@ -141,6 +142,7 @@ const messages = {
     viewSubscription: "Suscripción",
   },
   de: {
+    about: "About de",
     dashboard: "Instrumententafel",
     layoutBuilder: "Layout-Builder",
     craft: "Hergestellt",
@@ -356,4 +358,5 @@ const i18n = createI18n({
   messages,
 });
 
-export default i18n;
+
+ export default i18n;

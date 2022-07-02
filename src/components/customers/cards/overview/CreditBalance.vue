@@ -5,7 +5,7 @@
     <div class="card-header border-0">
       <!--begin::Card title-->
       <div class="card-title">
-        <h2 class="fw-bolder">Credit Balance</h2>
+        <h2 class="fw-bolder">{{$t("CreditBalance")}}</h2>
       </div>
       <!--end::Card title-->
 
@@ -20,7 +20,7 @@
           <span class="svg-icon svg-icon-3">
             <inline-svg src="media/icons/duotune/art/art005.svg" />
           </span>
-          Adjust Balance
+          {{$t("AdjustBalance")}}
         </a>
       </div>
       <!--end::Card toolbar-->
@@ -30,9 +30,10 @@
     <!--begin::Card body-->
     <div class="card-body pt-0">
       <div class="fw-bolder fs-2">
-        $32,487.57 <span class="text-muted fs-4 fw-bold">USD</span>
+        $32,487.57 <span class="text-muted fs-4 fw-bold">{{$t("USD")}}</span>
         <div class="fs-7 fw-normal text-muted">
-          Balance will increase the amount due on the customer's next invoice.
+          {{$t("txt01")}}
+          <!-- Balance will increase the amount due on the customer's next invoice. -->
         </div>
       </div>
     </div>
