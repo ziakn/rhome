@@ -336,11 +336,11 @@
           <!--end::Table-->
         </div>
         <!--end::Table container-->
-
+        <div>
+          <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" />
+        </div>
       </div>
-      <div>
-        <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" />
-      </div>      
+            
     </div>
   </div>
 
