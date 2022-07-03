@@ -21,7 +21,7 @@
                   <div class="accordion accordion-icon-toggle" style="text-align: center;" id="kt_accordion">
                     <h3>{{userData.name}}</h3>
                     <h3>{{userData.email}}</h3>
-                    <button type="submit" class="btn btn-lg btn-danger fw-bolder me-4" @click="deleteAccount()">Delete</button>
+                    <button type="button" class="btn btn-lg btn-danger fw-bolder me-4" data-bs-toggle="modal" data-bs-target="#setstatuspopup" >Delete</button>
                   </div>
                 </div>
 
@@ -31,7 +31,28 @@
         </div>
       </div>
     </form>
+    <!-- start of set status modal -->
+                      <div class="modal fade" tabindex="-1" id="setstatuspopup">
+                        <div class="modal-dialog">
+                          <div class="modal-content">
+                            <div class="modal-header">
+                              <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+                                <span class="svg-icon svg-icon-2x"></span>
+                              </div>
+                            </div>
+                            <div class="modal-body"><h4 class="text-center">{{$t("txt13")}}</h4> {{$t("txt13_2")}} </div>
+                            <div class="modal-footer">
+                              <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">{{$t("Close")}}</button>
+                              <button type="button" @click="deleteAccount()" class="btn btn-success" data-bs-dismiss="modal"
+                                    >{{$t("Yes")}}
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- end of set status modal -->
   </div>
+     
 
 </template>
 

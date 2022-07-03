@@ -417,7 +417,7 @@ class UserService {
     // zm 21-05-2022
     deleteAccount(id_) {
         return fetch(
-            IP + 'accounts/delete/' + id_,
+            IP + '/accounts/delete/' + id_,
             {
                 mode: cors,
                 credentials: 'include'
