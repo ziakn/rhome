@@ -4,8 +4,8 @@
   <div class="card py-10 px-10" :class="widgetClasses">
     <!--begin::Header-->
     <div class="card-header border-0 flex-column">
-      <h1 style="color:black;">Statistics</h1>
-      <h3 class="card-title fw-bolder text-dark text-left">Total number of employees and days per country</h3>
+      <h1 style="color:black;">{{$t("Statistics")}}</h1>
+      <h3 class="card-title fw-bolder text-dark text-left">{{$t("txt105")}}</h3>
 
       <div class="card-toolbar">
       </div>
@@ -40,8 +40,8 @@
                 >{{ item.country }}</a
               >
 
-              <span class="text-muted fw-bold d-block">Total employees: {{ item.employees }}</span>
-              <span class="text-muted fw-bold d-block">Total days: {{ item.duration }}</span>
+              <span class="text-muted fw-bold d-block">{{$t("TotalEmployees")}}: {{ item.employees }}</span>
+              <span class="text-muted fw-bold d-block">{{$t("TotalDays")}}: {{ item.duration }}</span>
             </div>
             <!--end::Title-->
 
@@ -53,16 +53,17 @@
           </div>
           <!--end::Item-->
         </template>
+
+        <p v-if="list.length == 0" class="mx-10">{{ $t("notriprequests") }}</p>
       </div>
       <div class="col-5">
-        <h3 class="card-title fw-bolder text-dark text-left">Total number of employees: {{ employees }}</h3>
+        <h3 class="card-title fw-bolder text-dark text-left">{{$t("txt106")}}: {{ employees }}</h3>
         <template v-for="(item, index) in list" :key="index">
           <span class="fw-bold d-block">{{item.country}} ({{item.employees}})</span>
           <div class="progress" style="height: 20px;margin: 10px 0px;">
             <div class="progress-bar" role="progressbar" :style="`width:${(item.employees / employees * 100).toFixed(2)}%`">{{(item.employees / employees * 100).toFixed(2)}}%</div>
           </div>
         </template>
-        
       </div>
     </div>
     <!--end::Body-->

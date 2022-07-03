@@ -15,7 +15,7 @@
           <!--end::Image-->
 
           <!--begin::Title-->
-          <div class="fs-5 fw-bolder mb-2">Finance</div>
+          <div class="fs-5 fw-bolder mb-2">{{$t("Finance")}}</div>
           <!--end::Title-->
         </a>
         <!--end::Name-->

@@ -6,7 +6,7 @@
   >
     <!--begin::Header-->
     <div class="px-7 py-5">
-      <div class="fs-5 text-dark fw-bolder">Filter Options</div>
+      <div class="fs-5 text-dark fw-bolder">{{$t("FilterOptions")}}</div>
     </div>
     <!--end::Header-->
 
@@ -19,7 +19,7 @@
       <!--begin::Input group-->
       <div class="mb-10">
         <!--begin::Label-->
-        <label class="form-label fw-bold">Status:</label>
+        <label class="form-label fw-bold">{{$t("Status")}}:</label>
         <!--end::Label-->
 
         <!--begin::Input-->
@@ -28,10 +28,10 @@
             class="form-select form-select-solid select2-hidden-accessible"
             v-model="data.status"
           >
-            <option label="Approved" value="1">Approved</option>
-            <option label="Pending" value="2">Pending</option>
-            <option label="In Process" value="3">In Process</option>
-            <option label="Rejected" value="4">Rejected</option>
+            <option label="Approved" value="1">{{$t("Approved")}}</option>
+            <option label="Pending" value="2">{{$t("Pending")}}</option>
+            <option label="In Process" value="3">{{$t("InProcess")}}</option>
+            <option label="Rejected" value="4">{{$t("Rejected")}}</option>
           </select>
         </div>
         <!--end::Input-->
@@ -41,7 +41,7 @@
       <!--begin::Input group-->
       <div class="mb-10">
         <!--begin::Label-->
-        <label class="form-label fw-bold">Member Type:</label>
+        <label class="form-label fw-bold">{{$t("MemberType")}}:</label>
         <!--end::Label-->
 
         <!--begin::Options-->
@@ -56,7 +56,7 @@
               value="1"
               v-model="data.author"
             />
-            <span class="form-check-label user-select-none"> Author </span>
+            <span class="form-check-label user-select-none"> {{$t("Author")}} </span>
           </label>
           <!--end::Options-->
 
@@ -70,7 +70,7 @@
               value="2"
               v-model="data.customer"
             />
-            <span class="form-check-label user-select-none"> Customer </span>
+            <span class="form-check-label user-select-none"> {{$t("Customer")}} </span>
           </label>
           <!--end::Options-->
         </div>
@@ -81,7 +81,7 @@
       <!--begin::Input group-->
       <div class="mb-10">
         <!--begin::Label-->
-        <label class="form-label fw-bold">Notifications:</label>
+        <label class="form-label fw-bold">{{$t("Notifications")}}:</label>
         <!--end::Label-->
 
         <!--begin::Switch-->
@@ -95,7 +95,7 @@
               name="notifications"
               v-model="data.notifications"
             />
-            <span class="form-check-label user-select-none">Enabled</span>
+            <span class="form-check-label user-select-none">{{$t("Enabled")}}</span>
           </label>
         </div>
         <!--end::Switch-->
@@ -109,7 +109,7 @@
           class="btn btn-sm btn-white btn-active-light-primary me-2"
           data-kt-menu-dismiss="true"
         >
-          Reset
+          {{$t("Reset")}}
         </button>
 
         <button
@@ -117,7 +117,7 @@
           class="btn btn-sm btn-primary"
           data-kt-menu-dismiss="true"
         >
-          Apply
+          {{$t("Apply")}}
         </button>
       </div>
       <!--end::Actions-->

@@ -5,7 +5,7 @@
       class="btn btn-primary shadow mx-5 my-5"
       style="position: absolute; right: 5px"
     >
-      Invite employee
+      {{$t("Inviteemployee")}}
     </router-link>
 
     <div class="card-body p-0">
@@ -13,10 +13,10 @@
         <!--begin::Header-->
         <div class="card-header border-0 pt-5">
           <h3 class="card-title align-items-start flex-column">
-            <span class="card-label fw-bolder fs-3 mb-1">Employees</span>
+            <span class="card-label fw-bolder fs-3 mb-1">{{$t("Employees")}}</span>
 
             <span class="text-muted mt-1 fw-bold fs-7"
-              >In total {{ tableData1.length }} employees</span
+              >{{$t("InTotal")}} {{ tableData1.length }} {{$t("employees")}}</span
             >
           </h3>
           <div class="card-toolbar">
@@ -63,13 +63,13 @@
                       />
                     </div>
                   </th>-->
-                  <th class="min-w-150px" style="text-align: left!important;">Name</th>
-                  <th class="min-w-140px">Email</th>
-                  <th class="min-w-120px">Nationality</th>
-                  <th class="min-w-120px">Residency</th>
-                  <th class="min-w-120px">Place of employment</th>
-                  <th class="min-w-120px">Role</th>
-                  <th class="min-w-100px text-end">Actions</th>
+                  <th class="min-w-150px" style="text-align: left!important;">{{$t("Name")}}</th>
+                  <th class="min-w-140px">{{$t("Email")}}</th>
+                  <th class="min-w-120px">{{$t("Nationality")}}</th>
+                  <th class="min-w-120px">{{$t("Residency")}}</th>
+                  <th class="min-w-120px">{{$t("PlaceOfEmployment")}}</th>
+                  <th class="min-w-120px">{{$t("Role")}}</th>
+                  <th class="min-w-100px text-end">{{$t("Actions")}}</th>
                 </tr>
               </thead>
               <!--end::Table head-->

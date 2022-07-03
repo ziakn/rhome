@@ -3,14 +3,14 @@
   <div class="card">
     <!--begin::Card header-->
     <div class="card-header">
-      <h2 class="card-title fw-bolder">Calendar</h2>
+      <h2 class="card-title fw-bolder">{{$t("Calendar")}}</h2>
 
       <div class="card-toolbar">
         <button class="btn btn-flex btn-primary" @click="newEvent()">
           <span class="svg-icon svg-icon-2">
             <inline-svg src="media/icons/duotune/arrows/arr075.svg" />
           </span>
-          Add Event
+          {{$t("AddEvent")}}
         </button>
       </div>
     </div>
