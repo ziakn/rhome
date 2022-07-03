@@ -31,11 +31,11 @@
       <!--begin::Menu-->
       <ul class="menu menu-gray-600 menu-hover-primary fw-bold order-1">
         <li class="menu-item">
-          <router-link to="/about" class="menu-link px-2">About</router-link>
+          <router-link to="/about" class="menu-link px-2">{{$t("about")}}</router-link>
         </li>
 
         <li class="menu-item">
-          <router-link to="/about" class="menu-link px-2">Support</router-link>
+          <router-link to="/about" class="menu-link px-2">{{$t("Support")}}</router-link>
         </li>
       </ul>
       <!--end::Menu-->

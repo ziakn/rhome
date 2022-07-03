@@ -19,7 +19,7 @@
             {{ userData.name }}
             <span
               class="badge badge-light-success fw-bolder fs-8 px-2 py-1 ms-2"
-              >Pro</span
+              >{{$t("Pro")}}</span
             >
           </div>
           <a href="#" class="fw-bold text-muted text-hover-primary fs-7">
@@ -38,12 +38,12 @@
     <!--begin::Menu item-->
     <div v-if="userData.type == 'company'" class="menu-item px-5">
       <router-link to="/profile_employer/-1" class="menu-link px-5">
-        My Profile
+        {{$t("MyProfile")}}
       </router-link>
     </div>
     <div v-else class="menu-item px-5">
       <router-link to="/profile_employee/-1" class="menu-link px-5">
-        My Profile
+        {{$t("MyProfile")}}
       </router-link>
     </div>
     <!--end::Menu item-->
@@ -76,19 +76,19 @@
       <div class="menu-sub menu-sub-dropdown w-175px py-4">
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
-            Referrals
+            {{$t("Referrals")}}
           </router-link>
         </div>
 
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
-            Billing
+            {{$t("Billing")}}
           </router-link>
         </div>
 
         <div class="menu-item px-3">
           <router-link to="/pages/profile/overview" class="menu-link px-5">
-            Payments
+            {{$t("Payments")}}
           </router-link>
         </div>
 
@@ -127,7 +127,7 @@
                 name="notifications"
               />
               <span class="form-check-label text-muted fs-7">
-                Notifications
+                {{$t("Notifications")}}
               </span>
             </label>
           </div>
@@ -141,7 +141,7 @@
     <!--begin::Menu item-->
     <div v-if="this.userData['type'] == 'company'" class="menu-item px-5 my-1">
       <router-link to="/invite_employee" class="menu-link px-5">
-        Invite Employee
+        {{$t("InviteEmployee")}}
       </router-link>
     </div>
     <!--end::Menu item-->
@@ -157,9 +157,13 @@
       data-kt-menu-placement="left-start"
       data-kt-menu-flip="center, top"
     >
-      <!--<router-link to="/pages/profile/overview" class="menu-link px-5">
+    <!--start-->
+      <!--<router-link to="/pages/profile/overview" class="menu-link px-5">-->
+      <a href="#" class="menu-link px-5">
+      <!-- <router-link class="menu-link px-5"></router-link> -->
+      
         <span class="menu-title position-relative">
-          Language
+          {{$t("Language")}}
           <span
             class="fs-8 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0"
           >
@@ -171,9 +175,12 @@
             />
           </span>
         </span>
-      </router-link>-->
-
+        
+      </a>
+        <!--</router-link>-->
+ <!--end-->
       <!--begin::Menu sub-->
+<!--REASON?-->
       <div class="menu-sub menu-sub-dropdown w-175px py-4">
         <!--begin::Menu item-->
         <div class="menu-item px-3">
@@ -186,7 +193,7 @@
             <span class="symbol symbol-20px me-4">
               <img
                 class="rounded-1"
-                src="media/flags/united-states.svg"
+                src="/media/flags/united-kingdom.svg"
                 alt="metronic"
               />
             </span>
@@ -196,7 +203,7 @@
         <!--end::Menu item-->
 
         <!--begin::Menu item-->
-        <div class="menu-item px-3">
+        <!-- <div class="menu-item px-3">
           <a
             @click="setLang('es')"
             href="#"
@@ -212,7 +219,7 @@
             </span>
             Spanish
           </a>
-        </div>
+        </div> -->
         <!--end::Menu item-->
 
         <!--begin::Menu item-->
@@ -226,7 +233,7 @@
             <span class="symbol symbol-20px me-4">
               <img
                 class="rounded-1"
-                src="media/flags/germany.svg"
+                src="/media/flags/germany.svg"
                 alt="metronic"
               />
             </span>
@@ -236,7 +243,7 @@
         <!--end::Menu item-->
 
         <!--begin::Menu item-->
-        <div class="menu-item px-3">
+        <!-- <div class="menu-item px-3">
           <a
             @click="setLang('ja')"
             href="#"
@@ -252,11 +259,11 @@
             </span>
             Japanese
           </a>
-        </div>
+        </div> -->
         <!--end::Menu item-->
 
         <!--begin::Menu item-->
-        <div class="menu-item px-3">
+        <!-- <div class="menu-item px-3">
           <a
             @click="setLang('fr')"
             href="#"
@@ -272,7 +279,7 @@
             </span>
             French
           </a>
-        </div>
+        </div> -->
         <!--end::Menu item-->
       </div>
       <!--end::Menu sub-->
@@ -282,14 +289,14 @@
     <!--begin::Menu item-->
     <div class="menu-item px-5 my-1">
       <router-link to="/account_setting" class="menu-link px-5">
-        Account Settings
+        {{$t("AccountSettings")}}
       </router-link>
     </div>
     <!--end::Menu item-->
 
     <!--begin::Menu item-->
     <div class="menu-item px-5">
-      <a @click="signOut()" class="menu-link px-5"> Sign Out </a>
+      <a @click="signOut()" class="menu-link px-5"> {{$t("SignOut")}} </a>
     </div>
     <!--end::Menu item-->
   </div>
@@ -322,31 +329,32 @@ export default defineComponent({
     const i18n = useI18n();
     const store = useStore();
 
-    i18n.locale.value = localStorage.getItem("lang")
-      ? (localStorage.getItem("lang") as string)
-      : "en";
+// Why it was here?
+    // i18n.locale.value = localStorage.getItem("lang")
+    //   ? (localStorage.getItem("lang") as string)
+    //   : "en";
 
     const countries = {
       en: {
-        flag: "media/flags/united-states.svg",
+        flag: "/media/flags/united-kingdom.svg",
         name: "English",
       },
-      es: {
-        flag: "media/flags/spain.svg",
-        name: "Spanish",
-      },
+      // es: {
+      //   flag: "media/flags/spain.svg",
+      //   name: "Spanish",
+      // },
       de: {
-        flag: "media/flags/germany.svg",
+        flag: "/media/flags/germany.svg",
         name: "German",
       },
-      ja: {
-        flag: "media/flags/japan.svg",
-        name: "Japanese",
-      },
-      fr: {
-        flag: "media/flags/france.svg",
-        name: "French",
-      },
+      // ja: {
+      //   flag: "media/flags/japan.svg",
+      //   name: "Japanese",
+      // },
+      // fr: {
+      //   flag: "media/flags/france.svg",
+      //   name: "French",
+      // },
     };
 
     const signOut = () => {

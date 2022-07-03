@@ -13,14 +13,10 @@
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
         <div class="d-flex flex-row px-8">
-          <div class="d-flex flex-column w-450px">
-            <h3>Trip information</h3>
-            <p>
-              <b>Destination</b>: {{ this.destination_region }},
-              {{ this.destination_country }} from {{ this.start_date }} to
-              {{ this.end_date }}.
-            </p>
-            <p><b>Amount of days</b>: {{ this.diffDays }}</p>
+            <div class="d-flex flex-column w-450px">
+                <h3>{{$t("TripInformation")}}</h3>
+                <p><b>{{$t("Destination")}}</b>: {{ this.destination_region }}, {{ this.destination_country }} {{$t("from")}} {{ this.start_date }} {{$t("")}}to {{ this.end_date}}.</p>
+                <p><b>{{$t("Amountofdays")}}</b>: {{ this.diffDays }}</p>
 
             <div id="kt_docs_vistimeline_basic"></div>
           </div>
@@ -46,11 +42,9 @@
           style="max-width: 700px; margin: 0px auto"
         >
           <div class="card-header border-0 flex-column">
-            <h3 class="fw-bolder text-dark">Status: {{ status_ }}</h3>
-            <p v-if="status_ == 'Pending' || status_ == 'Consultation'">
-              The employer is notified.
-            </p>
-            <p v-else>Awesome - it looks like your trip is approved!</p>
+            <h3 class="fw-bolder text-dark">{{$t("Status")}}: {{ $t(status_) }}</h3>
+            <p v-if="status_ == 'Pending' ||status_ == 'Consultation'">{{$t("txt108")}}.</p>
+            <p v-else>{{$t("txt107")}}</p>
           </div>
         </div>
 
