@@ -1,6 +1,10 @@
 <template>
   <div class="card">
-    <router-link :to="'/edit_trip/' + this.id_" class="btn btn-icon btn-primary shadow mx-5 my-5" style="position: absolute;right:5px">
+    <router-link
+      :to="'/edit_trip/' + this.id_"
+      class="btn btn-icon btn-primary shadow mx-5 my-5"
+      style="position: absolute; right: 5px"
+    >
       <span class="svg-icon svg-icon-1">
         <inline-svg src="/media/icons/duotune/art/art005.svg" />
       </span>
@@ -9,30 +13,43 @@
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
         <div class="d-flex flex-row px-8">
-            <div class="d-flex flex-column w-450px">
-                <h3>Trip information</h3>
-                <p><b>Destination</b>: {{ this.destination_region }}, {{ this.destination_country }} from {{ this.start_date }} to {{ this.end_date}}.</p>
-                <p><b>Amount of days</b>: {{ this.diffDays }}</p>
+          <div class="d-flex flex-column w-450px">
+            <h3>Trip information</h3>
+            <p>
+              <b>Destination</b>: {{ this.destination_region }},
+              {{ this.destination_country }} from {{ this.start_date }} to
+              {{ this.end_date }}.
+            </p>
+            <p><b>Amount of days</b>: {{ this.diffDays }}</p>
 
-                <div id="kt_docs_vistimeline_basic"></div>
+            <div id="kt_docs_vistimeline_basic"></div>
+          </div>
 
-            </div>
-
-            <div class="d-flex flex-column flex-row-fluid">
-                <Map ref="map" :arrowsBetweenCountries=true :strokeWidth='0.8' :stroke="'#000'" />
-            </div>
+          <div class="d-flex flex-column flex-row-fluid">
+            <Map
+              ref="map"
+              :arrowsBetweenCountries="true"
+              :strokeWidth="0.8"
+              :stroke="'#000'"
+            />
+          </div>
         </div>
 
         <div class="separator my-10"></div>
 
-        <div class="w-lg-500px">
-        </div> <!-- w-large -->
+        <div class="w-lg-500px"></div>
+        <!-- w-large -->
 
-        <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
-
+        <div
+          class="card text-left"
+          :class="widgetClasses"
+          style="max-width: 700px; margin: 0px auto"
+        >
           <div class="card-header border-0 flex-column">
             <h3 class="fw-bolder text-dark">Status: {{ status_ }}</h3>
-            <p v-if="status_ == 'Pending' ||status_ == 'Consultation'">The employer is notified.</p>
+            <p v-if="status_ == 'Pending' || status_ == 'Consultation'">
+              The employer is notified.
+            </p>
             <p v-else>Awesome - it looks like your trip is approved!</p>
           </div>
         </div>
@@ -40,6 +57,18 @@
         <div class="separator my-10"></div>
 
         <R_Checklist :tripid="id_" />
+        <div class="separator my-10"></div>
+        <div
+          class="card text-left"
+          :class="widgetClasses"
+          style="max-width: 700px; margin: 0px auto"
+        >
+          <div class="card-header border-0 flex-column">
+            <h3 class="fw-bolder text-dark">Documents</h3>
+            <br/>
+            <R_UploadedFiles :tripid="id_" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -56,11 +85,13 @@ import { Timeline } from "vis-timeline/standalone";
 import * as d3 from "d3";
 import R_Checklist from "@/R_Checklist.vue";
 import Map from "@/Map.vue";
+import R_UploadedFiles from "@/R_UploadedFiles.vue";
+
 // import $ from 'jquery';
 
 export default defineComponent({
   name: "create_trip",
-  components: {R_Checklist, Map},
+  components: { R_Checklist, Map, R_UploadedFiles },
   data() {
     return {
       tableData1: [],
@@ -77,7 +108,7 @@ export default defineComponent({
       status_: "",
       startDate: null,
       endDate: null,
-    }
+    };
   },
   props: {
     id_: {
@@ -110,8 +141,19 @@ export default defineComponent({
       this.tableData1 = [data];
 
       var items = [
-          { id: 1, content: "", start: data["start_date"], end: data["end_date"], type: "background" },
-          { id: 2, content: this.destination_country, start: data["end_date"], type: "point" },
+        {
+          id: 1,
+          content: "",
+          start: data["start_date"],
+          end: data["end_date"],
+          type: "background",
+        },
+        {
+          id: 2,
+          content: this.destination_country,
+          start: data["end_date"],
+          type: "point",
+        },
       ];
       var startOffset = new Date(data["start_date"]);
       var endOffset = new Date(data["end_date"]);
@@ -119,10 +161,10 @@ export default defineComponent({
       endOffset.setDate(endOffset.getDate() + 30);
       var container = document.getElementById("kt_docs_vistimeline_basic");
       var timeline = new Timeline(container, items, {
-          "start": startOffset,
-          "end": endOffset,
-          "showWeekScale": true,
-          // "timeAxis": {"scale": "week"}
+        start: startOffset,
+        end: endOffset,
+        showWeekScale: true,
+        // "timeAxis": {"scale": "week"}
       });
 
       this.start_date = data["start_date"];
@@ -137,33 +179,57 @@ export default defineComponent({
   methods: {
     submit() {
       var that = this;
-      useUserService.updateTrip({
-        "id": this.id_,
-        "start_date": this.startDate,
-        "end_date": this.endDate,
-        "duration": this.diffDays,
-        "destination_country": this.destination_country,
-        "destination_region": this.destination_region,
-        "client_meetings": this.selectClientMeetings,
-        "place_tasks_performance": this.selectPlaceTasksPerformance,
-        "cross_border_commute": this.selectCrossBorderCommute,
-        "destination_before": this.selectDestinationBefore,
-        "other_country": this.selectOtherCountry
-      }).then((data) => {
-        console.log(data);
-        if ("error" in data) {
+      useUserService
+        .updateTrip({
+          id: this.id_,
+          start_date: this.startDate,
+          end_date: this.endDate,
+          duration: this.diffDays,
+          destination_country: this.destination_country,
+          destination_region: this.destination_region,
+          client_meetings: this.selectClientMeetings,
+          place_tasks_performance: this.selectPlaceTasksPerformance,
+          cross_border_commute: this.selectCrossBorderCommute,
+          destination_before: this.selectDestinationBefore,
+          other_country: this.selectOtherCountry,
+        })
+        .then((data) => {
+          console.log(data);
+          if ("error" in data) {
+            Swal.fire({
+              text: "Could not save trip: " + data["error"],
+              icon: "error",
+              buttonsStyling: false,
+              confirmButtonText: "Ok.",
+              customClass: {
+                confirmButton: "btn fw-bold btn-light-primary",
+              },
+            });
+          } else {
+            Swal.fire({
+              text: "Successfully updated trip!",
+              icon: "success",
+              buttonsStyling: false,
+              confirmButtonText: "Ok, got it!",
+              customClass: {
+                confirmButton: "btn fw-bold btn-light-primary",
+              },
+            }).then(function () {
+              that.router.push({ name: "dashboard" });
+            });
+          }
+        });
+    },
+    back() {
+      this.router.push({ name: "dashboard" });
+    },
+    setStatus(status_) {
+      var that = this;
+      useUserService
+        .updateRequestStatus({ status: status_, id: this.id_ })
+        .then((data) => {
           Swal.fire({
-            text: "Could not save trip: " + data["error"],
-            icon: "error",
-            buttonsStyling: false,
-            confirmButtonText: "Ok.",
-            customClass: {
-              confirmButton: "btn fw-bold btn-light-primary",
-            },
-          });
-        } else {
-          Swal.fire({
-            text: "Successfully updated trip!",
+            text: "Successfully updated request status!",
             icon: "success",
             buttonsStyling: false,
             confirmButtonText: "Ok, got it!",
@@ -171,36 +237,16 @@ export default defineComponent({
               confirmButton: "btn fw-bold btn-light-primary",
             },
           }).then(function () {
-            that.router.push({ name: "dashboard" });
+            that.router.push({ name: "dashboard_employer_list_requests" });
           });
-        }
-      });
-    },
-    back() {
-      this.router.push({ name: "dashboard" });
-    },
-    setStatus(status_) {
-      var that = this;
-      useUserService.updateRequestStatus({"status": status_, "id": this.id_}).then((data) => {
-        Swal.fire({
-          text: "Successfully updated request status!",
-          icon: "success",
-          buttonsStyling: false,
-          confirmButtonText: "Ok, got it!",
-          customClass: {
-            confirmButton: "btn fw-bold btn-light-primary",
-          },
-        }).then(function () {
-          that.router.push({ name: "dashboard_employer_list_requests" });
         });
-      });
     },
     approve() {
       this.setStatus("Approved");
     },
     consult() {
       this.setStatus("Consultation");
-    }
+    },
   },
   setup() {
     onMounted(() => {
@@ -215,21 +261,21 @@ export default defineComponent({
 </script>
 <style>
 .r_table {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 }
-.r_table .form-check{
-    margin-left: 5px;
+.r_table .form-check {
+  margin-left: 5px;
 }
 .text-end {
-    display: flex;
+  display: flex;
 }
 .justify-end {
-    display: flex;
-    justify-content: flex-end;
+  display: flex;
+  justify-content: flex-end;
 }
 .flex-break {
-    flex-basis: 100%;
-    height: 0;
+  flex-basis: 100%;
+  height: 0;
 }
 </style>

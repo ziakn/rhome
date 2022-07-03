@@ -160,7 +160,36 @@
               </div>
             </div>
           </div>
+          <!-- According section to show the files -->
           <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_uploaded_files">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_uploaded_files"
+                aria-expanded="true"
+                aria-controls="body_uploaded_files"
+              >
+                Uploaded Files
+              </button>
+            </h2>
+            <div
+              id="body_uploaded_files"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_uploaded_files"
+            >
+              <div class="accordion-body">
+                <!--begin::Body-->
+                <div class="card-body py-3">
+                  <R_UploadedFiles :tripid="this.id_" :onLoad="this.files"/>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- end of accordion item -->
+          <div class="accordion-item">
             <h2 class="accordion-header" id="header_assessment">
               <button
                 class="accordion-button fs-4 fw-bold"
@@ -181,7 +210,7 @@
               <div class="accordion-body">
                 <div class="d-flex flex-row px-8">
                   <div class="d-flex flex-column w-450px">
-                      <p style="position:relative" class="mt-6">
+                      <p style="position:relative" class="mt-6" >
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -462,8 +491,7 @@
                       <!--end::Table container-->
 
                     </div>
-
-                    <div class="d-flex flex-column flex-row-fluid">
+                    <div class="d-flex flex-column flex-row-fluid" >
                       <!-- start of trip modal -->
                       <div class="modal fade" tabindex="-1" id="cstatuspopup">
                         <div class="modal-dialog">
@@ -524,8 +552,8 @@
                             </div>
                           </div>
 
-                          <div v-if="item.status != 'done'" class="d-flex">
-                            <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx">
+                          <div v-if="item.status != 'done'" class="d-flex" >
+                            <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx" >
                               <!--<button v-if="action[0] == 'request_employee'" type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
                               -->
                               <span 
@@ -537,14 +565,13 @@
                                           disabled>
                                       {{ action[1] }}
                                   </button>
+                                  
                               </span>
                               <button v-else type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="curr_todo = [item, action]"
                                   data-bs-toggle="modal" data-bs-target="#cstatuspopup">
                                 {{ action[1] }}
                               </button>
-                              <!--<button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
-                                Ask rhome experts for help
-                              </button>-->
+                                <R_FileUpload :tripid="this.id_" v-if="index == this.todos.length -1" @hello="hello"/>
                             </div>
                           </div>
                           <div v-else class="mb-15"></div>
@@ -662,6 +689,9 @@ import * as bootstrap from "bootstrap";
 import Map from "@/Map.vue";
 import 'v-calendar/dist/style.css';
 // import $ from 'jquery';
+import R_FileUpload from "@/R_FileUpload.vue"
+import R_UploadedFiles from "@/R_UploadedFiles.vue"
+
 
 
 export default defineComponent({
@@ -680,6 +710,7 @@ export default defineComponent({
           dates: { start: new Date(2022, 7, 14), end: new Date(2022, 7, 18) },
         },
       ],
+      files: 0,
       verdict: "",
       a1status: "",
       infos: [],
@@ -746,6 +777,8 @@ export default defineComponent({
   components: {
     Map,
     Ampel,
+    R_FileUpload,
+    R_UploadedFiles
   },
   created() {
     this.router = useRouter();
@@ -766,6 +799,12 @@ export default defineComponent({
     this.load();
   },
   methods: {
+    onLoad() {
+      this.files+= 1      
+    },
+    hello(){
+      this.onLoad()
+    },
     load() {
       useUserService.getRequest(this.id_).then((data) => {
         console.log(data);
