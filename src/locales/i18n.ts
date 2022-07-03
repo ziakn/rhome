@@ -160,6 +160,7 @@ const messages = {
     Close: "Close",
     Yes: "Yes",
     txt13: "Are you sure want to do this?",
+    txt13_1: "Set status of this trip request to",
     Resolved: "Resolved",
     Verdict: "Verdict",
     txt14: "According to the information provided to us by the employee, we assume there could be a high potential for risk in the combination of circumstances.",
@@ -170,6 +171,7 @@ const messages = {
     Reject: "Reject",
     IMPORTANTNOTICE: "IMPORTANT NOTICE",
     txt17: "Rhome does not provide legal or tax advice. We assess risks according to information received directly from employees. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.",
+    alreadymade: "This action was already made. Waiting for a reply.",
 
 
     //src/R_ApproveRequest
@@ -233,7 +235,7 @@ const messages = {
     txt43: "In total",
     Loading: "Loading",
     None: "None",
-    txt44: "Consultation trip requests",
+    txt44: "Trip requests in consultation",
     txt45: "In total",
     requests: "requests",
     txt46: "Approved trip requests",
@@ -259,8 +261,8 @@ const messages = {
 
     //src/EditProfileEmployer
     LegalCompanyName: "Legal Company Name",
-    LegalCompanyAddress: "Legal Company Address",
-    City: "City",
+    LegalCompanyAddress: "Legal Company Address (Street)",
+    City: "Legal Company Address (City)",
     Industry: "Industry",
     NumberOfEmployees: "Number of Employees",
     txt59: "Are you ISO 27-001 certified?",
@@ -389,7 +391,7 @@ const messages = {
         //qa
     //gen
     q1: "What is rhome?",
-    a1: "Rhome is a platform for the easy mangement of employees that are working remotely for the company and the associated risks in term of social security, corporate tax, and permanent establishment. ",
+    a1: "Rhome is a platform for the easy management of employees that are working remotely for the company and the associated risks in term of social security, corporate tax, and permanent establishment. ",
     q2: "What are the types of accounts that can be created?",
     a2: "There are three types of accounts: one for companies, one for its employees, and one for self-employeed persons.",
     q3: "Can a company invite its employees to join rhome?",
@@ -428,8 +430,7 @@ const messages = {
     txt109: "E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?",
     
 
-
-
+    notriprequests: "There are no trip requests and thus no statistics to show.",
 
 
   },
@@ -524,8 +525,8 @@ const messages = {
  
  
     //components/dropdown/Dropdown2
-    QuickActions: "de-Quick Actions",
-    Inviteemployee: "de-Invite employee",
+    QuickActions: "Aktionen",
+    Inviteemployee: "Mitarbeiter einladen",
     CreateInvoice: "de-Create invoice",
     CreatePayments: "de-Create payments",
     Subscription: "de-Subscription",
@@ -540,7 +541,7 @@ const messages = {
     Groups: "de-Groups",
     CreateGroup: "de-Create Group",
     InviteMembers: "de-Invite Members",
-    Settings: "de-Settings",
+    Settings: "Einstellungen",
  
  
     //components/Folder
@@ -572,7 +573,7 @@ const messages = {
     Days: "Tage",
     Risk: "Risiko",
     txt08: "Der Mitarbeiter reist von",
-    to: "nach",
+    to: "bis",
     Amountofdays: "Anzahl an Tagen",
     TimeDifferenceToHQ: "Zeitunterschied zum HQ",
     from: "von",
@@ -593,6 +594,7 @@ const messages = {
     Close: "Schließen",
     Yes: "Ja",
     txt13: "Sind Sie sich sicher?",
+    txt13_1: "Setze Status dieser Reiseanfrage auf",
     Resolved: "Gelöst",
     Verdict: "Verdikt",
     txt14: "Nach den uns zur Verfügung gestellten Informationen des Mitarbeiters gehen wir davon aus, dass in der Kombination der Umstände ein hohes Gefährdungspotenzial bestehen könnte.",
@@ -603,11 +605,12 @@ const messages = {
     Reject: "Ablehnen",
     IMPORTANTNOTICE: "WICHTIGE NOTIZ",
     txt17: "Rhome bietet keine Rechts- oder Steuerberatung an. Wir bewerten Risiken anhand von Informationen, die wir direkt von Mitarbeitern erhalten. Die hier genannten Empfehlungen beruhen auf einer Einschätzung unserer Rechtspartner und bedürfen je nach persönlicher Situation ggf. weiterer Prüfung.",
- 
+    alreadymade: "Diese Aktion wurde schon getätigt. Warte auf Antwort.",
+
  
     //src/R_ApproveRequest
     AmountOfDays: "Anzahl an Tagen",
-    txt18: "de-Checklist für Ihre Reise",
+    txt18: "Checklist für Ihre Reise",
     txt19: "Die folgende Checkliste stellt sicher, dass Sie für Ihre Reise gut vorbereitet sind. Dazu gehören obligatorische Compliance-Themen, aber auch einfache Checks, ob Sie im Zielland ein gutes WLAN oder einen guten Arbeitsplatz haben.",
     txt20: "Wir empfehlen Ihnen, diese Checkliste durchzugehen!",
     txt21: "To Do - Basics [WICHTIG]",
@@ -692,8 +695,8 @@ const messages = {
  
     //src/EditProfileEmployer
     LegalCompanyName: "Rechtlicher Firmenname",
-    LegalCompanyAddress: "Rechtliche Firmenadresse",
-    City: "Stadt",
+    LegalCompanyAddress: "Rechtliche Firmenadresse (Straße)",
+    City: "Rechtliche Firmenadresse (Stadt)",
     Industry: "Industrie",
     NumberOfEmployees: "Anzahl Mitarbeiter",
     txt59: "Sind Sie ISO 27-001 zertifiziert?",
@@ -736,8 +739,8 @@ const messages = {
     
     
     //src/Onboarding_Employee
-    Persona: "de-Persona",
-    Review: "de-Review",
+    Persona: "Persona",
+    Review: "Review",
     EMail: "E-Mail",
     Password: "Passwort",
     txt78: "Firma",
@@ -819,37 +822,36 @@ const messages = {
 
     //qa
     //gen
-    qwer: "de-What is rhome?",
-    a1: "de-Rhome is a platform for the easy mangement of employees that are working remotely for the company and the associated risks in term of social security, corporate tax, and permanent establishment. ",
-    q2: "de-What are the types of accounts that can be created?",
-    a2: "de-There are three types of accounts: one for companies, one for its employees, and one for self-employeed persons.",
-    q3: "de-Can a company invite its employees to join rhome?",
-    a3: "de-Yes, for example the HR manager of the company can invite its employees to join rhome after creating the company account. An email will be sent to the employees with a link to sign up on rhome. Naturally, they can also manually sign up on the website as well.",
-    q4: "de-What kind of risk profile is the rhome engine based on?",
-    a4: "de-Currently, the risk a company is exposed to when following the advice of the rhome platform is minimal. However, in the future, the platform will support operating under multiple levels of risk that are individually adjustable for each company.",
-    q5: "de-What is the checklist for when I create a trip?",
-    a5: "de-You may use this checklist to prepare for your remote work trip! There are lots of things that you can forget or that are just plain annoying to deal with like getting a nicely priced flight or booking a coworking space. We also help with legal things such as VISA or A1 certificates and propose concrete steps to get those easily.",
-    q6: "de-How quickly will you get back to us when we request assistance with a case?",
-    a6: "de-One business day!",
+    qwer: "Was ist rhome?",
+    a1: "Rhome ist eine Plattform zur einfachen Verwaltung von Mitarbeitern, die remote für das Unternehmen arbeiten, und den damit verbundenen Risiken in Bezug auf Sozialversicherung, Körperschaftssteuer und Betriebsstätte.",
+    q2: "Welche Arten von Konten können erstellt werden?",
+    a2: "Es gibt drei Arten von Konten: eines für Unternehmen, eines für seine Mitarbeiter und eines für Selbständige.",
+    q3: "Kann ein Unternehmen seine Mitarbeiter zu rhome einladen?",
+    a3: "Ja, zum Beispiel kann der Personalleiter des Unternehmens seine Mitarbeiter einladen, rhome beizutreten, nachdem er das Unternehmenskonto erstellt hat. Eine E-Mail mit einem Link zur Anmeldung bei rhome wird an die Mitarbeiter gesendet. Natürlich können sie sich auch manuell auf der Website anmelden.",
+    q4: "Auf welchem Risikoprofil basiert die Rhome-Engine?",
+    a4: "Derzeit ist das Risiko, dem ein Unternehmen ausgesetzt ist, wenn es den Ratschlägen der rhome-Plattform folgt, minimal. In Zukunft wird die Plattform jedoch den Betrieb unter mehreren Risikostufen unterstützen, die für jedes Unternehmen individuell einstellbar sind.",
+    q5: "Wozu dient die Checkliste, wenn ich einen Reiseantrag stelle?",
+    a5: "Mit dieser Checkliste können Sie sich auf Ihre Remote-Arbeitsreise vorbereiten! Es gibt viele Dinge, die Sie vergessen können oder die einfach nur lästig sind, wie zum Beispiel einen günstigen Flug zu bekommen oder einen Coworking Space zu buchen. Wir helfen auch bei rechtlichen Dingen wie VISA oder A1-Bescheinigungen und schlagen konkrete Schritte vor, um diese einfach zu bekommen.",
+    q6: "Wie schnell melden Sie sich bei uns, wenn wir Unterstützung bei einem Fall anfordern?",
+    a6: "Ein Business-Tag!",
 
 //emplyer
-    q7: "de-How much do you charge for your services?",
-    a7: "de-The current pricing is a flat yearly fee for your whole company (incl. all employees you currently employ). The packages are as follows: 5.000 EUR / year if you have less than 100 employees; 7.000 EUR / year if you have between 100 and 5000 employees; 15.000 EUR / year if you have between 5000 and 20000 employees; finally, 25.000 EUR / year for large corporations.",
-    q8: "de-What is the benefit of working with Rhome?",
-    a8: "de-It's simple: You never have to worry about compliance anymore - we take you by your hand and show you how to safely enable remote work for your employees. On the other side, we also take your employees by their hand and help them plan their trip and remote work.",
-    q9: "de-What industries do you specialize in?",
-    a9: "de-We support every industry.",
-    q10: "de-Do you take care of payroll and taxes for flexible employees?",
-    a10: "de-Not yet - planned for Q1 of 2023.",
-    q11: "de-Are employees offered benefits/perks with their employment?",
-    a11: "de-We are working on adding a special perks program by the end of 2022.",
+    q7: "Was ist das Pricing?",
+    a7: "Der aktuelle Preis ist eine pauschale Jahresgebühr für Ihr gesamtes Unternehmen (inkl. aller Mitarbeiter, die Sie derzeit beschäftigen). Die Pakete sind wie folgt: 5.000 EUR / Jahr, wenn Sie weniger als 100 Mitarbeiter haben; 7.000 EUR / Jahr bei 100 bis 5.000 Mitarbeitern; 15.000 EUR / Jahr bei 5.000 bis 20.000 Mitarbeitern; schließlich 25.000 EUR / Jahr für große Unternehmen.",
+    q8: "Was ist der Vorteil einer Zusammenarbeit mit Rhome?",
+    a8: "Ganz einfach: Sie müssen sich nie mehr um Compliance kümmern – wir nehmen Sie an die Hand und zeigen Ihnen, wie Sie Remote Work für Ihre Mitarbeiter sicher ermöglichen. Auf der anderen Seite nehmen wir auch Ihre Mitarbeiter an die Hand und helfen ihnen bei der Reiseplanung und Remote-Arbeit.",
+    q9: "Auf welche Branchen sind Sie spezialisiert?",
+    a9: "Wir unterstützen jede Branche.",
+    q10: "Kümmern Sie sich um die Lohn- und Gehaltsabrechnung für flexible Mitarbeiter?",
+    a10: "Noch nicht - geplant für Q1 2023.",
+    q11: "Werden den Mitarbeitern Vorteile/Vergünstigungen im Zusammenhang mit ihrer Beschäftigung angeboten? (also: Employee Benefits/Perks)",
+    a11: "Wir arbeiten daran, bis Anfang 2023 ein spezielles Vergünstigungsprogramm hinzuzufügen.",
 
     //employee
-    q12: "de-Where can I find guidance on paperwork my employer requires for my remote work trip?",
-    a12: "de-We take you by your hand and show you your exact tasks to enable your remote work trip.",
-    q13: "de-How will I report exception time (vacation, sick, and personal time) relevant for remote work?",
-    a13: "de-We will ask you in case that is needed!",
-
+    q12: "Wo finde ich Anleitungen zu den Unterlagen, die mein Arbeitgeber für meinen Reiseantrag benötigt?",
+    a12: "Wir nehmen Sie mittels der Plattform an die Hand und zeigen Ihnen Ihre genauen Aufgaben, um Ihren Reisenantrag zu ermöglichen.",
+    q13: "Wie melde ich Ausnahmezeiten (Urlaub, Krankheit und persönliche Zeit), die für meinen Reiseantrag relevant sind?",
+    a13: "Wir werden Sie bei Bedarf fragen!",
 
 
 
@@ -859,6 +861,9 @@ const messages = {
     Select3: "No-go Länder auswählen...",
     txt109: "Bsp.: Wie viele Tage dürfen Ihre Mitarbeiter von einem anderen Land aus remote arbeiten? Welche Länder sind No-Go-Länder?",
 
+
+
+    notriprequests: "Es existieren noch keine Reiseanfragen.",
 
 
   },

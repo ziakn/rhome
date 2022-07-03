@@ -158,7 +158,8 @@
       data-kt-menu-flip="center, top"
     >
     <!--start-->
-      <router-link to="/pages/profile/overview" class="menu-link px-5">
+      <!--<router-link to="/pages/profile/overview" class="menu-link px-5">-->
+      <a href="#" class="menu-link px-5">
       <!-- <router-link class="menu-link px-5"></router-link> -->
       
         <span class="menu-title position-relative">
@@ -175,7 +176,8 @@
           </span>
         </span>
         
-      </router-link>
+      </a>
+        <!--</router-link>-->
  <!--end-->
       <!--begin::Menu sub-->
 <!--REASON?-->

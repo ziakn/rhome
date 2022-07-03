@@ -53,6 +53,8 @@
           </div>
           <!--end::Item-->
         </template>
+
+        <p v-if="list.length == 0" class="mx-10">{{ $t("notriprequests") }}</p>
       </div>
       <div class="col-5">
         <h3 class="card-title fw-bolder text-dark text-left">{{$t("txt106")}}: {{ employees }}</h3>
@@ -62,7 +64,6 @@
             <div class="progress-bar" role="progressbar" :style="`width:${(item.employees / employees * 100).toFixed(2)}%`">{{(item.employees / employees * 100).toFixed(2)}}%</div>
           </div>
         </template>
-        
       </div>
     </div>
     <!--end::Body-->

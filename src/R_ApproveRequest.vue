@@ -494,11 +494,11 @@
                                 <span class="svg-icon svg-icon-2x"></span>
                               </div>
                             </div>
-                            <div class="modal-body"><h4 class="text-center">{{$t("txt13")}} {{setStatusValue}} </h4></div>
+                            <div class="modal-body"><h4 class="text-center">{{$t("txt13")}}</h4> {{$t("txt13_1")}}: {{setStatusValue}} </div>
                             <div class="modal-footer">
                               <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">{{$t("Close")}}</button>
-                              <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
-                                      @click="triggerSetStatus">Yes{{$t("")}}
+                              <button type="button" class="btn btn-success" data-bs-dismiss="modal"
+                                      @click="triggerSetStatus">{{$t("Yes")}}
                               </button>
                             </div>
                           </div>
@@ -531,7 +531,7 @@
                               <span 
                                   v-if="item.status == action[0]" type="button"
                                   style="-webkit-appearance: auto; display: inline-block;"
-                                  data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
+                                  data-bs-toggle="tooltip" data-bs-placement="top" :title="$t('alreadymade')">
                                   <button
                                           class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
                                           @click="curr_todo = [item, action]"

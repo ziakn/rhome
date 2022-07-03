@@ -24,11 +24,8 @@
     </div>
     <!--end::Menu item-->
 
-    <!--begin::Menu separator-->
+    <!--
     <div class="separator mt-3 opacity-75"></div>
-    <!--end::Menu separator-->
-
-    <!--begin::Menu item-->
     <div class="menu-item px-3">
       <div class="menu-content px-3 py-3">
         <a
@@ -40,7 +37,7 @@
         </a>
       </div>
     </div>
-    <!--end::Menu item-->
+    -->
   </div>
   <!--end::Menu 2-->
 </template>

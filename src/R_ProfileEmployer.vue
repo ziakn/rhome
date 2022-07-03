@@ -2,18 +2,19 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-        <div class="profile-img symbol symbol-200px m-auto symbol-circle">
+        <div class="profile-img symbol symbol-200px m-auto symbol-circle mb-5">
           <img alt="Logo" src="/media/avatars/blank.png"/>
           <div v-if="uid == -1">
             <button
                 type="button"
-                class="position-absolute top-100 start-100 translate-middle btn btn-active-light-primary btn-flush"
+                class="position-absolute top-100 start-100 btn btn-link btn-color-gray-500 btn-active-color-primary me-5 mb-2 mt-2"
                 @click="edit_profile"
                 data-bs-toggle="tooltip"
                 data-bs-placement="right"
                 title="Edit Profile"
             >
-              <i class="bi bi-pencil-square w-10px h-10px"></i>
+            <!--<i class="bi bi-pencil-square w-10px h-10px"></i>-->
+            <i class="fas fa-edit fs-3"></i>
             </button>
           </div>
         </div>
@@ -52,7 +53,7 @@
           </div>
           <div class="card my-10 shadow-sm">
             <div class="card-header">
-              <h1 class="card-title">{{$t("Company Rules")}}:</h1>
+              <h1 class="card-title">{{$t("CompanyRules")}}:</h1>
             </div>
             <div class="card-body">
               <Datatable
@@ -151,6 +152,7 @@ export default defineComponent({
             key == "address" ||
             key == "industry" ||
             key == "employees" ||
+            key == "country" ||
             key == "city" ||
             key == "iso_certified"
         ) {
@@ -172,8 +174,6 @@ export default defineComponent({
           });
         }
       }
-      console.log(that.tableData1);
-
       setCurrentPageBreadcrumbs(data["name"], ["Employer"]);
     });
   },

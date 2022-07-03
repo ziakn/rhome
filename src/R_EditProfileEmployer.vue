@@ -15,22 +15,22 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">{{$t("LegalCompanyAddress")}}</label>
-              <input
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="address"
-                  :value="profile_data.address"
-              />
-            </div>
-
-            <div class="fv-row mb-10">
               <label class="form-label">{{$t("City")}}</label>
               <input
                   type="text"
                   class="form-control form-control-solid"
                   name="city"
                   :value="profile_data.city"
+              />
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{$t("LegalCompanyAddress")}}</label>
+              <input
+                  type="text"
+                  class="form-control form-control-solid"
+                  name="address"
+                  :value="profile_data.address"
               />
             </div>
 
@@ -132,17 +132,26 @@
             </div>
             <div class="fv-row mb-10">
               <label class="fs-6 fw-bold mb-2"
-              >{{$t("txt63")}}</label
-              >
-              <!-- <el-form-item> -->
+              >{{$t("txt63")}}</label>
               <el-input
                   v-model="comment"
                   type="textarea"
                   rows="5"
                   name="comment"
               />
-              <!-- </el-form-item> -->
             </div>
+
+            <div class="fv-row mb-10">
+              <label class="fs-6 fw-bold mb-2"
+              >{{$t("txt91")}}</label>
+              <el-input
+                  v-model="other_rules"
+                  type="textarea"
+                  rows="5"
+                  name="other_rules"
+              />
+            </div>
+
           </form>
           <div class="d-flex justify-content-center">
             <button
@@ -164,14 +173,14 @@
 </template>
 
 <script lang="js">
-import {defineComponent, onMounted} from "vue";
+import {defineComponent} from "vue";
 import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
-import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import {useRouter} from "vue-router";
 import $ from "jquery";
 import select2 from 'select2'
+import prepareEmployerData from "@/util.js"
 
 export default defineComponent({
   name: "edit_profile_employer",
@@ -182,6 +191,7 @@ export default defineComponent({
       router: null,
       data: {},
       comment: "",
+      other_rules: "",
       userService: null,
       selectValCountries: null,
       selectValTimezones: null,
@@ -212,13 +222,10 @@ export default defineComponent({
           this.profile_data[key] = val;
         }
       }
-      // this.selectValCountries=data["disallowed_countries"]
       this.selectValTimezones = JSON.parse(data["allowed_timezones"]);
       console.log(this.selectValTimezones)
-      // this.selectValCountries.change()
-      // $("#selectValCountries").val(data["disallowed_countries"]).change()
-      // $("#selectValTimezones").val(data["allowed_timezones"]).change()
       this.comment = data["comment"]
+      this.other_rules = data["other_rules"]
 
       setCurrentPageBreadcrumbs(data["name"], ["Employer"]);
 
@@ -230,8 +237,9 @@ export default defineComponent({
           el.add(option);
         }
         $('#countryselect').select2();
-        console.log("AAAAAAAAAAAAAAAAAAAAAA");
-        console.log(JSON.parse(data["disallowed_countries"]));
+          console.log(data["disallowed_countries"]);
+          console.log(data["disallowed_countries"]);
+          console.log(data["disallowed_countries"]);
         $("#countryselect").val(JSON.parse(data["disallowed_countries"])).change();
       });
     });
@@ -241,21 +249,33 @@ export default defineComponent({
       var that = this;
       const formData = new FormData(document.forms.EditProfile);
       // that.data.length = 0;
-      for (var pair of formData.entries()) {
-        console.log(pair[0] + ': ' + pair[1]);
 
-        if (pair[0] == "disallowed_countries") {
-          that.data[pair[0]] = $("#countryselect").select2("val");
-        } else if (pair[0] == "allowed_timezones") {
-          that.data[pair[0]] = that.selectValTimezones;
-        } else if (pair[0] == "comments") {
-          that.data["comment"] = that.comments;
-        } else {
-          that.data[pair[0]] = pair[1];
-        }
+        prepareEmployerData(
+            [],
+            that.data,
+            formData,
+            that.selectValTimezones,
+            that.selectValCountries,
+            that.comment,
+            that.other_rules, $
+        );
 
-        console.log(that.data[pair[0]]);
-      }
+
+      // for (var pair of formData.entries()) {
+      //   console.log(pair[0] + ': ' + pair[1]);
+
+      //   if (pair[0] == "disallowed_countries") {
+      //     that.data[pair[0]] = $("#countryselect").select2("val");
+      //   } else if (pair[0] == "allowed_timezones") {
+      //     that.data[pair[0]] = that.selectValTimezones;
+      //   } else if (pair[0] == "comments") {
+      //     that.data["comment"] = that.comments;
+      //   } else {
+      //     that.data[pair[0]] = pair[1];
+      //   }
+
+      //   console.log(that.data[pair[0]]);
+      // }
       console.log(that.data);
       this.userService.editEmployer(this.data).then((resp) => {
         console.log(resp);
@@ -285,12 +305,6 @@ export default defineComponent({
         }
       });
     },
-
-  },
-  setup() {
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>
