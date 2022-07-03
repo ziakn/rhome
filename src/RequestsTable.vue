@@ -2,7 +2,6 @@
   <!--begin::Header-->
   <div class="card-header border-0 pt-8">
     <h3 class="card-title align-items-start flex-column">
-      <!--<span class="card-label fw-bolder fs-3 mb-1">{{$t("txt44")}}</span>-->
       <span class="d-inline-block position-relative mb-2">
         <span class="d-inline-block">{{$t(titlei18n)}}</span>
         <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
