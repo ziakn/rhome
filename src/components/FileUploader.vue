@@ -1,98 +1,44 @@
 <template>
     <div class="wrap-fileuploader">
-        <div 
-            @dragenter.prevent="toggleActive" 
-            @dragleave="toggleActive" 
-            @dragover.prevent
-            @drop.prevent="drop"
-            :class="{ 'active-dropzone' : active }"
-            class="fileupload"
-        >
-            <span>Drag and drop file</span>
-            <span>OR</span>
-            <label for="dropzoneFile" class="btn font-weight-bold btn-sm mt-4">Select File</label>
-            <input type="file" @change="onFileSelected" id="dropzoneFile" class="selectfile" />
-        </div>
-        <button class="btn btn-primary font-weight-bold btn-sm mt-4">Upload CSV</button>
-        <div class="selectedfiles">{{ selectedFile }}</div>
+        <form class="form" action="#" method="post">
+            <div class="fv-row">
+                <div class="dropzone" id="csv_fileiploader">
+                    <div class="dz-message needsclick">
+                        <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
+
+                        <div class="ms-4">
+                            <h3 class="fs-5 fw-bolder text-gray-900 mb-1">Drop files here or click to upload.</h3>
+                            <span class="fs-7 fw-bold text-gray-400">Upload up to 10 files</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
 </template>
 
 <script lang="js">
-import { defineComponent, ref } from 'vue';
+import { defineComponent } from 'vue';
+import Dropzone from "dropzone";
 
 export default defineComponent({
     name: "FileUploader",
-    setup() {
-        const active = ref(false);
-        const selectedFile = ref("");
-
-        const drop = (e) => {
-            selectedFile.value = e.dataTransfer.files[0].name
-            active.value = false
-        }
-
-        const toggleActive = () => {
-            active.value = !active.value;
-        }
-
-        const onFileSelected = (e) => {
-            console.log(e.target.files[0])
-            selectedFile.value = e.target.files[0].name
-        }
-
-        return { 
-            active, 
-            toggleActive, 
-            selectedFile, 
-            onFileSelected, 
-            drop 
-        };
+    mounted() {
+        var myDropzone = new Dropzone("#csv_fileiploader", {
+            url: "", // Set the url for your upload script location
+            paramName: "file", // The name that will be used to transfer the file
+            maxFiles: 10,
+            maxFilesize: 10, // MB
+            addRemoveLinks: true,
+            acceptedFiles: '.csv',
+            accept: function(file, done) {
+                if (file.name == "wow.jpg") {
+                    done("Naha, you don't.");
+                } else {
+                    done();
+                }
+            }
+        });
     }
 })
 </script>
-
-<style lang="scss" scoped>
-.wrap-fileuploader{
-    width: 400px;
-    height: 200px;
-}
-.fileupload {
-    height: 200px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    row-gap: 16px;
-    border: 2px dashed #41b883;
-    background-color: #fff;
-    transition: .3s ease all;
-
-    &.active-dropzone {
-        color: #fff;
-        border-color: #fff;
-        background-color: #41b883;
-
-        label {
-            background-color: #fff;
-            color: #41b883;
-        }
-    }
-
-    label {
-        padding: 8px 12px;
-        color: #fff;
-        background-color: #41b883;
-        transition: .3s ease all;
-    }
-
-    input {
-        display: none;
-    }
-}
-.selectedfiles {
-    font-size: .8rem;
-    line-height: 1.2;
-    margin: 1rem 0;
-}
-</style>
