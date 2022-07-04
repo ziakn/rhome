@@ -22,7 +22,7 @@
       <template v-for="(item, i) in MainMenuConfig" :key="i">
         <template v-if="!item.heading">
           <template v-for="(menuItem, j) in item.pages" :key="j">
-            <div v-if="!menuItem.external && menuItem.heading" class="menu-item me-lg-1">
+            <div v-if="!menuItem.external && menuItem.heading" class="menu-item me-lg-1" >
               <router-link
                 class="menu-link"
                 :to="menuItem.route"
@@ -35,9 +35,10 @@
             </div>
             <div v-else class="menu-item me-lg-1">
               <a :href="menuItem.route" class="menu-link" target="_blank">
-                <span class="menu-title">{{
-                  translate(menuItem.heading)
-                }}</span>
+                <span class="menu-title">
+                  <span class='bi bi-chevron-double-up' style='color:#ef681f; margin-right: 3px; margin-left: 3px;'></span>
+                  {{translate(menuItem.heading)}}
+                </span>
               </a>
             </div>
           </template>
@@ -178,7 +179,7 @@
   <!--end::Menu wrapper-->
 </template>
 
-<script lang="ts">
+<script lang="ts" >
 import { defineComponent } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "vue-i18n/index";
