@@ -7,8 +7,8 @@ const IP = "https://dashboard.rhome.world/api/";
 
 let cors = "cors";
 
-import { parseClassNames } from "@fullcalendar/core";
-import { VueCookieNext } from "vue-cookie-next";
+import {parseClassNames} from "@fullcalendar/core";
+import {VueCookieNext} from "vue-cookie-next";
 
 var isAuthenticated_ = false;
 var firstRun = true;
@@ -17,6 +17,7 @@ var userData = null;
 
 //export default class UserService {
 class UserService {
+
   isAuthenticated() {
     return isAuthenticated_;
   }
@@ -401,7 +402,6 @@ class UserService {
   }
 
   // zm 10-06-2022
-
   changePassword(data) {
     const requestOptions = {
       method: "POST",
@@ -448,19 +448,6 @@ class UserService {
 
   setColors(value) {
     VueCookieNext.setCookie("colortheme", value);
-  }
-
-  updateObjective(data) {
-    const requestOptions = {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-      mode: cors,
-      credentials: "include",
-    };
-    return fetch(IP + "/objectives/update", requestOptions).then((res) =>
-      res.json()
-    );
   }
 
   uploadFiles(data, trip_id) {
