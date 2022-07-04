@@ -31,28 +31,27 @@
         </div>
       </div>
     </form>
-    <!-- start of set status modal -->
-                      <div class="modal fade" tabindex="-1" id="setstatuspopup">
-                        <div class="modal-dialog">
-                          <div class="modal-content">
-                            <div class="modal-header">
-                              <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
-                                <span class="svg-icon svg-icon-2x"></span>
-                              </div>
-                            </div>
-                            <div class="modal-body"><h4 class="text-center">{{$t("txt13")}}</h4> {{$t("txt13_2")}} </div>
-                            <div class="modal-footer">
-                              <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">{{$t("Close")}}</button>
-                              <button type="button" @click="deleteAccount()" class="btn btn-success" data-bs-dismiss="modal"
-                                    >{{$t("Yes")}}
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <!-- end of set status modal -->
+    <!-- start of modal -->
+    <div class="modal fade" tabindex="-1" id="setstatuspopup">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+              <span class="svg-icon svg-icon-2x"></span>
+            </div>
+          </div>
+          <div class="modal-body"><h4 class="text-center">{{$t("txt13")}}</h4> {{$t("txt13_2")}} </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">{{$t("Close")}}</button>
+            <button type="button" @click="deleteAccount()" class="btn btn-danger" data-bs-dismiss="modal"
+                  >{{$t("Yes")}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end of modal -->
   </div>
-     
 
 </template>
 
