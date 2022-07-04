@@ -2,13 +2,13 @@
   <div class="card">
     <div class="card-body">
       <!--begin::Stepper-->
-      <div class="stepper stepper-pills" id="kt_stepper_example_basic">
+      <div id="kt_stepper_example_basic" class="stepper stepper-pills">
         <!--begin::Nav-->
         <div class="stepper-nav flex-left flex-wrap mb-10">
           <!--begin::Step 1-->
           <div
-            class="stepper-item mx-2 my-4 current"
-            data-kt-stepper-element="nav"
+              class="stepper-item mx-2 my-4 current"
+              data-kt-stepper-element="nav"
           >
             <!--begin::Line-->
             <div class="stepper-line w-40px"></div>
@@ -23,7 +23,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Account")}}</h3>
+              <h3 class="stepper-title">{{ $t("Account") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -44,7 +44,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Persona")}}</h3>
+              <h3 class="stepper-title">{{ $t("Persona") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -65,7 +65,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Review")}}</h3>
+              <h3 class="stepper-title">{{ $t("Review") }}</h3>
             </div>
             <!--end::Label-->
 
@@ -77,46 +77,46 @@
 
         <!--begin::Form-->
         <Form
-          class="form w-lg-500px mx-auto"
-          :validation-schema="currentSchema"
-          id="kt_stepper_example_basic_form"
-          v-slot="{ meta }"
+            id="kt_stepper_example_basic_form"
+            v-slot="{ meta }"
+            :validation-schema="currentSchema"
+            class="form w-lg-500px mx-auto"
         >
           <!--begin::Group-->
           <div class="mb-5">
             <!--begin::Step 1-->
             <div class="flex-column current" data-kt-stepper-element="content">
               <span
-                v-if="company"
-                class="d-inline-block position-relative mb-10"
+                  v-if="company"
+                  class="d-inline-block position-relative mb-10"
               >
                 <span class="d-inline-block mb-1 fs-2 fw-bolder">
                   {{ company }}
                 </span>
                 <span
-                  class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"
+                    class="d-inline-block position-absolute h-5px bottom-0 end-0 start-0 bg-primary translate rounded"
                 ></span>
               </span>
 
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
-                <label class="form-label">{{$t("EMail")}}</label>
+                <label class="form-label">{{ $t("EMail") }}</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
                 <Field
-                  type="email"
-                  class="form-control form-control-solid"
-                  name="email"
-                  placeholder="user@company.com"
-                  value=""
-                  required
+                    class="form-control form-control-solid"
+                    name="email"
+                    placeholder="user@company.com"
+                    required
+                    type="email"
+                    value=""
                 />
 
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="email" />
+                    <ErrorMessage name="email"/>
                   </div>
                 </div>
                 <!--end::Input-->
@@ -126,42 +126,42 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10" data-kt-password-meter="true">
                 <!--begin::Label-->
-                <label class="form-label">{{$t("Password")}}</label>
+                <label class="form-label">{{ $t("Password") }}</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
                 <Field
-                  type="password"
-                  class="form-control form-control-solid"
-                  name="password"
-                  placeholder=""
-                  value=""
-                  required
-                  @keydown.enter="goNext"
+                    class="form-control form-control-solid"
+                    name="password"
+                    placeholder=""
+                    required
+                    type="password"
+                    value=""
+                    @keydown.enter="goNext(meta)"
                 />
 
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="password" />
+                    <ErrorMessage name="password"/>
                   </div>
                 </div>
                 <!--end::Input-->
                 <!--begin::Meter-->
                 <div
-                  class="d-flex align-items-center mb-3"
-                  data-kt-password-meter-control="highlight"
+                    class="d-flex align-items-center mb-3"
+                    data-kt-password-meter-control="highlight"
                 >
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
                   ></div>
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
                   ></div>
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"
                   ></div>
                   <div
-                    class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"
+                      class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"
                   ></div>
                 </div>
                 <!--end::Meter-->
@@ -173,35 +173,35 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("Name")}}</label>
+                <label class="form-label">{{ $t("Name") }}</label>
                 <Field
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="name"
-                  placeholder=""
-                  value=""
-                  required
+                    class="form-control form-control-solid"
+                    name="name"
+                    placeholder=""
+                    required
+                    type="text"
+                    value=""
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="name" />
+                    <ErrorMessage name="name"/>
                   </div>
                 </div>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt78")}}</label>
+                <label class="form-label">{{ $t("txt78") }}</label>
                 <Field
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="company"
-                  placeholder=""
-                  :value="company"
-                  id="company_input"
+                    id="company_input"
+                    :value="company"
+                    class="form-control form-control-solid"
+                    name="company"
+                    placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="company" />
+                    <ErrorMessage name="company"/>
                   </div>
                 </div>
               </div>
@@ -220,22 +220,22 @@
               </div> -->
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("Residency")}}</label>
+                <label class="form-label">{{ $t("Residency") }}</label>
                 <Field
-                  type="text"
-                  class="form-control form-control-solid"
-                  name="residency"
-                  placeholder=""
-                  value=""
+                    class="form-control form-control-solid"
+                    name="residency"
+                    placeholder=""
+                    type="text"
+                    value=""
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
-                    <ErrorMessage name="residency" />
+                    <ErrorMessage name="residency"/>
                   </div>
                 </div>
               </div>
 
-<!-- TEST I18N -->
+              <!-- TEST I18N -->
               <!-- <div class="fv-row mb-10">
                 <label class="form-label">{{$t('about')}}</label>
                 <Field
@@ -254,14 +254,14 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >{{$t("txt79")}}</label
+                >{{ $t("txt79") }}</label
                 >
                 <!--<Field type="text" id="tagsinput" class="form-control form-control-solid" name="nationality" placeholder="" value=""/>-->
                 <Field
-                  class="form-control form-control-solid"
-                  value=""
-                  id="tagsinput"
-                  name="nationality"
+                    id="tagsinput"
+                    class="form-control form-control-solid"
+                    name="nationality"
+                    value=""
                 />
                 <!-- <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -287,17 +287,17 @@
               </div> -->
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("CompanyRole")}}</label>
-                    <select
-                    class="form-control form-select form-control-solid"
-                    name="role"
-                    data-control="select2"
-                    :data-placeholder="$t('CompanyRole1')"
+                <label class="form-label">{{ $t("CompanyRole") }}</label>
+                <select
                     id="roleselect"
-                    >
-                    <option></option>
+                    :data-placeholder="$t('CompanyRole1')"
+                    class="form-control form-select form-control-solid"
+                    data-control="select2"
+                    name="role"
+                >
+                  <option></option>
                 </select>
-                
+
                 <!-- <select
                     class="form-control form-select form-control-solid"
                     name="role"
@@ -311,67 +311,67 @@
 
               <div id="app">
                 <autocomplete
-                  :search="search"
-                  placeholder="Search for a country"
-                  aria-label="Search for a country"
-                 ></autocomplete>
-                </div>
+                    :search="search"
+                    aria-label="Search for a country"
+                    placeholder="Search for a country"
+                ></autocomplete>
+              </div>
 
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >{{$t("txt80")}}</label
+                >{{ $t("txt80") }}</label
                 >
 
                 <el-select
-                  v-model="selectSignatoryRights"
-                  :placeholder="$t('Select1')"
-                  name="signatory_rights"
+                    v-model="selectSignatoryRights"
+                    :placeholder="$t('Select1')"
+                    name="signatory_rights"
                 >
-                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                  <el-option label="No" value="no">{{$t("No")}}</el-option>
+                  <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                  <el-option label="No" value="no">{{ $t("No") }}</el-option>
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >{{$t("txt81")}}</label
+                >{{ $t("txt81") }}</label
                 >
 
                 <el-select
-                  v-model="selectLeadershipRole"
-                  :placeholder="$t('Select1')"
-                  name="leadership_role"
+                    v-model="selectLeadershipRole"
+                    :placeholder="$t('Select1')"
+                    name="leadership_role"
                 >
-                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                  <el-option label="No" value="no">{{$t("No")}}</el-option>
+                  <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                  <el-option label="No" value="no">{{ $t("No") }}</el-option>
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt55")}}</label><br />
+                <label class="form-label">{{ $t("txt55") }}</label><br/>
 
                 <el-select
-                  v-model="selectSalesRole"
-                  :placeholder="$t('Select1')"
-                  name="sales_role"
+                    v-model="selectSalesRole"
+                    :placeholder="$t('Select1')"
+                    name="sales_role"
                 >
-                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                  <el-option label="No" value="no">{{$t("No")}}</el-option>
+                  <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                  <el-option label="No" value="no">{{ $t("No") }}</el-option>
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >{{$t("txt82")}}</label
+                >{{ $t("txt82") }}</label
                 >
                 <input
-                  type="text"
-                  id="tagsinput2"
-                  class="form-control form-control-solid"
-                  name="countries_home_owner"
-                  placeholder=""
-                  value=""
+                    id="tagsinput2"
+                    class="form-control form-control-solid"
+                    name="countries_home_owner"
+                    placeholder=""
+                    type="text"
+                    value=""
                 />
                 <!-- <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -382,16 +382,16 @@
 
               <div class="fv-row mb-10">
                 <label class="form-label"
-                  >{{$t("txt83")}}
+                >{{ $t("txt83") }}
                   ...)</label
                 >
                 <Field
-                  type="text"
-                  id="tagsinput3"
-                  class="form-control form-control-solid"
-                  name="countries_close_bonds"
-                  placeholder=""
-                  value=""
+                    id="tagsinput3"
+                    class="form-control form-control-solid"
+                    name="countries_close_bonds"
+                    placeholder=""
+                    type="text"
+                    value=""
                 />
                 <!-- <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -404,29 +404,29 @@
 
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
-              {{$t("txt84")}}
+              {{ $t("txt84") }}
               <Datatable
-                :table-header="tableHeader"
-                :table-data="tableData1"
-                :rows-per-page="50"
-                :enable-items-per-page-dropdown="false"
+                  :enable-items-per-page-dropdown="false"
+                  :rows-per-page="50"
+                  :table-data="tableData1"
+                  :table-header="tableHeader"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
                 </template>
                 <template v-slot:cell-value="{ row: kpi }">
                   <div
-                    v-if="
+                      v-if="
                       kpi.key == 'Nationality' ||
                       kpi.key == 'Countries Home Owner' ||
                       kpi.key == 'Countries Close Bonds'
                     "
                   >
                     <span
-                      v-for="tag in kpi.value"
-                      :key="tag"
-                      class="badge badge-primary badge-lg mx-1 my-1"
-                      >{{ tag }}</span
+                        v-for="tag in kpi.value"
+                        :key="tag"
+                        class="badge badge-primary badge-lg mx-1 my-1"
+                    >{{ tag }}</span
                     >
                   </div>
                   <div v-else>
@@ -438,14 +438,14 @@
               <!--begin::Input group-->
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                  >{{$t("txt85")}}</label
+                >{{ $t("txt85") }}</label
                 >
                 <el-input
-                  v-model="comment"
-                  type="textarea"
-                  rows="5"
-                  name="comment"
-                  placeholder="Write your text here..."
+                    v-model="comment"
+                    name="comment"
+                    placeholder="Write your text here..."
+                    rows="5"
+                    type="textarea"
                 />
               </div>
               <!--end::Input group-->
@@ -459,12 +459,12 @@
             <!--begin::Wrapper-->
             <div class="me-2">
               <button
-                type="button"
-                class="btn btn-light btn-active-light-primary"
-                data-kt-stepper-action="previous"
-                @click="prev_step"
+                  class="btn btn-light btn-active-light-primary"
+                  data-kt-stepper-action="previous"
+                  type="button"
+                  @click="prev_step"
               >
-                {{$t("Back")}}
+                {{ $t("Back") }}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -472,28 +472,28 @@
             <!--begin::Wrapper-->
             <div>
               <button
-                type="button"
-                class="btn btn-primary"
-                data-kt-stepper-action="submit"
-                @click="submit"
+                  class="btn btn-primary"
+                  data-kt-stepper-action="submit"
+                  type="button"
+                  @click="submit"
               >
-                <span class="indicator-label"> {{$t("Submit")}} </span>
+                <span class="indicator-label"> {{ $t("Submit") }} </span>
                 <span class="indicator-progress">
-                  {{$t("PleaseWait")}}...
+                  {{ $t("PleaseWait") }}...
                   <span
-                    class="spinner-border spinner-border-sm align-middle ms-2"
+                      class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
                 </span>
               </button>
 
               <button
-                type="button"
-                class="btn btn-primary"
-                :disabled="!(meta.valid && meta.touched)"
-                data-kt-stepper-action="next"
-                @click="next_step"
+                  :disabled="!(meta.valid && meta.touched)"
+                  class="btn btn-primary"
+                  data-kt-stepper-action="next"
+                  type="button"
+                  @click="next_step"
               >
-                {{$t("Continue")}}
+                {{ $t("Continue") }}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -508,58 +508,62 @@
 </template>
 
 <script lang="js">
-import { defaultStepperOptions, StepperComponent } from "@/assets/ts/components/_StepperComponent";
-import { defineComponent, onMounted ,ref,computed} from "vue";
+import {defaultStepperOptions, StepperComponent} from "@/assets/ts/components/_StepperComponent";
+import {defineComponent, onMounted, ref, computed} from "vue";
 // import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
+import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
-import { useRouter } from "vue-router";
+import {useRouter} from "vue-router";
 import Tagify from '@yaireo/tagify';
 import $ from 'jquery';
 import select2 from 'select2'
-import { ErrorMessage, Field, Form } from "vee-validate";
+import {ErrorMessage, Field, Form} from "vee-validate";
 import * as yup from 'yup';
-import { PasswordMeterComponent } from "@/assets/ts/components";
+import {PasswordMeterComponent} from "@/assets/ts/components";
 
 export default defineComponent({
   name: "onboarding_employer",
   components: {
     Datatable,
-    ErrorMessage, 
-    Field, 
+    ErrorMessage,
+    Field,
     Form,
   },
-  props:['company'],
+  props: ['company'],
   data() {
     const step = ref(0);
-    const schemas =[ yup.object({
+    const schemas = [yup.object({
       email: yup.string().required().email().label("Email"),
       password: yup.string().required().min(8).label("Password"),
     }),
-    yup.object({
-      name: yup.string().required().label("Name"),
-      residency: yup.string().required().label("Country of residency"),
-      company: yup.string().required().label("Company"),
-      // nationality:yup.string().required().label("Nationality"),
-      // role: yup.string().required().label("Role in the company"),
-      // role1: yup.string().required().label("Role in the company")
+      yup.object({
+        name: yup.string().required().label("Name"),
+        residency: yup.string().required().label("Country of residency"),
+        company: yup.string().required().label("Company"),
+        // nationality:yup.string().required().label("Nationality"),
+        // role: yup.string().required().label("Role in the company"),
+        // role1: yup.string().required().label("Role in the company")
 
-    })]
+      })]
     const currentSchema = computed(() => {
       return schemas[step.value];
     });
+
     function next_step() {
       step.value++;
       console.log(schemas[step.value]);
       this.stepper.goNext();
       console.log(step.value);
     }
+
     function prev_step() {
-      if(!(step.value<=0))
-      {step.value --}
+      if (!(step.value <= 0)) {
+        step.value--
+      }
     }
+
     return {
       schemas,
       step,
@@ -588,7 +592,7 @@ export default defineComponent({
         },
       ],
       tableData1: [
-          {"key": "-", "value": "-"}
+        {"key": "-", "value": "-"}
       ],
       data: {}
     }
@@ -606,7 +610,7 @@ export default defineComponent({
 
     // this.userService.getRoles().then((data) => {
     //   var el = document.querySelector("#roleselect");
-      
+
     //   for (var i in data) {
     //     var option = document.createElement("option");
     //     option.text = data[i];
@@ -618,33 +622,32 @@ export default defineComponent({
     const userService = this.userService
 
     $('#roleselect').select2({
-  ajax: {
-    delay: 250,
-    transport: function (params, success, failure) {
-      // this.userService.getRoles().then(data)
-      console.log(params.data.term)
-      userService.getRoles(params.data.term)
-    // .then(result => result.toString())
-    .then(result => result.map(item => ({id:item, text:item})))
-    .then(data => ({results : data}))
-    .then(result=> {
-      console.log(result)
-      success(result)
-      })
-    .catch(failure)
-    },
-    },
-    minimumInputLength: 1,
-    tags: true,
-    
-});
+      ajax: {
+        delay: 250,
+        transport: function (params, success, failure) {
+          // this.userService.getRoles().then(data)
+          console.log(params.data.term)
+          userService.getRoles(params.data.term)
+              // .then(result => result.toString())
+              .then(result => result.map(item => ({id: item, text: item})))
+              .then(data => ({results: data}))
+              .then(result => {
+                console.log(result)
+                success(result)
+              })
+              .catch(failure)
+        },
+      },
+      minimumInputLength: 1,
+      tags: true,
+
+    });
 
 //       // Query parameters will be ?search=[term]&type=public
 //       return query;
 //     }
 //   }
 // });
-
 
 
     PasswordMeterComponent.bootstrap();
@@ -712,7 +715,7 @@ export default defineComponent({
       that.stepper.goPrev();
     });
   },
-  methods: { 
+  methods: {
     // search(input) {
     //   if (input.length < 1) { return [] }
     //   return countries.filter(country => {
@@ -744,16 +747,20 @@ export default defineComponent({
               confirmButton: "btn fw-bold btn-light-primary",
             },
           }).then(function () {
-            that.router.push({ name: "dashboard" });
+            that.router.push({name: "dashboard"});
           });
         }
       });
     },
-    goNext() {
-      this.stepper.goNext();
+    goNext(meta) {
+      if (meta.touched && meta.valid) {
+        this.stepper.goNext();
+      }
     },
     capitalize(str) {
-      return str.replace(/\b\w/g, function(l){ return l.toUpperCase() });
+      return str.replace(/\b\w/g, function (l) {
+        return l.toUpperCase()
+      });
     }
   },
   setup() {
@@ -771,6 +778,7 @@ export default defineComponent({
 .select2 {
   width: 100% !important;
 }
+
 .select2-selection,
 .select2-selection--single {
   display: block;
@@ -796,9 +804,11 @@ export default defineComponent({
   color: #5e6278;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
+
 .select2-selection__arrow {
   height: 36px !important;
 }
+
 .select2-dropdown,
 .select2-dropdown--below {
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
@@ -806,6 +816,7 @@ export default defineComponent({
   background-color: #f5f8fa !important;
   transition: color 0.2s ease, background-color 0.2s ease;
 }
+
 .select2-search__field {
   display: block;
   color: #5e6278;
