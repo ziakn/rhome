@@ -14,7 +14,7 @@
                 aria-expanded="true"
                 aria-controls="body_trip_information"
               >
-                Trip Information
+                {{$t("TripInformation")}}
               </button>
             </h2>
             <div
@@ -34,11 +34,11 @@
                       <!--begin::Table head-->
                       <thead>
                         <tr class="fw-bolder text-muted">
-                          <th class="min-w-150px">Name</th>
-                          <th class="min-w-140px">Status</th>
-                          <th class="min-w-120px">Destination</th>
-                          <th class="min-w-120px">Days</th>
-                          <th class="min-w-120px">Risk</th>
+                          <th class="min-w-150px">{{$t("Name")}}</th>
+                          <th class="min-w-140px">{{$t("Status")}}</th>
+                          <th class="min-w-120px">{{$t("Destination")}}</th>
+                          <th class="min-w-120px">{{$t("Days")}}</th>
+                          <th class="min-w-120px">{{$t("Risk")}}</th>
                         </tr>
                       </thead>
                       <!--end::Table head-->
@@ -98,24 +98,24 @@
                     </div>
                   </div>
                   <div class="d-flex flex-column w-450px">
-                    <p>The employee is traveling from
+                    <p>{{$t("txt08")}}
                         <span class="d-inline-block position-relative">
                             <span class="d-inline-block">{{ residency }}</span>
                             <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
                         </span>
-                        to
+                        {{$t("to")}}
                         <span class="d-inline-block position-relative">
                             <span class="d-inline-block">{{ this.destination_country }}</span>
                             <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
                         </span>
                     .</p>
                     <p>
-                      <b>Destination</b>: {{ this.destination_region }},
-                      {{ this.destination_country }} from {{ this.start_date }} to
+                      <b>{{$t("Destination")}}</b>: {{ this.destination_region }},
+                      {{ this.destination_country }} {{$t("from")}} {{ this.start_date }} {{$t("to")}}
                       {{ this.end_date }}.
                     </p>
-                    <p><b>Amount of days</b>: {{ this.diffDays }}</p>
-                    <p><b>Time difference to HQ</b>: {{ this.tz_diff }} hours</p>
+                    <p><b>{{$t("AmountOfDays")}}</b>: {{ this.diffDays }}</p>
+                    <p><b>{{$t("TimeDifferenceToHQ")}}</b>: {{ this.tz_diff }} {{$t("hours")}}</p>
                     <p><b>EU</b>: {{ this.is_eu }}</p>
 
                     <div id="kt_docs_vistimeline_basic"></div>
@@ -123,7 +123,7 @@
 
                     <div v-if="this.table_infos.length > 0" class="px-0">
                       <p style="position:relative" class="mt-4 mb-1">
-                        <b>Further points to consider</b>
+                        <b>{{$t("txt09")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -160,7 +160,36 @@
               </div>
             </div>
           </div>
+          <!-- According section to show the files -->
           <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_uploaded_files">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_uploaded_files"
+                aria-expanded="true"
+                aria-controls="body_uploaded_files"
+              >
+                Uploaded Files
+              </button>
+            </h2>
+            <div
+              id="body_uploaded_files"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_uploaded_files"
+            >
+              <div class="accordion-body">
+                <!--begin::Body-->
+                <div class="card-body py-3">
+                  <R_UploadedFiles :tripid="this.id_" :onLoad="this.files"/>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- end of accordion item -->
+          <div class="accordion-item">
             <h2 class="accordion-header" id="header_assessment">
               <button
                 class="accordion-button fs-4 fw-bold"
@@ -170,7 +199,7 @@
                 aria-expanded="true"
                 aria-controls="body_assessment"
               >
-                Assessment
+                {{$t("Assessment")}}
               </button>
             </h2>
             <div
@@ -181,7 +210,7 @@
               <div class="accordion-body">
                 <div class="d-flex flex-row px-8">
                   <div class="d-flex flex-column w-450px">
-                      <p style="position:relative" class="mt-6">
+                      <p style="position:relative" class="mt-6" >
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -190,10 +219,10 @@
                                 title="More on the assessment"
                                 data-bs-content="In this section rhome checks, if the requested trip is in line with internal policy of you as an employer. In case you haven't entered any specific rules, these sections’ assessments will stay grey. If you want to enter specific general rules in retrospect please visit your company profile."
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
-                          <b>Internal policy</b>
+                          <b>{{$t("InternalPolicy")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -230,10 +259,10 @@
                                 title="More on the assessment"
                                 data-bs-content="In this section rhome checks, if the requested trip could potentially lead to a risk regarding corporate tax regulations. This includes a check for permanent establishment risk per country, per request and in a company-wide view. "
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
-                          <b>Corporate Tax & Permanent Establishment</b>
+                          <b>{{$t("txt11")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -270,10 +299,10 @@
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
                                 data-bs-content="This section verifies that the destination fulfills rules in the context of social security. For instance, having been in the destination (or a different) country in the last 12 months for a certain time period is a potential risk that needs to be reviewed. Having a cross-border commute also needs to be checked in terms of social security rules that may apply."
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
-                          <b>Social security</b>
+                          <b>{{$t("SocialSecurity")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -310,10 +339,10 @@
                                 title="More on the assessment"
                                 data-bs-content="In this section rhome checks whether the requested trip could potentially lead to a risk regarding Data Security."
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
-                          <b>Data Security</b>
+                          <b>{{$t("DataSecurity")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -350,10 +379,10 @@
                                 title="More on the assessment"
                                 data-bs-content="In this section rhome checks whether the requested trip could potentially lead to a risk regarding Immigration Law.  "
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
-                          <b>Immigration Law</b>
+                          <b>{{$t("ImmigrationLaw")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -390,10 +419,10 @@
                                 title="More on the assessment"
                                 data-bs-content="In this section rhome checks whether the requested trip could potentially lead to a risk regarding Employment Law.  "
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
-                          <b>Employment Law</b>
+                          <b>{{$t("EmploymentLaw")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -430,7 +459,7 @@
                                 title="More on the assessment"
                                 data-bs-content="In this section rhome checks, if the requested trip could potentially lead to a risk regarding your ISO 27-001 certification."
                               >
-                                More
+                                {{$t("More")}}
                               </a>
                           </span>
                           <b>ISO 27-001</b>
@@ -462,8 +491,7 @@
                       <!--end::Table container-->
 
                     </div>
-
-                    <div class="d-flex flex-column flex-row-fluid">
+                    <div class="d-flex flex-column flex-row-fluid" >
                       <!-- start of trip modal -->
                       <div class="modal fade" tabindex="-1" id="cstatuspopup">
                         <div class="modal-dialog">
@@ -473,11 +501,11 @@
                                 <span class="svg-icon svg-icon-2x"></span>
                               </div>
                             </div>
-                            <div class="modal-body"><h4 class="text-center">Are you sure want to do this?</h4><b>Issue</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>Action</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
+                            <div class="modal-body"><h4 class="text-center">{{$t("txt12")}}</h4><b>{{$t("Issue")}}</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>{{$t("Action")}}</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
                             <div class="modal-footer">
-                              <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                              <button type="button" class="btn btn-light" data-bs-dismiss="modal">{{$t("Close")}}</button>
                               <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
-                                      @click="setCStatus(curr_todo[0], curr_todo[1])">Yes
+                                      @click="setCStatus(curr_todo[0], curr_todo[1])">{{$t("Yes")}}
                               </button>
                             </div>
                           </div>
@@ -494,11 +522,11 @@
                                 <span class="svg-icon svg-icon-2x"></span>
                               </div>
                             </div>
-                            <div class="modal-body"><h4 class="text-center">Are you sure want to do this? {{setStatusValue}} </h4></div>
+                            <div class="modal-body"><h4 class="text-center">{{$t("txt13")}}</h4> {{$t("txt13_1")}}: {{setStatusValue}} </div>
                             <div class="modal-footer">
-                              <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">Close</button>
-                              <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
-                                      @click="triggerSetStatus">Yes
+                              <button type="button" class="btn btn-light" data-bs-dismiss="modal" @click="close()">{{$t("Close")}}</button>
+                              <button type="button" class="btn btn-success" data-bs-dismiss="modal"
+                                      @click="triggerSetStatus">{{$t("Yes")}}
                               </button>
                             </div>
                           </div>
@@ -520,31 +548,31 @@
       
                             <div class="flex-grow-1" style="text-align: left;">
                               <span class="text-gray-800 fw-bolder fs-6">{{ item['reason'] }}</span>
-                              <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>Resolved</span>
+                              <span v-if="item.status == 'done'" class="text-black-800 fw-bolder fs-6"><i class="mx-2 bi bi-arrow-right"></i>{{$t("Resolved")}}</span>
                             </div>
                           </div>
 
-                          <div v-if="item.status != 'done'" class="d-flex">
-                            <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx">
+                          <div v-if="item.status != 'done'" class="d-flex" >
+                            <div class="mb-10" v-for="(action, idx) in item['actions']" :key="idx" >
                               <!--<button v-if="action[0] == 'request_employee'" type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
                               -->
                               <span 
                                   v-if="item.status == action[0]" type="button"
-                                  data-bs-toggle="tooltip" data-bs-placement="top" title="This action was already made. Waiting for a reply.">
+                                  style="-webkit-appearance: auto; display: inline-block;"
+                                  data-bs-toggle="tooltip" data-bs-placement="top" :title="$t('alreadymade')">
                                   <button
                                           class="btn btn-light-primary shadow mx-2 mb-5 mt-5"
                                           @click="curr_todo = [item, action]"
                                           disabled>
                                       {{ action[1] }}
                                   </button>
+                                  
                               </span>
                               <button v-else type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5" @click="curr_todo = [item, action]"
                                   data-bs-toggle="modal" data-bs-target="#cstatuspopup">
                                 {{ action[1] }}
                               </button>
-                              <!--<button type="button" class="btn btn-light-primary shadow mx-2 mb-5 mt-5">
-                                Ask rhome experts for help
-                              </button>-->
+                                <R_FileUpload :tripid="this.id_" v-if="index == this.todos.length -1" @hello="hello"/>
                             </div>
                           </div>
                           <div v-else class="mb-15"></div>
@@ -573,21 +601,15 @@
                   <div class="separator my-10"></div>
                   <div class="d-flex flex-row px-8 flex-center flex-wrap">
                     <p class="lead">
-                      Verdict.<br />
+                      {{$t("Verdict")}}.<br />
                       <span v-if="verdict == 'RED'"
-                        >According to the information provided to us by the
-                        employee, we assume there could be a high potential for
-                        risk in the combination of circumstances.
+                        >{{$t("txt14")}}
                       </span>
                       <span v-if="verdict == 'ORANGE'"
-                        >According to the information provided to us by the
-                        employee, we assume there could be a potential risk in
-                        the combination of circumstances.
+                        >{{$t("txt15")}}
                       </span>
                       <span v-if="verdict == 'GREEN'"
-                        >According to the information provided to us, we assume
-                        this trip will not bear substantial risks for the
-                        company.
+                        >{{$t("txt16")}}
                       </span>
                     </p>
                     <div class="flex-break"></div>
@@ -599,7 +621,7 @@
                       data-bs-toggle="modal" data-bs-target="#setstatuspopup"
                       @click="setStatusValue='Approved'"                      
                     >
-                      Approve
+                      {{$t("Approve")}}
                     </button>
                     <button
                       type="button"
@@ -607,7 +629,7 @@
                       data-bs-toggle="modal" data-bs-target="#setstatuspopup"
                       @click="setStatusValue='Consultation'"
                     >
-                      Consult rhome experts
+                      {{$t("ConsultRhomeExperts")}}
                     </button>
                     <button
                       type="button"
@@ -615,7 +637,7 @@
                       data-bs-toggle="modal" data-bs-target="#setstatuspopup"
                       @click="setStatusValue='Reject'"
                     >
-                      Reject
+                      {{$t("Reject")}}
                     </button>
                   </div>
 
@@ -624,14 +646,9 @@
                           <inline-svg src="media/icons/duotune/general/gen048.svg" />
                       </span>
                       <div class="d-flex flex-column pe-0 pe-sm-10">
-                          <h5 class="mb-1">IMPORTANT NOTICE</h5>
+                          <h5 class="mb-1">{{$t("IMPORTANTNOTICE")}}</h5>
                           <span>
-                              Rhome does not provide legal or tax advice. We
-                              assess risks according to information received
-                              directly from employees. The recommendations stated
-                              here are based on an assessment by our legal
-                              partners and may require further investigation
-                              depending on the personal circumstances.
+                              {{$t("txt17")}}
                           </span>
                       </div>
                       <button type="button" class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto" data-bs-dismiss="alert">
@@ -661,7 +678,12 @@ import Ampel from "@/Ampel.vue";
 import * as bootstrap from "bootstrap";
 import Map from "@/Map.vue";
 import 'v-calendar/dist/style.css';
+import i18n from "@/locales/i18n";
+import { useI18n } from "vue-i18n/index";
 // import $ from 'jquery';
+import R_FileUpload from "@/R_FileUpload.vue"
+import R_UploadedFiles from "@/R_UploadedFiles.vue"
+
 
 
 export default defineComponent({
@@ -680,6 +702,7 @@ export default defineComponent({
           dates: { start: new Date(2022, 7, 14), end: new Date(2022, 7, 18) },
         },
       ],
+      files: 0,
       verdict: "",
       a1status: "",
       infos: [],
@@ -746,12 +769,14 @@ export default defineComponent({
   components: {
     Map,
     Ampel,
+    R_FileUpload,
+    R_UploadedFiles
   },
   created() {
     this.router = useRouter();
   },
   mounted() {
-    setCurrentPageBreadcrumbs(this.id_, [{title:"Trip Requests", path:'/list_requests'}]);
+    setCurrentPageBreadcrumbs(this.id_, [{title:"TripRequests", path:'/list_requests'}]);
 
     // var kt_container2 = document.getElementById("kt_docs_vistimeline_basic");
     // if (kt_container2 != null) {
@@ -766,8 +791,15 @@ export default defineComponent({
     this.load();
   },
   methods: {
+    onLoad() {
+      this.files+= 1      
+    },
+    hello(){
+      this.onLoad()
+    },
     load() {
       useUserService.getRequest(this.id_).then((data) => {
+        //console.log(i18n.translate("Status"));
         console.log(data);
         this.residency = data["employee_details"]["residency"];
         this.company_country = data["company_details"]["country"];
@@ -1012,6 +1044,7 @@ export default defineComponent({
     },
   },
   setup() {
+    const { t } = useI18n();
     return {
       getIllustrationsPath,
     };

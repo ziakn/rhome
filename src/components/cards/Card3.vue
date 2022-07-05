@@ -45,7 +45,7 @@
             class="border border-dashed rounded min-w-125px py-3 px-4 mx-3 mb-3"
           >
             <div class="fs-6 fw-bolder text-gray-700">{{ avgEarnings }}</div>
-            <div class="fw-bold text-gray-400">Avg. Earnings</div>
+            <div class="fw-bold text-gray-400">{{$t("AvgEarnings")}}</div>
           </div>
           <!--end::Stats-->
 
@@ -54,7 +54,7 @@
             class="border border-dashed rounded min-w-125px py-3 px-4 mx-3 mb-3"
           >
             <div class="fs-6 fw-bolder text-gray-700">{{ totalSales }}</div>
-            <div class="fw-bold text-gray-400">Total Sales</div>
+            <div class="fw-bold text-gray-400">{{$t("TotalSales")}}</div>
           </div>
           <!--end::Stats-->
         </div>
@@ -65,13 +65,13 @@
           <span class="svg-icon svg-icon-3">
             <inline-svg src="media/icons/duotune/arrows/arr012.svg" />
           </span>
-          Connected
+          {{$t("Connected")}}
         </a>
         <a v-else href="#" class="btn btn-sm btn-light">
           <span class="svg-icon svg-icon-3">
             <inline-svg src="media/icons/duotune/arrows/arr075.svg" />
           </span>
-          Connect
+          {{$t("Connect")}}
         </a>
         <!--end::Follow-->
       </div>

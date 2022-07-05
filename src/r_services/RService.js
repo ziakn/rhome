@@ -3,12 +3,12 @@
 const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
-//const IP = "http://127.0.0.1:5000";
+// const IP = "http://127.0.0.1:5000";
 
 let cors = "cors";
 
-import { parseClassNames } from "@fullcalendar/core";
-import { VueCookieNext } from "vue-cookie-next";
+import {parseClassNames} from "@fullcalendar/core";
+import {VueCookieNext} from "vue-cookie-next";
 
 var isAuthenticated_ = false;
 var firstRun = true;
@@ -17,6 +17,7 @@ var userData = null;
 
 //export default class UserService {
 class UserService {
+
   isAuthenticated() {
     return isAuthenticated_;
   }
@@ -40,13 +41,19 @@ class UserService {
   }
 
   getRoles(user_input) {
-    return fetch(IP + "/roles" + "?" + new URLSearchParams({
-      user_input: user_input,
-  }), {
-    // return fetch(IP + "/roles", {
-      mode: cors,
-      credentials: "include",
-    }).then((res) => res.json());
+    return fetch(
+      IP +
+        "/roles" +
+        "?" +
+        new URLSearchParams({
+          user_input: user_input,
+        }),
+      {
+        // return fetch(IP + "/roles", {
+        mode: cors,
+        credentials: "include",
+      }
+    ).then((res) => res.json());
   }
 
   createCompany(data) {
@@ -201,8 +208,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/trips/seta1status", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/trips/seta1status", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   updateCStatus(data) {
@@ -213,8 +221,9 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/trips/setcstatus", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/trips/setcstatus", requestOptions).then((res) =>
+      res.json()
+    );
   }
 
   updateRequestStatus(data) {
@@ -277,21 +286,25 @@ class UserService {
     return fetch(IP + "/accounts/get", {
       mode: cors,
       credentials: "include",
-    }).then((res) => res.json().then((res) => {
-        console.log("Getting sync user data");
-        console.log("from get authenticated", res);
-        if ("error" in res) {
-          isAuthenticated_ = false;
-          error = res["error"];
-        } else {
-          isAuthenticated_ = true;
-          userData = res;
-          console.log(userData);
-        }
-        console.log(isAuthenticated_);
-        return res;
-      })
-      .catch((err) => console.log(err)));
+    }).then((res) =>
+      res
+        .json()
+        .then((res) => {
+          console.log("Getting sync user data");
+          console.log("from get authenticated", res);
+          if ("error" in res) {
+            isAuthenticated_ = false;
+            error = res["error"];
+          } else {
+            isAuthenticated_ = true;
+            userData = res;
+            console.log(userData);
+          }
+          console.log(isAuthenticated_);
+          return res;
+        })
+        .catch((err) => console.log(err))
+    );
   }
 
   getEmployerAccount(id_) {
@@ -351,8 +364,7 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/idontknow", requestOptions)
-      .then((res) => res.json());
+    return fetch(IP + "/idontknow", requestOptions).then((res) => res.json());
   }
 
   sendInvite(data) {
@@ -383,19 +395,14 @@ class UserService {
 
   // zm 21-05-2022
   deleteAccount(id_) {
-    return fetch(
-      IP + 'accounts/delete/' + id_,
-      {
-        mode: cors,
-        credentials: 'include'
-      }
-    ).then(res => res.json());
+    return fetch(IP + "accounts/delete/" + id_, {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
   }
 
   // zm 10-06-2022
-
-  changePassword(data)
-  {
+  changePassword(data) {
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -403,13 +410,12 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/accounts/changepassword", requestOptions).then(
-      (res) => res.json()
+    return fetch(IP + "/accounts/changepassword", requestOptions).then((res) =>
+      res.json()
     );
   }
 
-  changeEmail(data)
-  {
+  changeEmail(data) {
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -417,11 +423,10 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/accounts/changeemail", requestOptions).then(
-      (res) => res.json()
+    return fetch(IP + "/accounts/changeemail", requestOptions).then((res) =>
+      res.json()
     );
   }
-
 
   // ----
 
@@ -445,17 +450,27 @@ class UserService {
     VueCookieNext.setCookie("colortheme", value);
   }
 
-  updateObjective(data) {
+  uploadFiles(data, trip_id) {
     const requestOptions = {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      headers: { "Content-Type": "multipart/form-data" },
+      body: data,
       mode: cors,
       credentials: "include",
     };
-    return fetch(IP + "/objectives/update", requestOptions).then((res) =>
+    // console.log(requestOptions, "requestOptions")
+    return fetch(IP + "/file_upload/" + trip_id, requestOptions).then((res) =>
       res.json()
     );
+  }
+
+  getAllFiles(id_) {
+    return fetch(IP + `/uploaded_files/${id_}`, {
+      mode: cors,
+      credentials: "include",
+    })
+      .then((res) => res.json())
+      .catch((err) => console.log(err));
   }
 }
 

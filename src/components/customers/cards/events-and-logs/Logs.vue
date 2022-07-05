@@ -5,7 +5,7 @@
     <div class="card-header border-0">
       <!--begin::Card title-->
       <div class="card-title">
-        <h2>Logs</h2>
+        <h2>{{$t("Logs")}}</h2>
       </div>
       <!--end::Card title-->
 
@@ -16,7 +16,7 @@
           <span class="svg-icon svg-icon-3">
             <inline-svg src="media/icons/duotune/files/fil021.svg" />
           </span>
-          Download Report
+          {{$t("DownloadReport")}}
         </button>
         <!--end::Button-->
       </div>

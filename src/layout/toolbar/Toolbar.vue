@@ -24,22 +24,24 @@
           class="breadcrumb breadcrumb-separatorless fw-bold fs-7 my-1"
         >
           <li class="breadcrumb-item text-white opacity-75">
-            <router-link to="/dashboard" class="text-white"> Home </router-link>
+            <router-link to="/dashboard" class="text-white"> {{$t("Home")}} </router-link>
           </li>
           <li class="breadcrumb-item text-white opacity-75">
             <span class="bullet bg-gray-200 w-5px h-2px"></span>
           </li>
           <template v-for="(item, index) in breadcrumbs" :key="index">
-            <li class="breadcrumb-item text-white opacity-75">
-               <router-link :to="{path: item?.path }" class="text-white"> {{ item?.title }} </router-link>
-              
+            <li v-if="item?.path" class="breadcrumb-item text-white opacity-75">
+                <router-link :to="{path: item?.path }" class="text-white">  {{ $t(item?.title) }}</router-link>
+            </li>
+            <li v-else class="breadcrumb-item text-white opacity-75">
+                <span class="text-white">{{ $t(item) }}</span>
             </li>
             <li class="breadcrumb-item text-white opacity-75">
               <span class="bullet bg-gray-200 w-5px h-2px"></span>
             </li>
           </template>
           <li class="breadcrumb-item text-white opacity-75">
-            {{ title }}
+            {{ $t(title) }}
           </li>
         </ul>
         <!--end::Breadcrumb-->

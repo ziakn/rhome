@@ -7,7 +7,7 @@
     <!--begin::Menu item-->
     <div class="menu-item px-3">
       <div class="menu-content fs-6 text-dark fw-bolder px-3 py-4">
-        Quick Actions
+        {{$t("QuickActions")}}
       </div>
     </div>
     <!--end::Menu item-->
@@ -19,16 +19,13 @@
     <!--begin::Menu item-->
     <div class="menu-item px-3">
       <router-link to="/invite_employee" class="menu-link px-3">
-        Invite employee
+        {{$t("Inviteemployee")}}
       </router-link>
     </div>
     <!--end::Menu item-->
 
-    <!--begin::Menu separator-->
+    <!--
     <div class="separator mt-3 opacity-75"></div>
-    <!--end::Menu separator-->
-
-    <!--begin::Menu item-->
     <div class="menu-item px-3">
       <div class="menu-content px-3 py-3">
         <a
@@ -36,11 +33,11 @@
           href="javascript:void(0)"
           @click="this.$emit('delete-selected-employee')"
         >
-          Delete selected employees
+          {{$t("Deleteselectedemployees")}}
         </a>
       </div>
     </div>
-    <!--end::Menu item-->
+    -->
   </div>
   <!--end::Menu 2-->
 </template>

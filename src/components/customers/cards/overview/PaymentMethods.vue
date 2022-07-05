@@ -4,7 +4,7 @@
     <div class="card-header border-0">
       <!--begin::Card title-->
       <div class="card-title">
-        <h2 class="fw-bolder mb-0">Payment Methods</h2>
+        <h2 class="fw-bolder mb-0">{{$t("PaymentMethods")}}</h2>
       </div>
       <!--end::Card title-->
       <!--begin::Card toolbar-->
@@ -18,7 +18,7 @@
           <span class="svg-icon svg-icon-3">
             <inline-svg src="media/icons/duotune/general/gen035.svg" />
           </span>
-          Add new method</a
+          {{$t("Addnewmethod")}}</a
         >
       </div>
       <!--end::Card toolbar-->
@@ -56,8 +56,8 @@
             <!--begin::Summary-->
             <div class="me-3">
               <div class="d-flex align-items-center">
-                <div class="text-gray-800 fw-bolder">Mastercard</div>
-                <div class="badge badge-light-primary ms-5">Primary</div>
+                <div class="text-gray-800 fw-bolder">{{$t("Mastercard")}}</div>
+                <div class="badge badge-light-primary ms-5">{{$t("Primary")}}</div>
               </div>
               <div class="text-muted">Expires Dec 2024</div>
             </div>
@@ -125,7 +125,7 @@
                   href="#"
                   class="menu-link px-3"
                   data-kt-payment-mehtod-action="set_as_primary"
-                  >Set as Primary</a
+                  >{{$t("SetasPrimary")}}</a
                 >
               </div>
               <!--end::Menu item-->

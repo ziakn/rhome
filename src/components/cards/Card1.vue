@@ -46,7 +46,7 @@
           class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 me-7 mb-3"
         >
           <div class="fs-6 text-gray-800 fw-bolder">{{ getDate }}</div>
-          <div class="fw-bold text-gray-400">Due Date</div>
+          <div class="fw-bold text-gray-400">{{$t("DueDate")}}</div>
         </div>
         <!--end::Due-->
 
@@ -55,7 +55,7 @@
           class="border border-gray-300 border-dashed rounded min-w-125px py-3 px-4 mb-3"
         >
           <div class="fs-6 text-gray-800 fw-bolder">{{ getBudget }}</div>
-          <div class="fw-bold text-gray-400">Budget</div>
+          <div class="fw-bold text-gray-400">{{$t("Budget")}}</div>
         </div>
         <!--end::Budget-->
       </div>

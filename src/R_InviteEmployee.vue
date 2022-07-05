@@ -3,11 +3,11 @@
     <div class="card-body p-0">
 
       <div class="card-px text-center pt-5 mt-10">
-        <div style="display:inline-block;text-align:left">
-            Invite an employee of your organization to join rhome.<br>
-            After a successful signup, the employee will show up in the 
+        <div style="display:inline-block;text-align:left">{{$t("txt75")}}
+            .<br>
+            {{$t("txt76")}} 
           <router-link to="/list_employees" class="link-primary fw-bolder">
-            general list of employees
+            {{$t("txt77")}}
           </router-link>.
         </div>
       </div>
@@ -16,7 +16,7 @@
         <div style="display: inline-block; text-align: left">
           <form action="" method="post" id="SendInvite">
             <div class="fv-row mb-10">
-              <label class="form-label">Name</label>
+              <label class="form-label">{{$t("Name")}}</label>
               <input
                 type="text"
                 class="form-control form-control-solid"
@@ -27,7 +27,7 @@
             </div>
 
             <div class="fv-row mb-10">
-              <label class="form-label">Email</label>
+              <label class="form-label">{{$t("Email")}}</label>
               <input
                 type="text"
                 class="form-control form-control-solid"
@@ -43,10 +43,10 @@
               class="btn btn-light btn-active-light-primary mx-1"
               @click="this.$router.go(-1)"
             >
-              Back
+              {{$t("Back")}}
             </button>
             <button type="button" class="btn btn-primary mx-1" @click="submit">
-              Send invite
+              {{$t("SendInvite")}}
             </button>
           </div>
         </div>

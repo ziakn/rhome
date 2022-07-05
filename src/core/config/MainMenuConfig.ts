@@ -9,8 +9,8 @@ const DocMenuConfig = [
         external: false
       },
       {
-        heading: "Import Data",
-        route: "/import-data",
+        heading: "ImportData",
+        route: "/import",
         svgIcon: "media/icons/duotune/general/gen003.svg",
         fontIcon: "bi-layers",
         external: false
