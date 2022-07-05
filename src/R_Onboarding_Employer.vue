@@ -497,7 +497,7 @@ import select2 from 'select2'
 import {ErrorMessage, Field, Form} from "vee-validate";
 import * as yup from 'yup';
 import {PasswordMeterComponent} from "@/assets/ts/components";
-import prepareEmployerData from "@/util.js"
+// import prepareEmployerData from "@/util.js"
 
 export default defineComponent({
   name: "onboarding_employer",
@@ -630,16 +630,16 @@ export default defineComponent({
         const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
         // that.tableData1 = [];
 
-        prepareEmployerData(
-            that.tableData1,
-            that.data,
-            formData,
-            that.selectValTimezones,
-            that.selectValCountries,
-            that.comment,
-            that.other_rules,
-            $
-        );
+        // prepareEmployerData(
+        //     that.tableData1,
+        //     that.data,
+        //     formData,
+        //     that.selectValTimezones,
+        //     that.selectValCountries,
+        //     that.comment,
+        //     that.other_rules,
+        //     $
+        // );
 
         // that.tableData1.length = 0;
         // that.data.length = 0;

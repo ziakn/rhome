@@ -180,7 +180,7 @@ import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import {useRouter} from "vue-router";
 import $ from "jquery";
 import select2 from 'select2'
-import prepareEmployerData from "@/util.js"
+// import prepareEmployerData from "@/util.js"
 
 export default defineComponent({
   name: "edit_profile_employer",
@@ -250,15 +250,15 @@ export default defineComponent({
       const formData = new FormData(document.forms.EditProfile);
       // that.data.length = 0;
 
-        prepareEmployerData(
-            [],
-            that.data,
-            formData,
-            that.selectValTimezones,
-            that.selectValCountries,
-            that.comment,
-            that.other_rules, $
-        );
+        // prepareEmployerData(
+        //     [],
+        //     that.data,
+        //     formData,
+        //     that.selectValTimezones,
+        //     that.selectValCountries,
+        //     that.comment,
+        //     that.other_rules, $
+        // );
 
 
       // for (var pair of formData.entries()) {
