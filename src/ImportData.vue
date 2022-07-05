@@ -10,7 +10,7 @@
             <FileUploader />
             <div class="input-group my-5">
                 <input id="clipboard_input" ref="clipboard_input" type="text" class="form-control" placeholder="" value="" />
-                <button class="btn btn-light-primary" ref="clipboard_btn" data-clipboard-target="#clipboard_input">
+                <button class="btn btn-primary" ref="clipboard_btn" data-clipboard-target="#clipboard_input">
                     Copy
                 </button>
             </div>
