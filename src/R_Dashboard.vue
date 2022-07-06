@@ -1,66 +1,29 @@
 <template>
 
   <div v-if="this.isEmployer" class="row g-5 g-xl-8 mb-8">
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
-      <router-link class="card hoverable bg-success" to="/list_requests">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons2/stockholm/Map/Compass.svg"/>
-          </span>
-          <div ref="request" :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            <!--            {{ tableData2.length }}-->
-            0
-          </div>
-          <div :class="`text-inverse-success`" class="fw-bold fs-7">
-            {{ $t("Requests") }}
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
+    <DashboardCount
+        :count="this.tableData2.length"
+        bg-color="bg-success"
+        svg-path="/media/icons2/stockholm/Map/Compass.svg"
+        titlei18n="Requests"
+        to-route="/list_requests"
+    />
 
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
-      <router-link class="card hoverable bg-primary" to="/list_employees">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons2/stockholm/General/User.svg"/>
-          </span>
-          <div ref="employee" :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
-            <!--            {{ tableData1.length }}-->
-            0
-          </div>
-          <div :class="`text-inverse-primary`" class="fw-bold fs-7">
-            {{ $t("Employees") }}
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
+    <DashboardCount
+        :count="this.tableData1.length"
+        bg-color="bg-primary"
+        svg-path="/media/icons2/stockholm/General/User.svg"
+        titlei18n="Employees"
+        to-route="/list_employees"
+    />
 
-    <!-- statistic segment card  -->
-
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
-      <router-link class="card hoverable bg-warning" to="/trips/statistics">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons/duotune/graphs/gra001.svg"/>
-          </span>
-          <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            -
-            <!-- <i class="fas fa-chart-pie text-secondary fs-1 "></i> 350 Worldwide -->
-            <!-- {{ tableData2.length }} -->
-          </div>
-          <div :class="`text-inverse-success`" class="fw-bold fs-7">
-            {{ $t("Statistics") }}
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
-    <!-- end of statistic segment  -->
+    <DashboardCount
+        bg-color="bg-warning"
+        count="-"
+        svg-path="/media/icons/duotune/graphs/gra001.svg"
+        titlei18n="Statistics"
+        to-route="/trips/statistics"
+    />
   </div>
 
   <div v-if="this.isEmployer" class="card">
@@ -338,7 +301,12 @@
         </div>
         <!--end::Table container-->
         <div>
-          <v-calendar ref="calendar" :attributes="calendarAttrs" :columns=4 :rows=3 />
+          <v-calendar
+              ref="calendar"
+              :attributes="calendarAttrs"
+              :columns=4
+              :rows=3
+          />
         </div>
       </div>
 
@@ -356,11 +324,11 @@ import useUserService from "@/r_services/RService.js";
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import 'v-calendar/dist/style.css';
-
-import {CountUp} from "@/assets/countUp";
+import DashboardCount from "@/components/DashboardCount";
 
 export default defineComponent({
   name: "getting-started",
+  components: {DashboardCount},
   data() {
     return {
       isEmployer: true,
@@ -408,15 +376,6 @@ export default defineComponent({
       }
       ;
     });
-    console.log(this.tripsData1);
-    const requestsCount = this.$refs.request;
-    const employeesCount = this.$refs.employee;
-    let countup1 = new CountUp(requestsCount, this.tableData2.length);
-    let countup2 = new CountUp(employeesCount, this.tableData1.length);
-    if (!countup1.error || !countup2.error) {
-      countup1.start();
-      countup2.start();
-    }
   },
   methods: {
     rnd(a, b) {
