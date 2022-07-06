@@ -233,6 +233,7 @@ const messages = {
     
     //src/DashboardEmployerListRequest
     txt42: "Pending trip requests",
+    ResidencyOfEmployee: "Residency of employee",
     txt43: "In total",
     Loading: "Loading",
     None: "None",
@@ -672,6 +673,7 @@ const messages = {
     txt43: "Insgesamt",
     Loading: "Loading",
     None: "Nichts",
+    ResidencyOfEmployee: "Wohnsitz des Arbeitnehmers",
     txt44: "Reiseanfragen in Beratung",
     txt45: "Insgesamt",
     requests: "Reiseanfragen",

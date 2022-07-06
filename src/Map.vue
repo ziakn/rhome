@@ -1,7 +1,12 @@
 <template>
-  <div class="d-flex flex-column flex-row-fluid border mx-10 my-10" style="border-style: dotted">
-    <svg id="mapviz"></svg>
-  </div>
+
+<div class="d-flex flex-column flex-row-fluid border mx-10 my-10 w-60 p-3" style="border-style: dotted">
+  <!-- <div class="card-text mb-3 d-flex  justify-content-center flex-row-fluid border mx-10 my-10" style="border-style: dotted"> -->
+    <!-- <div class="d-flex flex-collumn w-100 justify-content-center" style="border-style: dotted"> -->
+        <svg id="mapviz" ></svg>
+    </div>
+    
+  <!-- </div> -->
 </template>
 
 <script lang="js">
@@ -38,8 +43,14 @@ export default defineComponent({
       if (map_container != null) {
         map_container.innerHTML = "";
       }
+      // const width = 900;
+      // const height = 300;
 
+
+      //const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = 150;
       const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = +svg.attr("height");
+      //const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`).attr("width",width).attr("hight",hight);
+      //const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 3]);
       const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
@@ -150,7 +161,7 @@ export default defineComponent({
             .style('stroke', that.strokeColor)
             .style('fill', 'none')
             .style('stroke-width', that.strokeWidth)
-            .style('stroke-dasharray', that.StrokeDash)
+            .style('stroke-dasharray', that.StrokeDash)              
             .attr('d', function(datum) {
               var originXY = marker_coords[1];
               var destXY = marker_coords[0];
