@@ -434,6 +434,12 @@ const messages = {
 
     notriprequests: "There are no trip requests and thus no statistics to show.",
 
+    employeetutorial0: "Quick steps:",
+    employeetutorial1: "Create a new trip below",
+    employeetutorial2: "We automatically assess the request and let your employer know",
+    employeetutorial3: "The employer fixes any outstanding issues and accepts your request",
+    employeetutorial4: "We help you with checklists to actually plan the trip!",
+
 
   },
   de: {

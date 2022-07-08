@@ -63,120 +63,79 @@
 
 
   <div v-if="!this.isEmployer" class="card">
-    <!--begin::Header-->
-    <div class="card-header align-items-center border-0 mt-4">
 
-
-    </div>
-    <!--end::Header-->
-
-    <!--begin::Body-->
-    <div class="card-body pt-5">
-      <!--begin::Timeline-->
-      <div class="timeline-label">
-        <!--begin::Item-->
-        <div class="timeline-item">
-          <!--begin::Label-->
-          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-          <!--end::Label-->
-
-          <!--begin::Badge-->
-          <div class="timeline-badge">
-            <i class="fa fa-genderless text-warning fs-1"></i>
-          </div>
-          <!--end::Badge-->
-
-          <!--begin::Text-->
-          <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
-            Create a new trip below
-          </div>
-          <!--end::Text-->
-        </div>
-        <!--end::Item-->
-
-        <!--begin::Item-->
-        <div class="timeline-item">
-          <!--begin::Label-->
-          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-          <!--end::Label-->
-
-          <!--begin::Badge-->
-          <div class="timeline-badge">
-            <i class="fa fa-genderless text-success fs-1"></i>
-          </div>
-          <!--end::Badge-->
-
-          <!--begin::Content-->
-          <div class="timeline-content d-flex">
-            <span
-                class="fw-bolder text-gray-800 ps-3">We automatically assess the request and let your employer know</span>
-          </div>
-          <!--end::Content-->
-        </div>
-        <!--end::Item-->
-
-        <!--begin::Item-->
-        <div class="timeline-item">
-          <!--begin::Label-->
-          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-          <!--end::Label-->
-
-          <!--begin::Badge-->
-          <div class="timeline-badge">
-            <i class="fa fa-genderless text-danger fs-1"></i>
-          </div>
-          <!--end::Badge-->
-
-          <!--begin::Desc-->
-          <div class="timeline-content fw-bolder text-gray-800 ps-3">
-            The employer fixes any outstanding issues and accepts your request.
-          </div>
-          <!--end::Desc-->
-        </div>
-        <!--end::Item-->
-
-        <!--begin::Item-->
-        <div class="timeline-item">
-          <!--begin::Label-->
-          <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-          <!--end::Label-->
-
-          <!--begin::Badge-->
-          <div class="timeline-badge">
-            <i class="fa fa-genderless text-primary fs-1"></i>
-          </div>
-          <!--end::Badge-->
-
-          <!--begin::Text-->
-          <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
-            We help you with checklists to actually plan the trip!
-          </div>
-          <!--end::Text-->
-        </div>
-        <!--end::Item-->
-      </div>
-      <!--end::Timeline-->
-    </div>
     <!--end: List Widget 5-->
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
-        <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
+        <h2 class="fs-2x fw-bolder mb-10">{{$t("WelcomeRhome")}}</h2>
 
-        <div v-if="company_missing"
-             class="alert alert-dismissible bg-light-danger border border-danger border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
-            <span class="svg-icon svg-icon-2hx svg-icon-danger me-4 mb-5 mb-sm-0">
-                <inline-svg src="media/icons/duotune/general/gen048.svg"/>
-            </span>
-          <div class="d-flex flex-column pe-0 pe-sm-10">
-                <span>
-                    {{ $t("txt39") }}
-                    <button
-                        class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
-                        data-bs-target="#kt_modal_1" data-bs-toggle="modal"
-                    >
-                      {{ $t("txt40") }}
-                    </button>
+        <div class="card text-left">
+        <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
+          <p class="pb-3" style="margin-left: 70px;">{{$t("employeetutorial0")}}</p>
+
+          <div class="timeline-label" style="margin: 0 auto;">
+            <div class="timeline-item">
+              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+              <div class="timeline-badge">
+                <i class="fa fa-genderless text-primary fs-1"></i>
+              </div>
+              <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
+                {{$t("employeetutorial1")}}
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+              <div class="timeline-badge">
+                <i class="fa fa-genderless text-primary fs-1"></i>
+              </div>
+              <div class="timeline-content d-flex">
+                <span class="fw-bolder text-gray-800 ps-3">
+                  {{$t("employeetutorial2")}}
                 </span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+              <div class="timeline-badge">
+                <i class="fa fa-genderless text-primary fs-1"></i>
+              </div>
+              <div class="timeline-content fw-bolder text-gray-800 ps-3">
+                {{$t("employeetutorial3")}}
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+              <div class="timeline-badge">
+                <i class="fa fa-genderless text-primary fs-1"></i>
+              </div>
+              <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
+                {{$t("employeetutorial4")}}
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div
+            v-if="company_missing"
+            class="alert alert-dismissible bg-light-danger border border-danger border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10"
+        >
+          <span class="svg-icon svg-icon-2hx svg-icon-danger me-4 mb-5 mb-sm-0">
+            <inline-svg src="media/icons/duotune/general/gen048.svg"/>
+          </span>
+          <div class="d-flex flex-column pe-0 pe-sm-10">
+            <span>
+              {{$t("txt39")}}
+              <button
+                  class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
+                  data-bs-target="#kt_modal_1" data-bs-toggle="modal"
+              >
+                {{$t("txt40")}}
+              </button>
+            </span>
           </div>
           <button class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto"
                   data-bs-dismiss="alert"
@@ -263,7 +222,6 @@
                   </a>
 
                   <!-- trip delete modal -->
-
                   <div id="showDeletePopUp" class="modal fade" tabindex="-1">
                     <div class="modal-dialog">
                       <div class="modal-content">
@@ -309,17 +267,13 @@
           />
         </div>
       </div>
-
     </div>
   </div>
-
 </template>
-
 
 <script>
 import {defineComponent, onMounted} from "vue";
 import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
-import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -412,17 +366,12 @@ export default defineComponent({
           }
         }
       });
-      // this.router.push({ name: "create_trip" });
     }
   },
   setup() {
     onMounted(() => {
       setCurrentPageBreadcrumbs("Dashboard", []);
     });
-
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>
