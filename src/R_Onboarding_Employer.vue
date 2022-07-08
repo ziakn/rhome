@@ -2,7 +2,7 @@
   <div class="card">
     <div class="card-body">
       <!--begin::Stepper-->
-      <div class="stepper stepper-pills" id="kt_stepper_example_basic">
+      <div id="kt_stepper_example_basic" class="stepper stepper-pills">
         <!--begin::Nav-->
         <div class="stepper-nav flex-left flex-wrap mb-10">
           <!--begin::Step 1-->
@@ -23,7 +23,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Account")}}</h3>
+              <h3 class="stepper-title">{{ $t("Account") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -44,7 +44,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Company")}}</h3>
+              <h3 class="stepper-title">{{ $t("Company") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -65,7 +65,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Policy")}}</h3>
+              <h3 class="stepper-title">{{ $t("Policy") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -86,7 +86,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Review")}}</h3>
+              <h3 class="stepper-title">{{ $t("Review") }}</h3>
             </div>
             <!--end::Label-->
 
@@ -98,10 +98,10 @@
 
         <!--begin::Form-->
         <Form
-            :validation-schema="currentSchema"
-            v-slot="{ meta }"
-            class="form w-lg-500px mx-auto"
             id="kt_stepper_example_basic_form"
+            v-slot="{ meta }"
+            :validation-schema="currentSchema"
+            class="form w-lg-500px mx-auto"
         >
           <!-- <p v-if="hs">{{ handleSubmit }}</p> -->
           <!--begin::Group-->
@@ -111,15 +111,15 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
-                <label class="form-label">{{$t("EMail")}} *</label>
+                <label class="form-label">{{ $t("EMail") }} *</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
                 <Field
-                    type="email"
                     class="form-control form-control-solid"
                     name="email"
                     placeholder="user@company.com"
+                    type="email"
                 />
 
                 <div class="fv-plugins-message-container">
@@ -134,16 +134,16 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10" data-kt-password-meter="true">
                 <!--begin::Label-->
-                <label class="form-label">{{$t("Password")}} *</label>
+                <label class="form-label">{{ $t("Password") }} *</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
                 <Field
-                    type="password"
                     class="form-control form-control-solid"
                     name="password"
                     placeholder=""
-                    @keydown.enter="goNext"
+                    type="password"
+                    @keydown.enter="goNext(meta)"
                 />
 
                 <div class="fv-plugins-message-container">
@@ -179,12 +179,12 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("LegalCompanyName")}} *</label>
+                <label class="form-label">{{ $t("LegalCompanyName") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="name"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -194,26 +194,26 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt86")}} *</label>
+                <label class="form-label">{{ $t("txt86") }} *</label>
 
                 <select
-                    class="form-control form-select form-control-solid"
-                    name="country"
-                    data-control="select2"
-                    :data-placeholder="$t('Select2')"
                     id="countryselect2"
+                    :data-placeholder="$t('Select2')"
+                    class="form-control form-select form-control-solid"
+                    data-control="select2"
+                    name="country"
                 >
                   <option></option>
                 </select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("City")}} *</label>
+                <label class="form-label">{{ $t("City") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="city"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -223,12 +223,12 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("LegalCompanyAddress")}} *</label>
+                <label class="form-label">{{ $t("LegalCompanyAddress") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="address"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -238,12 +238,12 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("Industry")}} *</label>
+                <label class="form-label">{{ $t("Industry") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="industry"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -253,12 +253,12 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("NumberOfEmployees")}} *</label>
+                <label class="form-label">{{ $t("NumberOfEmployees") }} *</label>
                 <Field
-                    type="number"
                     class="form-control form-control-solid"
                     name="employees"
                     placeholder=""
+                    type="number"
                     @keydown.enter="goNext"
                 />
                 <div class="fv-plugins-message-container">
@@ -269,15 +269,15 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt59")}}</label><br />
+                <label class="form-label">{{ $t("txt59") }}</label><br/>
 
                 <el-select
                     v-model="selectIsoCertified"
                     :placeholder="$t('Select1')"
                     name="iso_certified"
                 >
-                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                  <el-option label="No" value="no">{{$t("No")}}</el-option>
+                  <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                  <el-option label="No" value="no">{{ $t("No") }}</el-option>
                 </el-select>
               </div>
             </div>
@@ -287,16 +287,16 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                {{$t("txt87")}}
+                {{ $t("txt87") }}
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt88")}}</label>
+                <label class="form-label">{{ $t("txt88") }}</label>
                 <Field
-                    type="number"
                     class="form-control form-control-solid"
                     name="allowed_days"
                     placeholder=""
+                    type="number"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -306,27 +306,27 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt89")}}</label>
+                <label class="form-label">{{ $t("txt89") }}</label>
 
                 <select
-                    class="form-control form-select form-control-solid"
-                    name="disallowed_countries"
-                    data-control="select2"
-                    :data-placeholder="$t('Select3')"
                     id="countryselect"
+                    :data-placeholder="$t('Select3')"
+                    class="form-control form-select form-control-solid"
+                    data-control="select2"
                     multiple="multiple"
+                    name="disallowed_countries"
                 >
                   <option></option>
                 </select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("AllowedTimezones")}}</label>
+                <label class="form-label">{{ $t("AllowedTimezones") }}</label>
                 <el-select
                     v-model="selectValTimezones"
-                    placeholder="Select allowed timezones..."
-                    name="allowed_timezones"
                     multiple="multiple"
+                    name="allowed_timezones"
+                    placeholder="Select allowed timezones..."
                     style="width: 100%"
                 >
                   <el-option label="±1" value="±1">±1</el-option>
@@ -341,19 +341,19 @@
                   <el-option label="±10" value="±10">±10</el-option>
                   <el-option label="±11" value="±11">±11</el-option>
                   <el-option :label="$t('NoPreference')" :value="$t('NoPreference')"
-                  >{{$t("NoPreference")}}
+                  >{{ $t("NoPreference") }}
                   </el-option
                   >
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt90")}}</label>
+                <label class="form-label">{{ $t("txt90") }}</label>
                 <Field
-                    type="number"
                     class="form-control form-control-solid"
                     name="allowed_coming_home_span"
                     placeholder=""
+                    type="number"
                     @keydown.enter="goNext"
                 />
                 <div class="fv-plugins-message-container">
@@ -365,14 +365,14 @@
 
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                >{{$t("txt91")}}</label
+                >{{ $t("txt91") }}</label
                 >
                 <el-input
                     v-model="other_rules"
-                    type="textarea"
-                    rows="5"
-                    name="other_rules"
                     :placeholder="$t('txt109')"
+                    name="other_rules"
+                    rows="5"
+                    type="textarea"
                 />
               </div>
             </div>
@@ -381,12 +381,12 @@
 
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
-              {{$t("txt92")}}
+              {{ $t("txt92") }}
               <Datatable
-                  :table-header="tableHeader"
-                  :table-data="tableData1"
-                  :rows-per-page="50"
                   :enable-items-per-page-dropdown="false"
+                  :rows-per-page="50"
+                  :table-data="tableData1"
+                  :table-header="tableHeader"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
@@ -415,14 +415,14 @@
               <!--begin::Input group-->
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                >{{$t("txt93")}}</label
+                >{{ $t("txt93") }}</label
                 >
                 <el-input
                     v-model="comment"
-                    type="textarea"
-                    rows="5"
                     name="comment"
                     placeholder="E.g. My employees are not allowed to travel outside of the EU"
+                    rows="5"
+                    type="textarea"
                 />
               </div>
               <!--end::Input group-->
@@ -436,12 +436,12 @@
             <!--begin::Wrapper-->
             <div class="me-2">
               <button
-                  type="button"
                   class="btn btn-light btn-active-light-primary"
                   data-kt-stepper-action="previous"
+                  type="button"
                   @click="prev_step"
               >
-                {{$t("Back")}}
+                {{ $t("Back") }}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -449,14 +449,14 @@
             <!--begin::Wrapper-->
             <div>
               <button
-                  type="button"
                   class="btn btn-primary"
                   data-kt-stepper-action="submit"
+                  type="button"
                   @click="submit"
               >
-                <span class="indicator-label"> {{$t("Submit")}} </span>
+                <span class="indicator-label"> {{ $t("Submit") }} </span>
                 <span class="indicator-progress">
-                  {{$t("PleaseWait")}}...
+                  {{ $t("PleaseWait") }}...
                   <span
                       class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
@@ -464,13 +464,13 @@
               </button>
 
               <button
-                  type="button"
+                  :disabled="!(meta.dirty && meta.valid)"
                   class="btn btn-primary"
                   data-kt-stepper-action="next"
-                  :disabled="!(meta.dirty && meta.valid)"
+                  type="button"
                   @click="next_step"
               >
-                {{$t("Continue")}}
+                {{ $t("Continue") }}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -733,8 +733,10 @@ export default defineComponent({
         }
       });
     },
-    goNext() {
-      this.next_step();
+    goNext(meta) {
+      if (meta.touched && meta.valid) {
+        this.next_step();
+      }
     },
     capitalize(str) {
       return str.replace(/\b\w/g, function (l) {

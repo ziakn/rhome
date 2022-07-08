@@ -1,75 +1,38 @@
 <template>
 
   <div v-if="this.isEmployer" class="row g-5 g-xl-8 mb-8">
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
-      <router-link class="card hoverable bg-success" to="/list_requests">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons2/stockholm/Map/Compass.svg"/>
-          </span>
-          <div ref="request" :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            <!--            {{ tableData2.length }}-->
-            0
-          </div>
-          <div :class="`text-inverse-success`" class="fw-bold fs-7">
-            {{$t("Requests")}}
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
+    <DashboardCount
+        :count="this.tableData2.length"
+        bg-color="bg-success"
+        svg-path="/media/icons2/stockholm/Map/Compass.svg"
+        titlei18n="Requests"
+        to-route="/list_requests"
+    />
 
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
-      <router-link class="card hoverable bg-primary" to="/list_employees">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons2/stockholm/General/User.svg"/>
-          </span>
-          <div ref="employee" :class="`text-inverse-primary`" class="fw-bolder fs-2 mb-2 mt-5">
-            <!--            {{ tableData1.length }}-->
-            0
-          </div>
-          <div :class="`text-inverse-primary`" class="fw-bold fs-7">
-            {{$t("Employees")}}
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
+    <DashboardCount
+        :count="this.tableData1.length"
+        bg-color="bg-primary"
+        svg-path="/media/icons2/stockholm/General/User.svg"
+        titlei18n="Employees"
+        to-route="/list_employees"
+    />
 
-    <!-- statistic segment card  -->
-
-    <div class="col-xl-4">
-      <!--begin::Statistics Widget 5-->
-      <router-link class="card hoverable bg-warning" to="/trips/statistics">
-        <div class="card-body">
-          <span :class="`svg-icon-white`" class="svg-icon svg-icon-3x mx-n1">
-            <inline-svg src="/media/icons/duotune/graphs/gra001.svg"/>
-          </span>
-          <div :class="`text-inverse-success`" class="fw-bolder fs-2 mb-2 mt-5">
-            -
-            <!-- <i class="fas fa-chart-pie text-secondary fs-1 "></i> 350 Worldwide -->
-            <!-- {{ tableData2.length }} -->
-          </div>
-          <div :class="`text-inverse-success`" class="fw-bold fs-7">
-            {{$t("Statistics")}}
-          </div>
-        </div>
-      </router-link>
-      <!--end::Statistics Widget 5-->
-    </div>
-    <!-- end of statistic segment  -->
+    <DashboardCount
+        bg-color="bg-warning"
+        count="-"
+        svg-path="/media/icons/duotune/graphs/gra001.svg"
+        titlei18n="Statistics"
+        to-route="/trips/statistics"
+    />
   </div>
 
   <div v-if="this.isEmployer" class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-        <h2 class="fs-2x fw-bolder mb-10">{{$t("WelcomeRhome")}}</h2>
+        <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
 
         <p class="text-gray-400 fs-5 fw-bold mb-13">
-          <span>{{$t("txt36")}}</span>
+          <span>{{ $t("txt36") }}</span>
         </p>
       </div>
     </div>
@@ -79,20 +42,20 @@
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">{{$t("txt37")}}</h5>
+          <h5 class="modal-title">{{ $t("txt37") }}</h5>
           <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
             <span class="svg-icon svg-icon-2x"></span>
           </div>
         </div>
         <div class="modal-body">
           <div class="fv-row mb-10">
-            <label class="form-label">{{$t("txt38")}}</label><br>
+            <label class="form-label">{{ $t("txt38") }}</label><br>
             <input v-model="invite_mail" class="form-control form-control-solid" placeholder="E-Mail address"
                    type="email"/>
           </div>
         </div>
         <div class="modal-footer">
-          <button class="btn btn-primary" type="button" @click="send_invite">{{$t("SendInvite")}}</button>
+          <button class="btn btn-primary" type="button" @click="send_invite">{{ $t("SendInvite") }}</button>
         </div>
       </div>
     </div>
@@ -125,7 +88,7 @@
 
           <!--begin::Text-->
           <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
-           Create a new trip below
+            Create a new trip below
           </div>
           <!--end::Text-->
         </div>
@@ -145,7 +108,8 @@
 
           <!--begin::Content-->
           <div class="timeline-content d-flex">
-            <span class="fw-bolder text-gray-800 ps-3">We automatically assess the request and let your employer know</span>
+            <span
+                class="fw-bolder text-gray-800 ps-3">We automatically assess the request and let your employer know</span>
           </div>
           <!--end::Content-->
         </div>
@@ -193,10 +157,10 @@
       </div>
       <!--end::Timeline-->
     </div>
-  <!--end: List Widget 5-->
+    <!--end: List Widget 5-->
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
-        <h2 class="fs-2x fw-bolder mb-10">{{$t("WelcomeRhome")}}</h2>
+        <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
 
         <div v-if="company_missing"
              class="alert alert-dismissible bg-light-danger border border-danger border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10">
@@ -205,12 +169,12 @@
             </span>
           <div class="d-flex flex-column pe-0 pe-sm-10">
                 <span>
-                    {{$t("txt39")}}
+                    {{ $t("txt39") }}
                     <button
                         class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
                         data-bs-target="#kt_modal_1" data-bs-toggle="modal"
                     >
-                      {{$t("txt40")}}
+                      {{ $t("txt40") }}
                     </button>
                 </span>
           </div>
@@ -224,13 +188,13 @@
 
         <router-link v-if="!company_missing" to="/create_trip">
           <button v-if="!this.isEmployer" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" type="button">
-            {{$t("CreateTrip")}}
+            {{ $t("CreateTrip") }}
           </button>
         </router-link>
         <div v-else>
           <button v-if="!this.isEmployer" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" disabled
                   type="button">
-            {{$t("CreateTrip")}}
+            {{ $t("CreateTrip") }}
           </button>
         </div>
 
@@ -243,11 +207,11 @@
             <!--begin::Table head-->
             <thead>
             <tr class="fw-bolder text-muted">
-              <th class="min-w-150px text-start">{{$t("Destination")}}</th>
-              <th class="min-w-140px">{{$t("StartDate")}}</th>
-              <th class="min-w-120px">{{$t("EndDate")}}</th>
-              <th class="min-w-140px">{{$t("Status")}}</th>
-              <th class="min-w-100px text-end">{{$t("Actions")}}</th>
+              <th class="min-w-150px text-start">{{ $t("Destination") }}</th>
+              <th class="min-w-140px">{{ $t("StartDate") }}</th>
+              <th class="min-w-120px">{{ $t("EndDate") }}</th>
+              <th class="min-w-140px">{{ $t("Status") }}</th>
+              <th class="min-w-100px text-end">{{ $t("Actions") }}</th>
             </tr>
             </thead>
             <!--end::Table head-->
@@ -313,13 +277,13 @@
                         </div>
 
                         <div class="modal-body">
-                          <h4 class="text-center">{{$t("txt41")}}</h4>
+                          <h4 class="text-center">{{ $t("txt41") }}</h4>
                         </div>
 
                         <div class="modal-footer">
-                          <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{$t("Close")}}</button>
+                          <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{ $t("Close") }}</button>
                           <button class="btn btn-danger" data-bs-dismiss="modal" type="button"
-                                  @click="deleteTrip(currentTripRequest.id)">{{$t("DeleteTrip")}}
+                                  @click="deleteTrip(currentTripRequest.id)">{{ $t("DeleteTrip") }}
                           </button>
                         </div>
                       </div>
@@ -337,10 +301,15 @@
         </div>
         <!--end::Table container-->
         <div>
-          <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" />
+          <v-calendar
+              ref="calendar"
+              :attributes="calendarAttrs"
+              :columns=4
+              :rows=3
+          />
         </div>
       </div>
-            
+
     </div>
   </div>
 
@@ -355,14 +324,15 @@ import useUserService from "@/r_services/RService.js";
 import * as bootstrap from "bootstrap";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import 'v-calendar/dist/style.css';
-
-import {CountUp} from "@/assets/countUp";
+import DashboardCount from "@/components/DashboardCount";
 
 export default defineComponent({
   name: "getting-started",
+  components: {DashboardCount},
   data() {
     return {
       isEmployer: true,
+      isSelfEmployed: false,
       tableData1: [],
       tableData2: [],
       tripsData1: [],
@@ -370,7 +340,7 @@ export default defineComponent({
       invite_mail: "",
       modal: null,
       currentTripRequest: {},
-      calendarAttrs: [],        
+      calendarAttrs: [],
       colors: ['yellow', 'red', 'blue', 'green', "orange", "purple", "pink"],
     }
   },
@@ -379,6 +349,7 @@ export default defineComponent({
     var that = this;
     useUserService.getUserData().then((data) => {
       that.isEmployer = data["type"] == "company";
+      that.isSelfEmployed = data["type"] == "self_employed";
       this.company_missing = data["company_details"] == null;
     });
     await useUserService.getAllEmployees().then((data) => {
@@ -398,24 +369,19 @@ export default defineComponent({
             end: {color: col, fillMode: 'outline'}
           }
         };
-        this.calendarAttrs[i]["dates"] = {["start"]: new Date(data[i]["start_date"]), ["end"]: new Date(data[i]["end_date"])};
-      };
+        this.calendarAttrs[i]["dates"] = {
+          ["start"]: new Date(data[i]["start_date"]),
+          ["end"]: new Date(data[i]["end_date"])
+        };
+      }
+      ;
     });
-    console.log(this.tripsData1);
-    const requestsCount = this.$refs.request;
-    const employeesCount = this.$refs.employee;
-    let countup1 = new CountUp(requestsCount, this.tableData2.length);
-    let countup2 = new CountUp(employeesCount, this.tableData1.length);
-    if (!countup1.error || !countup2.error) {
-      countup1.start();
-      countup2.start();
-    }
   },
   methods: {
-    rnd (a, b) {
+    rnd(a, b) {
       return Math.floor((b - a + 1) * Math.random()) + a
     },
-    rndElement (arr) {
+    rndElement(arr) {
       return arr[this.rnd(0, arr.length - 1)]
     },
     send_invite() {

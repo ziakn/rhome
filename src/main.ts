@@ -1,4 +1,4 @@
-import { createApp } from "vue";
+import {createApp} from "vue";
 import App from "./App.vue";
 
 /*
@@ -11,9 +11,9 @@ import ElementPlus from "element-plus";
 import i18n from "@/locales/i18n";
 //imports for app initialization
 import ApiService from "@/core/services/ApiService";
-import { initApexCharts } from "@/core/plugins/apexcharts";
-import { initInlineSvg } from "@/core/plugins/inline-svg";
-import { initVeeValidate } from "@/core/plugins/vee-validate";
+import {initApexCharts} from "@/core/plugins/apexcharts";
+import {initInlineSvg} from "@/core/plugins/inline-svg";
+import {initVeeValidate} from "@/core/plugins/vee-validate";
 import VCalendar from 'v-calendar';
 
 
