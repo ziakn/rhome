@@ -221,7 +221,7 @@
             <template v-for="(item, index) in this.tripsData1" :key="index">
               <tr>
                 <td class="text-start">
-                  <router-link :to="'/trip/' + item.id" class="text-dark fw-bolder text-hover-primary fs-6">
+                  <router-link :to="'/trip/' + item.id" class="text-dark fw-bolder text-hover-primary fs-6" v-bind:style="{color: calendarAttrs[index].highlight.base.color + '!important'}">
                     {{ item.destination_country }}, {{ item.destination_region }}
                   </router-link>
                 </td>
