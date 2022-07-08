@@ -2,10 +2,10 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10">
-        <RequestsTable :data="pendingData" :gettripdata="getTripData" :loading="loading" :titlei18n="'txt42'"/>
-        <RequestsTable :data="consultationData" :gettripdata="getTripData" :loading="loading" :titlei18n="'txt44'"/>
-        <RequestsTable :data="approvedData" :gettripdata="getTripData" :loading="loading" :titlei18n="'txt46'"/>
-        <RequestsTable :data="rejectedData" :gettripdata="getTripData" :loading="loading" :titlei18n="'rejectedtrips'"/>
+        <RequestsTable :data="pendingData" :loading="loading" :titlei18n="'txt42'"/>
+        <RequestsTable :data="consultationData" :loading="loading" :titlei18n="'txt44'"/>
+        <RequestsTable :data="approvedData" :loading="loading" :titlei18n="'txt46'"/>
+        <RequestsTable :data="rejectedData" :loading="loading" :titlei18n="'rejectedtrips'"/>
       </div>
 
       <div class="d-flex flex-column flex-row-fluid" style="align-items: flex-end">
