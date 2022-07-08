@@ -1,17 +1,18 @@
 <template>
 
-  <div v-if="this.isEmployer" class="row g-5 g-xl-8 mb-8">
+  <div v-if="this.isEmployer || this.isSelfEmployed " class="row g-5 g-xl-8 mb-8">
     <DashboardCount
         :count="this.tableData2.length"
         bg-color="bg-success"
         svg-path="/media/icons2/stockholm/Map/Compass.svg"
-        titlei18n="Requests"
+        :titlei18n="!this.isSelfEmployed ?  'Requests' : 'Assessments'"
         to-route="/list_requests"
     />
 
     <DashboardCount
         :count="this.tableData1.length"
         bg-color="bg-primary"
+        v-if="!this.isSelfEmployed"
         svg-path="/media/icons2/stockholm/General/User.svg"
         titlei18n="Employees"
         to-route="/list_employees"
@@ -62,65 +63,65 @@
   </div>
 
 
-  <div v-if="!this.isEmployer" class="card">
+  <div v-if="!this.isEmployer " class="card">
 
     <!--end: List Widget 5-->
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
-        <h2 class="fs-2x fw-bolder mb-10">{{$t("WelcomeRhome")}}</h2>
+        <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
 
-        <div class="card text-left">
-        <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
-          <p class="pb-3" style="margin-left: 70px;">{{$t("employeetutorial0")}}</p>
+        <div class="card text-left" v-if="!this.isSelfEmployed">
+          <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
+            <p class="pb-3" style="margin-left: 70px;">{{ $t("employeetutorial0") }}</p>
 
-          <div class="timeline-label" style="margin: 0 auto;">
-            <div class="timeline-item">
-              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-              <div class="timeline-badge">
-                <i class="fa fa-genderless text-primary fs-1"></i>
+            <div class="timeline-label" style="margin: 0 auto;">
+              <div class="timeline-item">
+                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                <div class="timeline-badge">
+                  <i class="fa fa-genderless text-primary fs-1"></i>
+                </div>
+                <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
+                  {{ $t("employeetutorial1") }}
+                </div>
               </div>
-              <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
-                {{$t("employeetutorial1")}}
-              </div>
-            </div>
 
-            <div class="timeline-item">
-              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-              <div class="timeline-badge">
-                <i class="fa fa-genderless text-primary fs-1"></i>
-              </div>
-              <div class="timeline-content d-flex">
+              <div class="timeline-item">
+                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                <div class="timeline-badge">
+                  <i class="fa fa-genderless text-primary fs-1"></i>
+                </div>
+                <div class="timeline-content d-flex">
                 <span class="fw-bolder text-gray-800 ps-3">
-                  {{$t("employeetutorial2")}}
+                  {{ $t("employeetutorial2") }}
                 </span>
+                </div>
               </div>
-            </div>
 
-            <div class="timeline-item">
-              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-              <div class="timeline-badge">
-                <i class="fa fa-genderless text-primary fs-1"></i>
+              <div class="timeline-item">
+                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                <div class="timeline-badge">
+                  <i class="fa fa-genderless text-primary fs-1"></i>
+                </div>
+                <div class="timeline-content fw-bolder text-gray-800 ps-3">
+                  {{ $t("employeetutorial3") }}
+                </div>
               </div>
-              <div class="timeline-content fw-bolder text-gray-800 ps-3">
-                {{$t("employeetutorial3")}}
-              </div>
-            </div>
 
-            <div class="timeline-item">
-              <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-              <div class="timeline-badge">
-                <i class="fa fa-genderless text-primary fs-1"></i>
-              </div>
-              <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
-                {{$t("employeetutorial4")}}
+              <div class="timeline-item">
+                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                <div class="timeline-badge">
+                  <i class="fa fa-genderless text-primary fs-1"></i>
+                </div>
+                <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
+                  {{ $t("employeetutorial4") }}
+                </div>
               </div>
             </div>
           </div>
         </div>
-        </div>
 
         <div
-            v-if="company_missing"
+            v-if="company_missing && !this.isSelfEmployed"
             class="alert alert-dismissible bg-light-danger border border-danger border-dashed d-flex flex-column flex-sm-row w-100 p-5 mt-10"
         >
           <span class="svg-icon svg-icon-2hx svg-icon-danger me-4 mb-5 mb-sm-0">
@@ -128,12 +129,12 @@
           </span>
           <div class="d-flex flex-column pe-0 pe-sm-10">
             <span>
-              {{$t("txt39")}}
+              {{ $t("txt39") }}
               <button
                   class="btn btn-outline btn-outline-dashed btn-outline-primary btn-active-light-primary btn-sm mx-5 mb-1"
                   data-bs-target="#kt_modal_1" data-bs-toggle="modal"
               >
-                {{$t("txt40")}}
+                {{ $t("txt40") }}
               </button>
             </span>
           </div>
@@ -145,7 +146,7 @@
         </div>
 
 
-        <router-link v-if="!company_missing" to="/create_trip">
+        <router-link v-if="!company_missing || this.isSelfEmployed" to="/create_trip">
           <button v-if="!this.isEmployer" class="btn btn-success er fs-6 px-8 py-4 shadow mt-0 mb-10" type="button">
             {{ $t("CreateTrip") }}
           </button>
@@ -180,7 +181,8 @@
             <template v-for="(item, index) in this.tripsData1" :key="index">
               <tr>
                 <td class="text-start">
-                  <router-link :to="'/trip/' + item.id" class="text-dark fw-bolder text-hover-primary fs-6" v-bind:style="{color: calendarAttrs[index].highlight.base.color + '!important'}">
+                  <router-link :to="'/trip/' + item.id" class="text-dark fw-bolder text-hover-primary fs-6"
+                               v-bind:style="{color: calendarAttrs[index].highlight.base.color + '!important'}">
                     {{ item.destination_country }}, {{ item.destination_region }}
                   </router-link>
                 </td>
