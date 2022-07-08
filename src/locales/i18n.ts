@@ -139,6 +139,7 @@ const messages = {
     Days: "Days",
     Risk: "Risk",
     txt08: "The employee is traveling from",
+    towards: "to",
     to: "to",
     Amountofdays: "Amount of days",
     TimeDifferenceToHQ: "Time difference to HQ",
@@ -173,6 +174,7 @@ const messages = {
     IMPORTANTNOTICE: "IMPORTANT NOTICE",
     txt17: "Rhome does not provide legal or tax advice. We assess risks according to information received directly from employees. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.",
     alreadymade: "This action was already made. Waiting for a reply.",
+    uploadedfiles: "Uploaded Files",
 
 
     //src/R_ApproveRequest
@@ -519,7 +521,7 @@ const messages = {
  
     //components/dropdown/Dropdown1
     FilterOptions: "de-Filter Options",
-    Status: "de-Status",
+    Status: "Status",
     Approved: "de-Approved",
     Pending: "de-Pending",
     InProcess: "de-In Process",
@@ -575,12 +577,13 @@ const messages = {
  
  
     //src/R_ApproveRequest
-    TripInformation: "Trip Details",
+    TripInformation: "Details zur Reise",
     Name: "Name",
     Destination: "Reiseziel",
     Days: "Tage",
     Risk: "Risiko",
     txt08: "Der Mitarbeiter reist von",
+    towards: "nach",
     to: "bis",
     Amountofdays: "Anzahl an Tagen",
     TimeDifferenceToHQ: "Zeitunterschied zum HQ",
@@ -615,6 +618,7 @@ const messages = {
     IMPORTANTNOTICE: "WICHTIGE NOTIZ",
     txt17: "Rhome bietet keine Rechts- oder Steuerberatung an. Wir bewerten Risiken anhand von Informationen, die wir direkt von Mitarbeitern erhalten. Die hier genannten Empfehlungen beruhen auf einer Einschätzung unserer Rechtspartner und bedürfen je nach persönlicher Situation ggf. weiterer Prüfung.",
     alreadymade: "Diese Aktion wurde schon getätigt. Warte auf Antwort.",
+    uploadedfiles: "Hochgeladene Dateien",
 
  
     //src/R_ApproveRequest
@@ -832,7 +836,7 @@ const messages = {
 
     //qa
     //gen
-    qwer: "Was ist rhome?",
+    q1: "Was ist rhome?",
     a1: "Rhome ist eine Plattform zur einfachen Verwaltung von Mitarbeitern, die remote für das Unternehmen arbeiten, und den damit verbundenen Risiken in Bezug auf Sozialversicherung, Körperschaftssteuer und Betriebsstätte.",
     q2: "Welche Arten von Konten können erstellt werden?",
     a2: "Es gibt drei Arten von Konten: eines für Unternehmen, eines für seine Mitarbeiter und eines für Selbständige.",

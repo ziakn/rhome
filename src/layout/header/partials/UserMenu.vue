@@ -329,39 +329,23 @@ export default defineComponent({
     const i18n = useI18n();
     const store = useStore();
 
-// Why it was here?
-    // i18n.locale.value = localStorage.getItem("lang")
-    //   ? (localStorage.getItem("lang") as string)
-    //   : "en";
+    i18n.locale.value = localStorage.getItem("lang")
+      ? (localStorage.getItem("lang") as string)
+      : "en";
 
     const countries = {
       en: {
         flag: "/media/flags/united-kingdom.svg",
         name: "English",
       },
-      // es: {
-      //   flag: "media/flags/spain.svg",
-      //   name: "Spanish",
-      // },
       de: {
         flag: "/media/flags/germany.svg",
         name: "German",
       },
-      // ja: {
-      //   flag: "media/flags/japan.svg",
-      //   name: "Japanese",
-      // },
-      // fr: {
-      //   flag: "media/flags/france.svg",
-      //   name: "French",
-      // },
     };
 
     const signOut = () => {
       useUserService.logoutUser().then(() => router.push({ name: "sign-in" }));
-      // store
-      //   .dispatch(Actions.LOGOUT)
-      //   .then(() => router.push({ name: "sign-in" }));
     };
 
     const setLang = (lang) => {

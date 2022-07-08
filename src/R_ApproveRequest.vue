@@ -103,7 +103,7 @@
                             <span class="d-inline-block">{{ residency }}</span>
                             <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
                         </span>
-                        {{$t("to")}}
+                        {{$t("towards")}}
                         <span class="d-inline-block position-relative">
                             <span class="d-inline-block">{{ this.destination_country }}</span>
                             <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
@@ -155,7 +155,7 @@
                 <div class="separator my-10"></div>
 
                 <div class="d-flex flex-row px-8 mb-10" style="justify-content: space-around;">
-                    <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" /> <!--:from-date="new Date(this.start_date)" />-->
+                  <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" :locale="lang()" /> <!--:from-date="new Date(this.start_date)" />-->
                 </div>
               </div>
             </div>
@@ -171,7 +171,7 @@
                 aria-expanded="true"
                 aria-controls="body_uploaded_files"
               >
-                Uploaded Files
+              {{ $t("uploadedfiles") }}
               </button>
             </h2>
             <div
@@ -501,10 +501,10 @@
                                 <span class="svg-icon svg-icon-2x"></span>
                               </div>
                             </div>
-                            <div class="modal-body"><h4 class="text-center">{{$t("txt12")}}</h4><b>{{$t("Issue")}}</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>{{$t("Action")}}</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
+                            <div class="modal-body"><h4 class="text-center">{{$t("txt12")}}</h4><b>{{$t("Issue")}}</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>{{$t("Action")}}</b>: {{ (curr_todo[1]||[0, 0])[1] }}.<br><br> {{ (curr_todo[0]||{})['extra'] }} </div>
                             <div class="modal-footer">
                               <button type="button" class="btn btn-light" data-bs-dismiss="modal">{{$t("Close")}}</button>
-                              <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                              <button type="button" class="btn btn-success" data-bs-dismiss="modal"
                                       @click="setCStatus(curr_todo[0], curr_todo[1])">{{$t("Yes")}}
                               </button>
                             </div>
@@ -791,6 +791,9 @@ export default defineComponent({
     this.load();
   },
   methods: {
+    lang() {
+      return localStorage.getItem("lang");
+    },
     onLoad() {
       this.files+= 1      
     },
