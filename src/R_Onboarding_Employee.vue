@@ -510,8 +510,6 @@
 <script lang="js">
 import {defaultStepperOptions, StepperComponent} from "@/assets/ts/components/_StepperComponent";
 import {defineComponent, onMounted, ref, computed} from "vue";
-// import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -534,19 +532,23 @@ export default defineComponent({
   props: ['company'],
   data() {
     const step = ref(0);
-    const schemas = [yup.object({
-      email: yup.string().required().email().label("Email"),
-      password: yup.string().required().min(8).label("Password"),
-    }),
+
+    const schemas = [
+      yup.object({
+        email: yup.string().required().email().label("Email"),
+        password: yup.string().required().min(8).label("Password"),
+      }),
       yup.object({
         name: yup.string().required().label("Name"),
         residency: yup.string().required().label("Country of residency"),
         company: yup.string().required().label("Company"),
-        // nationality:yup.string().required().label("Nationality"),
+        nationality: yup.string().required().label("Nationality"),
         // role: yup.string().required().label("Role in the company"),
         // role1: yup.string().required().label("Role in the company")
 
-      })]
+      })
+    ];
+
     const currentSchema = computed(() => {
       return schemas[step.value];
     });
@@ -754,6 +756,7 @@ export default defineComponent({
     },
     goNext(meta) {
       if (meta.touched && meta.valid) {
+        this.step += 1;
         this.stepper.goNext();
       }
     },
@@ -762,15 +765,6 @@ export default defineComponent({
         return l.toUpperCase()
       });
     }
-  },
-  setup() {
-    onMounted(() => {
-      // setCurrentPageBreadcrumbs("Getting Started", []);
-    });
-
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>

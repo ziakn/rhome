@@ -20,6 +20,10 @@ class UserService {
     return isAuthenticated_;
   }
 
+  getError() {
+    return error;
+  }
+
   async getUserData() {
     if (firstRun || userData == null) {
       firstRun = false;
