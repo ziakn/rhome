@@ -487,7 +487,6 @@
 <script lang="js">
 import {defaultStepperOptions, StepperComponent} from "@/assets/ts/components/_StepperComponent";
 import {defineComponent, computed, ref} from "vue";
-import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -609,26 +608,17 @@ export default defineComponent({
       }
     });
 
-    // this.userService.getCountries().then((resp) => {
-    //   this.countries = resp;
-    // });
-
     $('#countryselect').select2();
     $('#countryselect2').select2();
 
     PasswordMeterComponent.bootstrap();
     var element = document.querySelector("#kt_stepper_example_basic");
-    // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
     this.stepper = new StepperComponent(element, defaultStepperOptions);
     var that = this;
     this.stepper.on("kt.stepper.next", function (stepper_) {
-      // that.stepper.goNext();
       if (that.stepper.currentStepIndex == 4) {
-        // Save on remote
-        // var el = document.querySelector("#kt_stepper_example_basic_form");
         console.log(document.forms[0]);
-        const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
-        // that.tableData1 = [];
+        const formData = new FormData(document.forms[0]);
 
         prepareEmployerData(
             that.tableData1,
@@ -640,63 +630,6 @@ export default defineComponent({
             that.other_rules,
             $
         );
-
-        // that.tableData1.length = 0;
-        // that.data.length = 0;
-        // var foundSelect2 = false;
-        // for (var pair of formData.entries()) {
-        //   console.log(pair[0] + ': ' + pair[1]);
-
-        //   if (pair[0] == "disallowed_countries") {
-        //     // that.data[pair[0]] = that.selectValCountries;
-        //     that.data[pair[0]] = $("#countryselect").select2("val");
-        //   } else if (pair[0] == "allowed_timezones") {
-        //     console.log(that.selectValTimezones);
-        //     that.data[pair[0]] = that.selectValTimezones;
-        //   } else if (pair[0] == "comment") {
-        //     that.data["comment"] = that.comment;
-        //   } else if (pair[0] == "other_rules") {
-        //     that.data["other_rules"] = that.other_rules;
-        //   } else {
-        //     that.data[pair[0]] = pair[1];
-        //   }
-
-        //   console.log(that.data[pair[0]]);
-        //   // if (pair[0] == "disallowed_countries" && !foundSelect2) {
-        //   //   that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-        //   // }
-        //   // if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
-        //   //   that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-        //   // }
-
-        //   if (pair[0] == "disallowed_countries") {
-        //     foundSelect2 = true;
-        //   }
-        // }
-
-        // that.tableData1.push({"key": "Name", "value": that.data["name"]});
-        // that.tableData1.push({"key": "E-Mail", "value": that.data["email"]});
-        // that.tableData1.push({"key": "Country", "value": that.data["country"]});
-        // that.tableData1.push({"key": "Address", "value": that.data["address"]});
-        // that.tableData1.push({"key": "City", "value": that.data["city"]});
-        // that.tableData1.push({"key": "Industry", "value": that.data["industry"]});
-        // that.tableData1.push({"key": "Employees", "value": that.data["employees"]});
-        // that.tableData1.push({"key": "Number of allowed days", "value": that.data["allowed_days"]});
-        // if (!("disallowed_countries" in that.data)) {
-        //   that.data["disallowed_countries"] = [];
-        //   that.tableData1.push({"key": "No-Go countries", "value": []});
-        // } else {
-        //   that.tableData1.push({"key": "No-Go countries", "value": that.data["disallowed_countries"]});
-        // }
-        // that.tableData1.push({"key": "Allowed timezones", "value": that.data["allowed_timezones"]});
-        // that.tableData1.push({
-        //   "key": "Max. Return-to-office time in hours",
-        //   "value": that.data["allowed_coming_home_span"]
-        // });
-        // that.tableData1.push({"key": "Other rules", "value": that.data["other_rules"]});
-
-        // console.log(that.data);
-        // console.log(that.tableData1);
       }
     });
     this.stepper.on("kt.stepper.previous", function (stepper_) {
@@ -744,11 +677,6 @@ export default defineComponent({
         return l.toUpperCase()
       });
     }
-  },
-  setup() {
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>
