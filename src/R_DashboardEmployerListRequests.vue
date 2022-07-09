@@ -88,7 +88,7 @@ export default defineComponent({
           newArray.push(request);
         }
       })
-      return newArray;
+      return newArray.reverse();
     },
     pendingData() {
       let newArray = [];
@@ -97,7 +97,7 @@ export default defineComponent({
           newArray.push(request);
         }
       })
-      return newArray;
+      return newArray.reverse();
     },
     approvedData() {
       let newArray = [];
@@ -106,7 +106,7 @@ export default defineComponent({
           newArray.push(request);
         }
       })
-      return newArray;
+      return newArray.reverse();
     },
     rejectedData() {
       let newArray = [];
@@ -115,7 +115,7 @@ export default defineComponent({
           newArray.push(request);
         }
       })
-      return newArray;
+      return newArray.reverse();
     },
   },
   setup() {
