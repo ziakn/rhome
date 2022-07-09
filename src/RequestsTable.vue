@@ -85,8 +85,38 @@
                      class="form-check form-check-custom form-check-solid form-check-danger"
                      style="display:inline-flex">
                   <input class="form-check-input" type="radio" value="" id="flexRadioChecked" checked="checked"
-                         @click="getTripData(item.id)" data-bs-toggle="modal" data-bs-target="#kt_modal_1"
+                          data-bs-toggle="modal" data-bs-target="#kt_modal_1"
                          readonly/>
+                  <div id="kt_modal_1" class="modal fade" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h3 class="fow-bold">{{$t("Risk")}}</h3>
+                          <!--begin::Close-->
+                          <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
+                            <span class="svg-icon svg-icon-2x"></span>
+                          </div>
+                          <!--end::Close-->
+                        </div>
+
+                        <div class="modal-body">
+                          <p class="fs-5">
+                            {{$t("txt49")}}
+                            <router-link :to="'/approve_request/' + item.id" >
+               <span  data-bs-dismiss="modal">
+                  {{$t("here")}}
+               </span>
+                            </router-link>
+                          </p>
+                        </div>
+
+                        <div class="modal-footer">
+                          <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{$t("Close")}}</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
               </td>
 
@@ -123,35 +153,6 @@
       </table>
       <!--end::Table-->
     </div>
-    <div id="kt_modal_1" class="modal fade" tabindex="-1">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h3 class="fow-bold">{{$t("Risk")}}</h3>
-            <!--begin::Close-->
-            <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
-              <span class="svg-icon svg-icon-2x"></span>
-            </div>
-            <!--end::Close-->
-          </div>
-
-          <div class="modal-body">
-            <p class="fs-5">
-              {{$t("txt49")}}
-              <router-link :to="'/approve_request/' + currentTripRequestId" >
-               <span  data-bs-dismiss="modal">
-                  {{$t("here")}}
-               </span>
-              </router-link>
-            </p>
-          </div>
-
-          <div class="modal-footer">
-            <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{$t("Close")}}</button>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!--end::Table container-->
   </div>
@@ -164,18 +165,12 @@ import { defineComponent } from "vue";
 
 export default defineComponent({
   name: "RequestsTable",
-  props: [ "titlei18n", "data", "loading", "gettripdata" ],
+  props: [ "titlei18n", "data", "loading"],
   components: {},
   data(){
     return {
       currentTripRequestId: {}
     };
   },
-  methods: {
-    getTripData(id) {
-      this.currentTripRequestId = id
-    }
-
-  }
 });
 </script>
