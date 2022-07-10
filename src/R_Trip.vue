@@ -1,5 +1,5 @@
 <template>
-  <div class="card">
+  <div class="card" v-if="!error">
     <router-link
       :to="'/edit_trip/' + this.id_"
       class="btn btn-icon btn-primary shadow mx-5 my-5"
@@ -66,12 +66,18 @@
       </div>
     </div>
   </div>
+  <div class="card" v-else>
+    <div class="card-body p-0">
+      <div class="card-px py-20 my-10">
+        You are logged in with an invalid account type. Please sign out and log in again.
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
 import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -80,14 +86,15 @@ import * as d3 from "d3";
 import R_Checklist from "@/R_Checklist.vue";
 import Map from "@/Map.vue";
 import R_UploadedFiles from "@/R_UploadedFiles.vue";
-
 // import $ from 'jquery';
+
 
 export default defineComponent({
   name: "create_trip",
   components: { R_Checklist, Map, R_UploadedFiles },
   data() {
     return {
+      error: false,
       tableData1: [],
       router: {},
       diffDays: 0,
@@ -120,6 +127,12 @@ export default defineComponent({
 
     useUserService.getTrip(this.id_).then((data) => {
       console.log(data);
+      if (Object.keys(data).length === 0) {
+        this.error = true;
+        this.status_ = "You are logged in with an invalid account type. Please sign out and log in again.";
+        return;
+      }
+
       this.company_country = data["company_country"];
       this.destination_country = data["destination_country"];
       this.destination_region = data["destination_region"];
@@ -246,10 +259,6 @@ export default defineComponent({
     onMounted(() => {
       setCurrentPageBreadcrumbs("Trip request", []);
     });
-
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>

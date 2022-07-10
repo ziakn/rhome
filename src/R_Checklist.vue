@@ -14,34 +14,14 @@
               <p>{{$t("txt20")}}</p>
             </div>
 
-
-            <!--begin::Header-->
             <div class="card-header border-0">
               <h3 class="card-title fw-bolder text-dark">{{$t("txt21")}}</h3>
-
-              <div class="card-toolbar">
-                <!--begin::Menu-->
-                <!--<button
-                  type="button"
-                  class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary"
-                  data-kt-menu-trigger="click"
-                  data-kt-menu-placement="bottom-end"
-                  data-kt-menu-flip="top-end"
-                >
-                  <span class="svg-icon svg-icon-2">
-                    <inline-svg src="media/icons/duotune/general/gen024.svg" />
-                  </span>
-                </button>-->
-                <!--end::Menu-->
-              </div>
+              <div class="card-toolbar"></div>
             </div>
-            <!--end::Header-->
 
-            <!--begin::Body-->
             <div class="card-body pt-2">
               <template v-for="(item, index) in listBasic" :key="index">
                 <!--begin::Item-->
-                {{console.log(item)}}
                 <div :class="{ 'mb-7': listBasic.length - 1 !== index }" class="d-flex align-items-center">
                   <span class="bullet bullet-vertical h-40px" :class="item.checked ? `bg-${item.color}` : `bg-secondary`"></span>
 
@@ -74,40 +54,20 @@
                     </a>
                   </div>
                 </div>
-
                 <!--end:Item-->
               </template>
             </div>
-            <!--end::Body-->
           </div>
           <!--end:List Widget 3-->
 
 
           <!--begin::List Widget 3-->
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
-            <!--begin::Header-->
             <div class="card-header border-0">
               <h3 class="card-title fw-bolder text-dark">{{$t("txt22")}}</h3>
-
-              <div class="card-toolbar">
-                <!--begin::Menu-->
-                <!--<button
-                  type="button"
-                  class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary"
-                  data-kt-menu-trigger="click"
-                  data-kt-menu-placement="bottom-end"
-                  data-kt-menu-flip="top-end"
-                >
-                  <span class="svg-icon svg-icon-2">
-                    <inline-svg src="media/icons/duotune/general/gen024.svg" />
-                  </span>
-                </button>-->
-                <!--end::Menu-->
-              </div>
+              <div class="card-toolbar"></div>
             </div>
-            <!--end::Header-->
 
-            <!--begin::Body-->
             <div class="card-body pt-2">
               <template v-for="(item, index) in listWork" :key="index">
                 <!--begin::Item-->
@@ -143,40 +103,20 @@
                     </a>
                   </div>
                 </div>
-
                 <!--end:Item-->
               </template>
             </div>
-            <!--end::Body-->
           </div>
           <!--end:List Widget 3-->
 
 
           <!--begin::List Widget 3-->
           <div class="card text-left" :class="widgetClasses" style="max-width: 700px; margin: 0px auto;">
-            <!--begin::Header-->
             <div class="card-header border-0">
               <h3 class="card-title fw-bolder text-dark">{{$t("txt23")}}</h3>
-
-              <div class="card-toolbar">
-                <!--begin::Menu-->
-                <!--<button
-                  type="button"
-                  class="btn btn-sm btn-icon btn-color-primary btn-active-light-primary"
-                  data-kt-menu-trigger="click"
-                  data-kt-menu-placement="bottom-end"
-                  data-kt-menu-flip="top-end"
-                >
-                  <span class="svg-icon svg-icon-2">
-                    <inline-svg src="media/icons/duotune/general/gen024.svg" />
-                  </span>
-                </button>-->
-                <!--end::Menu-->
-              </div>
+              <div class="card-toolbar"></div>
             </div>
-            <!--end::Header-->
 
-            <!--begin::Body-->
             <div class="card-body pt-2">
               <template v-for="(item, index) in listCommunity" :key="index">
                 <!--begin::Item-->
@@ -212,14 +152,11 @@
                     </a>
                   </div>
                 </div>
-
                 <!--end:Item-->
               </template>
             </div>
-            <!--end::Body-->
           </div>
           <!--end:List Widget 3-->
-
 
       <!--</div>
     </div>
@@ -275,7 +212,6 @@ export default defineComponent({
   mounted() {
     var that = this;
     useUserService.getChecklist(this.tripid).then((data) => {
-      console.log(data);
       that.listBasic = data["basic"];
       that.listWork = data["stay_and_work"];
       that.listCommunity = data["community"];
@@ -283,18 +219,13 @@ export default defineComponent({
   },
   methods: {
     update(item) {
-      console.log(item);
       item.checked = !item.checked;
       var arr = [];
       document.querySelectorAll(".checkbox").forEach((el) => {
         arr.push(el.checked);
       });
 
-      console.log(arr);
-
       useUserService.updateChecklist(arr, this.tripid).then((data) => {
-        console.log(data);
-
         toastr.options = {
           "closeButton": false,
           "debug": false,

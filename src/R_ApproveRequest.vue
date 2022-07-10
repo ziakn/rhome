@@ -103,7 +103,7 @@
                             <span class="d-inline-block">{{ residency }}</span>
                             <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
                         </span>
-                        {{$t("to")}}
+                        {{$t("towards")}}
                         <span class="d-inline-block position-relative">
                             <span class="d-inline-block">{{ this.destination_country }}</span>
                             <span class="d-inline-block position-absolute h-3px bottom-0 end-0 start-0 bg-primary translate rounded"></span>
@@ -155,7 +155,7 @@
                 <div class="separator my-10"></div>
 
                 <div class="d-flex flex-row px-8 mb-10" style="justify-content: space-around;">
-                    <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" /> <!--:from-date="new Date(this.start_date)" />-->
+                  <v-calendar ref="calendar" :rows=1 :columns=4 :attributes="calendarAttrs" :locale="lang()" :from-date="new Date(this.start_date || new Date())" />
                 </div>
               </div>
             </div>
@@ -171,7 +171,7 @@
                 aria-expanded="true"
                 aria-controls="body_uploaded_files"
               >
-                Uploaded Files
+              {{ $t("uploadedfiles") }}
               </button>
             </h2>
             <div
@@ -211,6 +211,18 @@
                 <div class="d-flex flex-row px-8">
                   <div class="d-flex flex-column w-450px">
                       <p style="position:relative" class="mt-6" >
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel
+                              :verdict="overallAmple(this.table_internal_policy)" :small="1"
+                            />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -222,7 +234,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>{{$t("InternalPolicy")}}</b>
+                          <b style="margin-left: 20px;">{{$t("InternalPolicy")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -238,7 +250,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -251,6 +263,18 @@
                       <!--end::Table container-->
 
                       <p style="position:relative" class="mt-6">
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel
+                              :verdict="overallAmple(this.table_corporate_tax_pe)" :small="1"
+                            />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -262,7 +286,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>{{$t("txt11")}}</b>
+                          <b style="margin-left: 20px;">{{$t("txt11")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -278,7 +302,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -291,6 +315,18 @@
                       <!--end::Table container-->
 
                       <p style="position:relative" class="mt-6">
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel
+                              :verdict="overallAmple(this.table_social_security)" :small="1"
+                            />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 tabindex="0"
@@ -302,7 +338,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>{{$t("SocialSecurity")}}</b>
+                          <b style="margin-left: 20px;">{{$t("SocialSecurity")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -318,7 +354,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -331,6 +367,18 @@
                       <!--end::Table container-->
 
                       <p style="position:relative" class="mt-6">
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel
+                              :verdict="overallAmple(this.table_data_security)" :small="1"
+                            />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -342,7 +390,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>{{$t("DataSecurity")}}</b>
+                          <b style="margin-left: 20px;">{{$t("DataSecurity")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -358,7 +406,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -371,6 +419,18 @@
                       <!--end::Table container-->
 
                       <p style="position:relative" class="mt-6">
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel
+                              :verdict="overallAmple(this.table_immigration_law)" :small="1"
+                            />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -382,7 +442,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>{{$t("ImmigrationLaw")}}</b>
+                          <b style="margin-left: 20px;">{{$t("ImmigrationLaw")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -398,7 +458,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -411,6 +471,18 @@
                       <!--end::Table container-->
 
                       <p style="position:relative" class="mt-6">
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel
+                              :verdict="overallAmple(this.table_employment_law)" :small="1"
+                            />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -422,7 +494,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>{{$t("EmploymentLaw")}}</b>
+                          <b style="margin-left: 20px;">{{$t("EmploymentLaw")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -438,7 +510,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -451,6 +523,16 @@
                       <!--end::Table container-->
 
                       <p style="position:relative" class="mt-6">
+                          <span
+                            style="
+                              position: absolute;
+                              left: 0px;
+                              top: -0px;
+                              cursor: pointer;
+                            "
+                          >
+                            <Ampel :verdict="overallAmple(this.table_iso27001)" :small="1" />
+                          </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
                                 data-bs-toggle="popover" data-bs-custom-class="popover-dark" data-bs-placement="right"
@@ -462,7 +544,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b>ISO 27-001</b>
+                          <b style="margin-left: 20px;">ISO 27-001</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -478,7 +560,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -501,10 +583,10 @@
                                 <span class="svg-icon svg-icon-2x"></span>
                               </div>
                             </div>
-                            <div class="modal-body"><h4 class="text-center">{{$t("txt12")}}</h4><b>{{$t("Issue")}}</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>{{$t("Action")}}</b>: {{ (curr_todo[1]||[0, 0])[1] }}.</div>
+                            <div class="modal-body"><h4 class="text-center">{{$t("txt12")}}</h4><b>{{$t("Issue")}}</b>: {{ (curr_todo[0]||{})['reason'] }}<br><b>{{$t("Action")}}</b>: {{ (curr_todo[1]||[0, 0])[1] }}.<br><br> {{ (curr_todo[0]||{})['extra'] }} </div>
                             <div class="modal-footer">
                               <button type="button" class="btn btn-light" data-bs-dismiss="modal">{{$t("Close")}}</button>
-                              <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                              <button type="button" class="btn btn-success" data-bs-dismiss="modal"
                                       @click="setCStatus(curr_todo[0], curr_todo[1])">{{$t("Yes")}}
                               </button>
                             </div>
@@ -572,7 +654,7 @@
                                   data-bs-toggle="modal" data-bs-target="#cstatuspopup">
                                 {{ action[1] }}
                               </button>
-                                <R_FileUpload :tripid="this.id_" v-if="index == this.todos.length -1" @hello="hello"/>
+                              <R_FileUpload v-if="action[0] == 'request_a1'" :tripid="this.id_" @hello="hello"/>
                             </div>
                           </div>
                           <div v-else class="mb-15"></div>
@@ -670,7 +752,6 @@
 <script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
 import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -685,9 +766,8 @@ import R_FileUpload from "@/R_FileUpload.vue"
 import R_UploadedFiles from "@/R_UploadedFiles.vue"
 
 
-
 export default defineComponent({
-  name: "create_trip",
+  name: "approve_request",
   data() {
     return {
       curr_todo: [null, null],
@@ -778,11 +858,6 @@ export default defineComponent({
   mounted() {
     setCurrentPageBreadcrumbs(this.id_, [{title:"TripRequests", path:'/list_requests'}]);
 
-    // var kt_container2 = document.getElementById("kt_docs_vistimeline_basic");
-    // if (kt_container2 != null) {
-    //   kt_container2.innerHTML = "";
-    // }
-
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
     var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
       return new bootstrap.Popover(tooltipTriggerEl, {trigger: "focus"})
@@ -791,8 +866,23 @@ export default defineComponent({
     this.load();
   },
   methods: {
+    overallAmple(arr) {
+      const setAmp = new Set(arr.map((item) => item.value));
+      if (setAmp.has("RED")) {
+        return "RED";
+      } else if (setAmp.has("ORANGE")) {
+        return "ORANGE";
+      } else if (setAmp.has("GREEN")) {
+        return "GREEN";
+      } else {
+        return "UNKNOWN";
+      }
+    },
+    lang() {
+      return localStorage.getItem("lang");
+    },
     onLoad() {
-      this.files+= 1      
+      this.files += 1;
     },
     hello(){
       this.onLoad()
@@ -832,7 +922,7 @@ export default defineComponent({
           { "key": this.risks['4.1']["reason"] || "Number of days requested in line with company policy.", "value": this.risks['4.1']["type"] },
           { "key": this.risks['4.2.1']["reason"] || "No No-Go country requested according to company policy", "value": this.risks['4.2.1']["type"] },
           { "key": this.risks['4.2.2']["reason"] || "Timezone in line with company policy.", "value": this.risks['4.2.2']["type"] },
-          { "key": "Return-to office time in line with company policy", "value": "UNKNOWN" },
+          { "key": this.risks['2.4']["reason"] || "Return-to office time in line with company policy", "value": this.risks['2.4']["type"] },
           { "key": "According to employee, the trip request was first checked with line manager", "value": "UNKNOWN" },
         ]);
 
@@ -1045,9 +1135,6 @@ export default defineComponent({
   },
   setup() {
     const { t } = useI18n();
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>

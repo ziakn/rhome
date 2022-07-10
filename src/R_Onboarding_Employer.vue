@@ -2,7 +2,7 @@
   <div class="card">
     <div class="card-body">
       <!--begin::Stepper-->
-      <div class="stepper stepper-pills" id="kt_stepper_example_basic">
+      <div id="kt_stepper_example_basic" class="stepper stepper-pills">
         <!--begin::Nav-->
         <div class="stepper-nav flex-left flex-wrap mb-10">
           <!--begin::Step 1-->
@@ -23,7 +23,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Account")}}</h3>
+              <h3 class="stepper-title">{{ $t("Account") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -44,7 +44,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Company")}}</h3>
+              <h3 class="stepper-title">{{ $t("Company") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -65,7 +65,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Policy")}}</h3>
+              <h3 class="stepper-title">{{ $t("Policy") }}</h3>
             </div>
             <!--end::Label-->
           </div>
@@ -86,7 +86,7 @@
 
             <!--begin::Label-->
             <div class="stepper-label">
-              <h3 class="stepper-title">{{$t("Review")}}</h3>
+              <h3 class="stepper-title">{{ $t("Review") }}</h3>
             </div>
             <!--end::Label-->
 
@@ -98,10 +98,10 @@
 
         <!--begin::Form-->
         <Form
-            :validation-schema="currentSchema"
-            v-slot="{ meta }"
-            class="form w-lg-500px mx-auto"
             id="kt_stepper_example_basic_form"
+            v-slot="{ meta }"
+            :validation-schema="currentSchema"
+            class="form w-lg-500px mx-auto"
         >
           <!-- <p v-if="hs">{{ handleSubmit }}</p> -->
           <!--begin::Group-->
@@ -111,15 +111,15 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10">
                 <!--begin::Label-->
-                <label class="form-label">{{$t("EMail")}} *</label>
+                <label class="form-label">{{ $t("EMail") }} *</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
                 <Field
-                    type="email"
                     class="form-control form-control-solid"
                     name="email"
                     placeholder="user@company.com"
+                    type="email"
                 />
 
                 <div class="fv-plugins-message-container">
@@ -134,16 +134,16 @@
               <!--begin::Input group-->
               <div class="fv-row mb-10" data-kt-password-meter="true">
                 <!--begin::Label-->
-                <label class="form-label">{{$t("Password")}} *</label>
+                <label class="form-label">{{ $t("Password") }} *</label>
                 <!--end::Label-->
 
                 <!--begin::Input-->
                 <Field
-                    type="password"
                     class="form-control form-control-solid"
                     name="password"
                     placeholder=""
-                    @keydown.enter="goNext"
+                    type="password"
+                    @keydown.enter="goNext(meta)"
                 />
 
                 <div class="fv-plugins-message-container">
@@ -179,12 +179,12 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("LegalCompanyName")}} *</label>
+                <label class="form-label">{{ $t("LegalCompanyName") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="name"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -194,26 +194,26 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt86")}} *</label>
+                <label class="form-label">{{ $t("txt86") }} *</label>
 
                 <select
-                    class="form-control form-select form-control-solid"
-                    name="country"
-                    data-control="select2"
-                    :data-placeholder="$t('Select2')"
                     id="countryselect2"
+                    :data-placeholder="$t('Select2')"
+                    class="form-control form-select form-control-solid"
+                    data-control="select2"
+                    name="country"
                 >
                   <option></option>
                 </select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("City")}} *</label>
+                <label class="form-label">{{ $t("City") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="city"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -223,12 +223,12 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("LegalCompanyAddress")}} *</label>
+                <label class="form-label">{{ $t("LegalCompanyAddress") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="address"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -238,12 +238,12 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("Industry")}} *</label>
+                <label class="form-label">{{ $t("Industry") }} *</label>
                 <Field
-                    type="text"
                     class="form-control form-control-solid"
                     name="industry"
                     placeholder=""
+                    type="text"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -253,12 +253,12 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("NumberOfEmployees")}} *</label>
+                <label class="form-label">{{ $t("NumberOfEmployees") }} *</label>
                 <Field
-                    type="number"
                     class="form-control form-control-solid"
                     name="employees"
                     placeholder=""
+                    type="number"
                     @keydown.enter="goNext"
                 />
                 <div class="fv-plugins-message-container">
@@ -269,15 +269,15 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt59")}}</label><br />
+                <label class="form-label">{{ $t("txt59") }}</label><br/>
 
                 <el-select
                     v-model="selectIsoCertified"
                     :placeholder="$t('Select1')"
                     name="iso_certified"
                 >
-                  <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                  <el-option label="No" value="no">{{$t("No")}}</el-option>
+                  <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                  <el-option label="No" value="no">{{ $t("No") }}</el-option>
                 </el-select>
               </div>
             </div>
@@ -287,16 +287,16 @@
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
               <div class="fv-row mb-10">
-                {{$t("txt87")}}
+                {{ $t("txt87") }}
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt88")}}</label>
+                <label class="form-label">{{ $t("txt88") }}</label>
                 <Field
-                    type="number"
                     class="form-control form-control-solid"
                     name="allowed_days"
                     placeholder=""
+                    type="number"
                 />
                 <div class="fv-plugins-message-container">
                   <div class="fv-help-block">
@@ -306,27 +306,27 @@
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt89")}}</label>
+                <label class="form-label">{{ $t("txt89") }}</label>
 
                 <select
-                    class="form-control form-select form-control-solid"
-                    name="disallowed_countries"
-                    data-control="select2"
-                    :data-placeholder="$t('Select3')"
                     id="countryselect"
+                    :data-placeholder="$t('Select3')"
+                    class="form-control form-select form-control-solid"
+                    data-control="select2"
                     multiple="multiple"
+                    name="disallowed_countries"
                 >
                   <option></option>
                 </select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("AllowedTimezones")}}</label>
+                <label class="form-label">{{ $t("AllowedTimezones") }}</label>
                 <el-select
                     v-model="selectValTimezones"
-                    placeholder="Select allowed timezones..."
-                    name="allowed_timezones"
                     multiple="multiple"
+                    name="allowed_timezones"
+                    placeholder="Select allowed timezones..."
                     style="width: 100%"
                 >
                   <el-option label="±1" value="±1">±1</el-option>
@@ -341,19 +341,19 @@
                   <el-option label="±10" value="±10">±10</el-option>
                   <el-option label="±11" value="±11">±11</el-option>
                   <el-option :label="$t('NoPreference')" :value="$t('NoPreference')"
-                  >{{$t("NoPreference")}}
+                  >{{ $t("NoPreference") }}
                   </el-option
                   >
                 </el-select>
               </div>
 
               <div class="fv-row mb-10">
-                <label class="form-label">{{$t("txt90")}}</label>
+                <label class="form-label">{{ $t("txt90") }}</label>
                 <Field
-                    type="number"
                     class="form-control form-control-solid"
                     name="allowed_coming_home_span"
                     placeholder=""
+                    type="number"
                     @keydown.enter="goNext"
                 />
                 <div class="fv-plugins-message-container">
@@ -365,14 +365,14 @@
 
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                >{{$t("txt91")}}</label
+                >{{ $t("txt91") }}</label
                 >
                 <el-input
                     v-model="other_rules"
-                    type="textarea"
-                    rows="5"
-                    name="other_rules"
                     :placeholder="$t('txt109')"
+                    name="other_rules"
+                    rows="5"
+                    type="textarea"
                 />
               </div>
             </div>
@@ -381,12 +381,12 @@
 
             <!--begin::Step 1-->
             <div class="flex-column" data-kt-stepper-element="content">
-              {{$t("txt92")}}
+              {{ $t("txt92") }}
               <Datatable
-                  :table-header="tableHeader"
-                  :table-data="tableData1"
-                  :rows-per-page="50"
                   :enable-items-per-page-dropdown="false"
+                  :rows-per-page="50"
+                  :table-data="tableData1"
+                  :table-header="tableHeader"
               >
                 <template v-slot:cell-key="{ row: kpi }">
                   {{ kpi.key }}
@@ -415,14 +415,14 @@
               <!--begin::Input group-->
               <div class="d-flex flex-column mb-8 mt-5">
                 <label class="fs-6 fw-bold mb-2"
-                >{{$t("txt93")}}</label
+                >{{ $t("txt93") }}</label
                 >
                 <el-input
                     v-model="comment"
-                    type="textarea"
-                    rows="5"
                     name="comment"
                     placeholder="E.g. My employees are not allowed to travel outside of the EU"
+                    rows="5"
+                    type="textarea"
                 />
               </div>
               <!--end::Input group-->
@@ -436,12 +436,12 @@
             <!--begin::Wrapper-->
             <div class="me-2">
               <button
-                  type="button"
                   class="btn btn-light btn-active-light-primary"
                   data-kt-stepper-action="previous"
+                  type="button"
                   @click="prev_step"
               >
-                {{$t("Back")}}
+                {{ $t("Back") }}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -449,14 +449,14 @@
             <!--begin::Wrapper-->
             <div>
               <button
-                  type="button"
                   class="btn btn-primary"
                   data-kt-stepper-action="submit"
+                  type="button"
                   @click="submit"
               >
-                <span class="indicator-label"> {{$t("Submit")}} </span>
+                <span class="indicator-label"> {{ $t("Submit") }} </span>
                 <span class="indicator-progress">
-                  {{$t("PleaseWait")}}...
+                  {{ $t("PleaseWait") }}...
                   <span
                       class="spinner-border spinner-border-sm align-middle ms-2"
                   ></span>
@@ -464,13 +464,13 @@
               </button>
 
               <button
-                  type="button"
+                  :disabled="!(meta.dirty && meta.valid)"
                   class="btn btn-primary"
                   data-kt-stepper-action="next"
-                  :disabled="!(meta.dirty && meta.valid)"
+                  type="button"
                   @click="next_step"
               >
-                {{$t("Continue")}}
+                {{ $t("Continue") }}
               </button>
             </div>
             <!--end::Wrapper-->
@@ -487,7 +487,6 @@
 <script lang="js">
 import {defaultStepperOptions, StepperComponent} from "@/assets/ts/components/_StepperComponent";
 import {defineComponent, computed, ref} from "vue";
-import {getIllustrationsPath} from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -497,7 +496,7 @@ import select2 from 'select2'
 import {ErrorMessage, Field, Form} from "vee-validate";
 import * as yup from 'yup';
 import {PasswordMeterComponent} from "@/assets/ts/components";
-// import prepareEmployerData from "@/util.js"
+import prepareEmployerData from "@/util.js"
 
 export default defineComponent({
   name: "onboarding_employer",
@@ -609,94 +608,28 @@ export default defineComponent({
       }
     });
 
-    // this.userService.getCountries().then((resp) => {
-    //   this.countries = resp;
-    // });
-
     $('#countryselect').select2();
     $('#countryselect2').select2();
 
     PasswordMeterComponent.bootstrap();
     var element = document.querySelector("#kt_stepper_example_basic");
-    // var stepper = new StepperComponent(element as HTMLElement, defaultStepperOptions);
     this.stepper = new StepperComponent(element, defaultStepperOptions);
     var that = this;
     this.stepper.on("kt.stepper.next", function (stepper_) {
-      // that.stepper.goNext();
       if (that.stepper.currentStepIndex == 4) {
-        // Save on remote
-        // var el = document.querySelector("#kt_stepper_example_basic_form");
         console.log(document.forms[0]);
-        const formData = new FormData(document.forms[0]);//getElementById('kt_stepper_example_basic_form'))
-        // that.tableData1 = [];
+        const formData = new FormData(document.forms[0]);
 
-        // prepareEmployerData(
-        //     that.tableData1,
-        //     that.data,
-        //     formData,
-        //     that.selectValTimezones,
-        //     that.selectValCountries,
-        //     that.comment,
-        //     that.other_rules,
-        //     $
-        // );
-
-        // that.tableData1.length = 0;
-        // that.data.length = 0;
-        // var foundSelect2 = false;
-        // for (var pair of formData.entries()) {
-        //   console.log(pair[0] + ': ' + pair[1]);
-
-        //   if (pair[0] == "disallowed_countries") {
-        //     // that.data[pair[0]] = that.selectValCountries;
-        //     that.data[pair[0]] = $("#countryselect").select2("val");
-        //   } else if (pair[0] == "allowed_timezones") {
-        //     console.log(that.selectValTimezones);
-        //     that.data[pair[0]] = that.selectValTimezones;
-        //   } else if (pair[0] == "comment") {
-        //     that.data["comment"] = that.comment;
-        //   } else if (pair[0] == "other_rules") {
-        //     that.data["other_rules"] = that.other_rules;
-        //   } else {
-        //     that.data[pair[0]] = pair[1];
-        //   }
-
-        //   console.log(that.data[pair[0]]);
-        //   // if (pair[0] == "disallowed_countries" && !foundSelect2) {
-        //   //   that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-        //   // }
-        //   // if (pair[0] != "password" && pair[0] != "comments" && pair[0] != "disallowed_countries") {
-        //   //   that.tableData1.push({"key": that.capitalize(pair[0].replaceAll("_", " ")), "value": that.data[pair[0]]});
-        //   // }
-
-        //   if (pair[0] == "disallowed_countries") {
-        //     foundSelect2 = true;
-        //   }
-        // }
-
-        // that.tableData1.push({"key": "Name", "value": that.data["name"]});
-        // that.tableData1.push({"key": "E-Mail", "value": that.data["email"]});
-        // that.tableData1.push({"key": "Country", "value": that.data["country"]});
-        // that.tableData1.push({"key": "Address", "value": that.data["address"]});
-        // that.tableData1.push({"key": "City", "value": that.data["city"]});
-        // that.tableData1.push({"key": "Industry", "value": that.data["industry"]});
-        // that.tableData1.push({"key": "Employees", "value": that.data["employees"]});
-        // that.tableData1.push({"key": "Number of allowed days", "value": that.data["allowed_days"]});
-        // if (!("disallowed_countries" in that.data)) {
-        //   that.data["disallowed_countries"] = [];
-        //   that.tableData1.push({"key": "No-Go countries", "value": []});
-        // } else {
-        //   that.tableData1.push({"key": "No-Go countries", "value": that.data["disallowed_countries"]});
-        // }
-        // that.tableData1.push({"key": "Allowed timezones", "value": that.data["allowed_timezones"]});
-        // that.tableData1.push({
-        //   "key": "Max. Return-to-office time in hours",
-        //   "value": that.data["allowed_coming_home_span"]
-        // });
-        // that.tableData1.push({"key": "Other rules", "value": that.data["other_rules"]});
-
-        // console.log(that.data);
-        // console.log(that.tableData1);
+        prepareEmployerData(
+            that.tableData1,
+            that.data,
+            formData,
+            that.selectValTimezones,
+            that.selectValCountries,
+            that.comment,
+            that.other_rules,
+            $
+        );
       }
     });
     this.stepper.on("kt.stepper.previous", function (stepper_) {
@@ -733,19 +666,17 @@ export default defineComponent({
         }
       });
     },
-    goNext() {
-      this.next_step();
+    goNext(meta) {
+      if (meta.touched && meta.valid) {
+        // this.step += 1;
+        this.next_step();
+      }
     },
     capitalize(str) {
       return str.replace(/\b\w/g, function (l) {
         return l.toUpperCase()
       });
     }
-  },
-  setup() {
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>

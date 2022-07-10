@@ -6,8 +6,8 @@
       <thead>
         <tr class="fw-bolder text-muted">
           <th class="min-w-80px">#</th>
-          <th class="min-w-200px">File Name</th>
-          <th class="min-w-120px">Actions</th>
+          <th class="min-w-200px">{{$t("FileName")}}</th>
+          <th class="min-w-120px">{{$t("Actions")}}</th>
         </tr>
       </thead>
       <tbody>
@@ -19,7 +19,7 @@
               <button
                 @click.prevent="
                   downloadItem({
-                    url: `http://127.0.0.1:5000//uploads/${item.name}`,
+                    url: `https://dashboard.rhome.world/api/uploads/${item.name}`,
                     label: item.name,
                   })
                 "
@@ -37,6 +37,7 @@
     </table>
   </div>
 </template>
+
 <script lang="ts">
 import { defineComponent } from "vue";
 import useUserService from "@/r_services/RService.js";
@@ -88,4 +89,3 @@ export default defineComponent({
   },
 });
 </script>
-<style></style>

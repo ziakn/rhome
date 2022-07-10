@@ -139,7 +139,6 @@
 <script lang="js">
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
 
 export default defineComponent({
   name: "faq",
@@ -217,10 +216,6 @@ export default defineComponent({
     onMounted(() => {
       setCurrentPageBreadcrumbs("FAQs", []);
     });
-
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>

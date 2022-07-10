@@ -139,6 +139,7 @@ const messages = {
     Days: "Days",
     Risk: "Risk",
     txt08: "The employee is traveling from",
+    towards: "to",
     to: "to",
     Amountofdays: "Amount of days",
     TimeDifferenceToHQ: "Time difference to HQ",
@@ -173,6 +174,7 @@ const messages = {
     IMPORTANTNOTICE: "IMPORTANT NOTICE",
     txt17: "Rhome does not provide legal or tax advice. We assess risks according to information received directly from employees. The recommendations stated here are based on an assessment by our legal partners and may require further investigation depending on the personal circumstances.",
     alreadymade: "This action was already made. Waiting for a reply.",
+    uploadedfiles: "Uploaded Files",
 
 
     //src/R_ApproveRequest
@@ -192,6 +194,7 @@ const messages = {
     txt27: "Destination region or city",
     txt28: "Will you have meetings with local clients in the destination country?",
     No: "No",
+    txt28_1: "Will the place of tasks performance stay in the country of the company?",
     txt29: "Is this a cross-border commute?",
     txt30: "No",
     txt31: "I don't know",
@@ -217,6 +220,7 @@ const messages = {
     StartDate: "Start date",
     EndDate: "End date",
     Actions: "Actions",
+    FileName: "Filename",
     txt41: "Are you sure want to delete this trip?",
     DeleteTrip: "Delete trip",
     
@@ -383,6 +387,7 @@ const messages = {
     AboutUs: "About Us",
     TripRequests: "Trip Requests",
     FAQs: "FAQs",
+    RequestsOverview: "Requests Overview",
 
     //faq
     General: "General",
@@ -433,6 +438,12 @@ const messages = {
     
 
     notriprequests: "There are no trip requests and thus no statistics to show.",
+
+    employeetutorial0: "Quick steps:",
+    employeetutorial1: "Create a new trip below",
+    employeetutorial2: "We automatically assess the request and let your employer know",
+    employeetutorial3: "The employer fixes any outstanding issues and accepts your request",
+    employeetutorial4: "We help you with checklists to actually plan the trip!",
 
 
   },
@@ -513,7 +524,7 @@ const messages = {
  
     //components/dropdown/Dropdown1
     FilterOptions: "de-Filter Options",
-    Status: "de-Status",
+    Status: "Status",
     Approved: "de-Approved",
     Pending: "de-Pending",
     InProcess: "de-In Process",
@@ -569,15 +580,16 @@ const messages = {
  
  
     //src/R_ApproveRequest
-    TripInformation: "Trip Details",
+    TripInformation: "Details zur Reise",
     Name: "Name",
     Destination: "Reiseziel",
     Days: "Tage",
     Risk: "Risiko",
     txt08: "Der Mitarbeiter reist von",
+    towards: "nach",
     to: "bis",
     Amountofdays: "Anzahl an Tagen",
-    TimeDifferenceToHQ: "Zeitunterschied zum HQ",
+    TimeDifferenceToHQ: "Zeitunterschied zu HQ",
     from: "von",
     hours: "Stunden",
     txt09: "Weiteres",
@@ -609,6 +621,7 @@ const messages = {
     IMPORTANTNOTICE: "WICHTIGE NOTIZ",
     txt17: "Rhome bietet keine Rechts- oder Steuerberatung an. Wir bewerten Risiken anhand von Informationen, die wir direkt von Mitarbeitern erhalten. Die hier genannten Empfehlungen beruhen auf einer Einschätzung unserer Rechtspartner und bedürfen je nach persönlicher Situation ggf. weiterer Prüfung.",
     alreadymade: "Diese Aktion wurde schon getätigt. Warte auf Antwort.",
+    uploadedfiles: "Hochgeladene Dateien",
 
  
     //src/R_ApproveRequest
@@ -653,6 +666,7 @@ const messages = {
     StartDate: "Anfangsdatum",
     EndDate: "Enddatum",
     Actions: "Aktionen",
+    FileName: "Dateiname",
     txt41: "Sind Sie sich sicher, dass Sie diese Reiseanfrage entfernen wollen?",
     DeleteTrip: "Reiseanfrage entfernen",
     
@@ -817,6 +831,7 @@ const messages = {
     AboutUs: "Über uns",
     TripRequests: "Reiseanfragen",
     FAQs: "FAQ",
+    RequestsOverview: "Reiseanfragen",
 
 
     //faq
@@ -826,7 +841,7 @@ const messages = {
 
     //qa
     //gen
-    qwer: "Was ist rhome?",
+    q1: "Was ist rhome?",
     a1: "Rhome ist eine Plattform zur einfachen Verwaltung von Mitarbeitern, die remote für das Unternehmen arbeiten, und den damit verbundenen Risiken in Bezug auf Sozialversicherung, Körperschaftssteuer und Betriebsstätte.",
     q2: "Welche Arten von Konten können erstellt werden?",
     a2: "Es gibt drei Arten von Konten: eines für Unternehmen, eines für seine Mitarbeiter und eines für Selbständige.",
@@ -868,6 +883,12 @@ const messages = {
 
 
     notriprequests: "Es existieren noch keine Reiseanfragen.",
+
+    employeetutorial0: "Schnelle Schritte:",
+    employeetutorial1: "Erstellen Sie eine neue Reiseanfrage mittels des Buttons unten",
+    employeetutorial2: "Wir prüfen den Antrag automatisch und informieren Ihren Arbeitgeber",
+    employeetutorial3: "Der Arbeitgeber behebt alle offenen Probleme und akzeptiert Ihre Anfrage",
+    employeetutorial4: "Wir helfen Ihnen mit Checklisten, die Reise tatsächlich zu planen!",
 
 
   },
