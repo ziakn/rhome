@@ -385,6 +385,7 @@ const messages = {
     AboutUs: "About Us",
     TripRequests: "Trip Requests",
     FAQs: "FAQs",
+    RequestsOverview: "Requests Overview",
 
     //faq
     General: "General",
@@ -827,6 +828,7 @@ const messages = {
     AboutUs: "Über uns",
     TripRequests: "Reiseanfragen",
     FAQs: "FAQ",
+    RequestsOverview: "Reiseanfragen",
 
 
     //faq

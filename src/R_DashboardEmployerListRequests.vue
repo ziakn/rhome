@@ -12,13 +12,11 @@
         <div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-primary"
                style="display:inline-flex;float:right;">
-            <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-primary"></div>
             <span class="px-2">{{ $t("txt47") }}</span>
           </div>
           <div class="mx-10 float-right form-check form-check-custom form-check-solid form-check-success"
                style="display:inline-flex;float:right;">
-            <!--            <input checked="checked" class="form-check-input" readonly type="radio"/>-->
             <div class="legend-map bg-success"></div>
             <span class="px-2">{{ $t("txt48") }}</span>
           </div>
@@ -32,27 +30,19 @@
 <script lang="js">
 import {defineComponent, onMounted} from "vue";
 import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
-import {getIllustrationsPath} from "@/core/helpers/assets";
-// import Dropdown2 from "@/components/dropdown/Dropdown2.vue";
 import useUserService from "@/r_services/RService.js";
 import Map from "@/Map.vue";
 import RequestsTable from "@/RequestsTable.vue";
-// import Datatable from "@/components/kt-datatable/KTDatatable.vue";
 
-// import BaseModal from '@/components/BaseModal.vue'
 
 export default defineComponent({
   name: "dashboard_employer",
   components: {
     Map,
     RequestsTable,
-    // Datatable,
-    // Dropdown2
-    // BaseModal
   },
   mounted() {
     var that = this;
-    var myModalEl = document.getElementById('kt_modal_1');
     useUserService.getAllRequests().then((data) => {
       this.loading = false;
       this.tableData1 = data;
@@ -120,12 +110,8 @@ export default defineComponent({
   },
   setup() {
     onMounted(() => {
-      setCurrentPageBreadcrumbs("Requests Overview", []);
+      setCurrentPageBreadcrumbs("RequestsOverview", []);
     });
-
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>
