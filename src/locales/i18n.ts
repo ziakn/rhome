@@ -219,6 +219,7 @@ const messages = {
     StartDate: "Start date",
     EndDate: "End date",
     Actions: "Actions",
+    FileName: "Filename",
     txt41: "Are you sure want to delete this trip?",
     DeleteTrip: "Delete trip",
     
@@ -664,6 +665,7 @@ const messages = {
     StartDate: "Anfangsdatum",
     EndDate: "Enddatum",
     Actions: "Aktionen",
+    FileName: "Dateiname",
     txt41: "Sind Sie sich sicher, dass Sie diese Reiseanfrage entfernen wollen?",
     DeleteTrip: "Reiseanfrage entfernen",
     
