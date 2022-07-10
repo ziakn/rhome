@@ -220,7 +220,7 @@
                             "
                           >
                             <Ampel
-                              :verdict="overallAmple(this.table_internal_policy)"
+                              :verdict="overallAmple(this.table_internal_policy)" :small="1"
                             />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
@@ -234,7 +234,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">{{$t("InternalPolicy")}}</b>
+                          <b style="margin-left: 20px;">{{$t("InternalPolicy")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -272,7 +272,7 @@
                             "
                           >
                             <Ampel
-                              :verdict="overallAmple(this.table_corporate_tax_pe)"
+                              :verdict="overallAmple(this.table_corporate_tax_pe)" :small="1"
                             />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
@@ -286,7 +286,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">{{$t("txt11")}}</b>
+                          <b style="margin-left: 20px;">{{$t("txt11")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -324,7 +324,7 @@
                             "
                           >
                             <Ampel
-                              :verdict="overallAmple(this.table_social_security)"
+                              :verdict="overallAmple(this.table_social_security)" :small="1"
                             />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
@@ -338,7 +338,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">{{$t("SocialSecurity")}}</b>
+                          <b style="margin-left: 20px;">{{$t("SocialSecurity")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -376,7 +376,7 @@
                             "
                           >
                             <Ampel
-                              :verdict="overallAmple(this.table_data_security)"
+                              :verdict="overallAmple(this.table_data_security)" :small="1"
                             />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
@@ -390,7 +390,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">{{$t("DataSecurity")}}</b>
+                          <b style="margin-left: 20px;">{{$t("DataSecurity")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -428,7 +428,7 @@
                             "
                           >
                             <Ampel
-                              :verdict="overallAmple(this.table_immigration_law)"
+                              :verdict="overallAmple(this.table_immigration_law)" :small="1"
                             />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
@@ -442,7 +442,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">{{$t("ImmigrationLaw")}}</b>
+                          <b style="margin-left: 20px;">{{$t("ImmigrationLaw")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -480,7 +480,7 @@
                             "
                           >
                             <Ampel
-                              :verdict="overallAmple(this.table_employment_law)"
+                              :verdict="overallAmple(this.table_employment_law)" :small="1"
                             />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
@@ -494,7 +494,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">{{$t("EmploymentLaw")}}</b>
+                          <b style="margin-left: 20px;">{{$t("EmploymentLaw")}}</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
@@ -531,7 +531,7 @@
                               cursor: pointer;
                             "
                           >
-                            <Ampel :verdict="overallAmple(this.table_iso27001)" />
+                            <Ampel :verdict="overallAmple(this.table_iso27001)" :small="1" />
                           </span>
                           <span style="position:absolute;right:0px;top:-0px;cursor:pointer">
                               <a class=""
@@ -544,7 +544,7 @@
                                 {{$t("More")}}
                               </a>
                           </span>
-                          <b style="display: flex; justify-content: center">ISO 27-001</b>
+                          <b style="margin-left: 20px;">ISO 27-001</b>
                       </p>
                       <!--begin::Table container-->
                       <div class="table-responsive">
