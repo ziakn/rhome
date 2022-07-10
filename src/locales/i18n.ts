@@ -194,6 +194,7 @@ const messages = {
     txt27: "Destination region or city",
     txt28: "Will you have meetings with local clients in the destination country?",
     No: "No",
+    txt28_1: "Will the place of tasks performance stay in the country of the company?",
     txt29: "Is this a cross-border commute?",
     txt30: "No",
     txt31: "I don't know",

@@ -250,7 +250,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -302,7 +302,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -354,7 +354,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -406,7 +406,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -458,7 +458,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -510,7 +510,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -560,7 +560,7 @@
                             >
                               <tr>
                                 <td>{{ item.key }}</td>
-                                <td class="justify-end">
+                                <td class="justify-end" style="border: none!important;">
                                   <Ampel :verdict="item.value" />
                                 </td>
                               </tr>
@@ -654,7 +654,7 @@
                                   data-bs-toggle="modal" data-bs-target="#cstatuspopup">
                                 {{ action[1] }}
                               </button>
-                                <R_FileUpload :tripid="this.id_" v-if="index == this.todos.length -1" @hello="hello"/>
+                              <R_FileUpload v-if="action[0] == 'request_a1'" :tripid="this.id_" @hello="hello"/>
                             </div>
                           </div>
                           <div v-else class="mb-15"></div>
@@ -752,7 +752,6 @@
 <script>
 import { defineComponent, onMounted } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
 import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
@@ -767,9 +766,8 @@ import R_FileUpload from "@/R_FileUpload.vue"
 import R_UploadedFiles from "@/R_UploadedFiles.vue"
 
 
-
 export default defineComponent({
-  name: "create_trip",
+  name: "approve_request",
   data() {
     return {
       curr_todo: [null, null],
@@ -884,7 +882,7 @@ export default defineComponent({
       return localStorage.getItem("lang");
     },
     onLoad() {
-      this.files+= 1      
+      this.files += 1;
     },
     hello(){
       this.onLoad()
@@ -924,7 +922,7 @@ export default defineComponent({
           { "key": this.risks['4.1']["reason"] || "Number of days requested in line with company policy.", "value": this.risks['4.1']["type"] },
           { "key": this.risks['4.2.1']["reason"] || "No No-Go country requested according to company policy", "value": this.risks['4.2.1']["type"] },
           { "key": this.risks['4.2.2']["reason"] || "Timezone in line with company policy.", "value": this.risks['4.2.2']["type"] },
-          { "key": "Return-to office time in line with company policy", "value": "UNKNOWN" },
+          { "key": this.risks['2.4']["reason"] || "Return-to office time in line with company policy", "value": this.risks['2.4']["type"] },
           { "key": "According to employee, the trip request was first checked with line manager", "value": "UNKNOWN" },
         ]);
 
@@ -1137,9 +1135,6 @@ export default defineComponent({
   },
   setup() {
     const { t } = useI18n();
-    return {
-      getIllustrationsPath,
-    };
   },
 });
 </script>
