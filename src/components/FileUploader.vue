@@ -22,9 +22,13 @@ import Dropzone from "dropzone";
 
 export default defineComponent({
     name: "FileUploader",
+    props: {
+        companyName: String
+    },
     mounted() {
         // const IP = "https://dashboard.rhome.world/api/";
         const IP = "http://127.0.0.1:5000/";
+        let that = this
 
         var myDropzone = new Dropzone("#csv_fileuploader", {
             url: IP + "uploadcsv", // Set the url for your upload script location
@@ -39,14 +43,9 @@ export default defineComponent({
                 'Cache-Control': null,
                 'X-Requested-With': null,
             },
-            // accept: function(file, done) {
-            //     console.log(file)
-            //     // if (file.name == "rhome_csv.csv") {
-            //     //     done();
-            //     // } else {
-            //     //     done("Not accepted");
-            //     // }
-            // }
+            sending: function(file, xhr, formData){
+                formData.append('companyName', that.companyName)
+            }
         });
     }
 })
