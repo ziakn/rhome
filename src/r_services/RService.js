@@ -6,7 +6,7 @@ const IP = "https://dashboard.rhome.world/api/";
 // const IP = "http://127.0.0.1:5000";
 // const IP = "http://127.0.0.1:5111";
 
-import {VueCookieNext} from "vue-cookie-next";
+import { VueCookieNext } from "vue-cookie-next";
 
 let cors = "cors";
 var isAuthenticated_ = false;
