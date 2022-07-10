@@ -588,7 +588,7 @@ const messages = {
     towards: "nach",
     to: "bis",
     Amountofdays: "Anzahl an Tagen",
-    TimeDifferenceToHQ: "Zeitunterschied zum HQ",
+    TimeDifferenceToHQ: "Zeitunterschied zu HQ",
     from: "von",
     hours: "Stunden",
     txt09: "Weiteres",
@@ -882,6 +882,12 @@ const messages = {
 
 
     notriprequests: "Es existieren noch keine Reiseanfragen.",
+
+    employeetutorial0: "Schnelle Schritte:",
+    employeetutorial1: "Erstellen Sie eine neue Reiseanfrage mittels des Buttons unten",
+    employeetutorial2: "Wir prüfen den Antrag automatisch und informieren Ihren Arbeitgeber",
+    employeetutorial3: "Der Arbeitgeber behebt alle offenen Probleme und akzeptiert Ihre Anfrage",
+    employeetutorial4: "Wir helfen Ihnen mit Checklisten, die Reise tatsächlich zu planen!",
 
 
   },

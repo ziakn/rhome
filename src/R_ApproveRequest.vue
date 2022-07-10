@@ -155,7 +155,7 @@
                 <div class="separator my-10"></div>
 
                 <div class="d-flex flex-row px-8 mb-10" style="justify-content: space-around;">
-                  <v-calendar ref="calendar" :rows=1 :columns=4 :attributes="calendarAttrs" :locale="lang()" :from-date="new Date(this.start_date)" />
+                  <v-calendar ref="calendar" :rows=1 :columns=4 :attributes="calendarAttrs" :locale="lang()" :from-date="new Date(this.start_date || new Date())" />
                 </div>
               </div>
             </div>
