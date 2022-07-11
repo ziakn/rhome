@@ -2,7 +2,7 @@
   <div class="card">
     <div class="card-body p-0">
       <div class="card-px py-20 my-10">
-        <h2 class="fs-2x text-center fw-bolder mb-10">Import Data</h2>
+        <h2 class="fs-2x text-center fw-bolder mb-10">{{$t("ImportData")}}</h2>
 
         <div class="card card-custom card-stretch">
           <div class="card-body w-sm-75 mx-auto text-center">

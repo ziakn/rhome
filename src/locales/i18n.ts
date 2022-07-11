@@ -116,7 +116,7 @@ const messages = {
 
 
     //components/highliters/CodeHighlihter
-    copy: "copy",
+    copy: "Copy",
 
     //components/highliters/CodeHighlihter
     //what is it?
@@ -303,6 +303,10 @@ const messages = {
     //src/idontknow
     txt74: "This feature is coming soon",
 
+
+    //src/ImportData
+    inviteemployeeimportdata: "Or: Send the following link to your employes to register.",
+    dropcsv: "Drop CSV file here or click to upload.",
 
     //src/InviteEmployee
     txt75: "Invite an employee of your organization to join rhome",
@@ -562,7 +566,7 @@ const messages = {
  
  
     //components/highliters/CodeHighlihter
-    copy: "de-copy",
+    copy: "Kopieren",
  
 
     //components/highliters/CodeHighlihter
@@ -749,7 +753,10 @@ const messages = {
     //src/idontknow
     txt74: "Dieses Feature kommt bald.",
  
- 
+    //src/ImportData
+    inviteemployeeimportdata: "Oder: Schicken Sie den folgenden Link an Ihre Mitarbeiter, um sich zu registrieren.",
+    dropcsv: "Ziehen Sie die CSV-Datei in diesen Bereich, oder klicken Sie zum Hochladen.",
+
     //src/InviteEmployee
     txt75: "Laden Sie einen Mitarbeiter Ihrer Organisation ein, rhome beizutreten",
     txt76: "Nach erfolgreicher Anmeldung erscheint der Mitarbeiter in",

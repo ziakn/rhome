@@ -1,10 +1,21 @@
 <template>
+  <div>
+    <p class="mt-10">
+    {{$t("inviteemployeeimportdata")}}
+    </p>
     <div class="input-group my-5">
-        <input id="clipboard_input" ref="clipboard_input" type="text" class="form-control" :value="'https://dashboard.rhome.world/onboarding_employee/' + companyName" />
-        <button class="btn btn-primary" ref="clipboard_btn" data-clipboard-target="#clipboard_input">
-            Copy
-        </button>
+      <input
+          id="clipboard_input"
+          ref="clipboard_input"
+          type="text"
+          class="form-control"
+          :value="'https://dashboard.rhome.world/onboarding_employee/' + companyName"
+      />
+      <button class="btn btn-primary" ref="clipboard_btn" data-clipboard-target="#clipboard_input">
+        {{$t("copy")}}
+      </button>
     </div>
+  </div>
 </template>
 
 <script lang="js">
@@ -43,7 +54,3 @@ export default defineComponent({
     }
 })
 </script>
-
-<style>
-
-</style>
