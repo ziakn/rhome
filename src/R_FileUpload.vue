@@ -41,7 +41,7 @@ export default defineComponent({
       formData.append("file", this.$refs.file.files[0]);
       const headers = { "Content-Type": "multipart/form-data" };
       axios
-        .post(`http://127.0.0.1:5000/file_upload/${this.tripid}`, formData, {
+        .post(`https://dashboard.rhome.world/api/file_upload/${this.tripid}`, formData, {
           headers,
         })
         .then((res) => {

@@ -24,6 +24,10 @@ class UserService {
     return error;
   }
 
+  getIP() {
+    return IP;
+  }
+
   async getUserData() {
     if (firstRun || userData == null) {
       firstRun = false;

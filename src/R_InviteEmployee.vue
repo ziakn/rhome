@@ -59,16 +59,12 @@
 <script lang="js">
 import { defineComponent,  } from "vue";
 import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { useRouter } from "vue-router";
 
 export default defineComponent({
   name: "invite_employee",
-  components: {
-    // Datatable,
-  },
   data() {
     return {
       company_name:'',
@@ -83,14 +79,12 @@ export default defineComponent({
   created() {
     this.userService = useUserService;
     this.router = useRouter();
-    
   },
   mounted() {
     this.userService.getEmployerAccount(this.uid).then((data) => {
       this.company_name = data.name
       setCurrentPageBreadcrumbs(data["name"], ["Employee"]);
     });
-
   },
   methods: {
     submit() {
@@ -130,12 +124,5 @@ export default defineComponent({
       });
     }
   },
-  setup() {
-    return {
-      getIllustrationsPath,
-    };
-  },
 });
 </script>
-<style>
-</style>
