@@ -82,7 +82,6 @@ import { useRouter } from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import { Timeline } from "vis-timeline/standalone";
-import * as d3 from "d3";
 import R_Checklist from "@/R_Checklist.vue";
 import Map from "@/Map.vue";
 import R_UploadedFiles from "@/R_UploadedFiles.vue";
@@ -235,6 +234,7 @@ export default defineComponent({
       useUserService
         .updateRequestStatus({ status: status_, id: this.id_ })
         .then((data) => {
+          console.log(data);
           Swal.fire({
             text: "Successfully updated request status!",
             icon: "success",

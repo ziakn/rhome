@@ -42,7 +42,6 @@
 import { defineComponent } from "vue";
 import useUserService from "@/r_services/RService.js";
 import axios from "axios";
-import Swal from "sweetalert2/dist/sweetalert2.min.js";
 
 export default defineComponent({
   name: "Uploaded Files",
@@ -50,12 +49,8 @@ export default defineComponent({
     tripid: Number,
     onLoad: Number,
   },
-  created() {
-    // this.onLoad();
-    // this.files = this.onload;
-  },
   watch: {
-    onLoad(value) {
+    onLoad() {
       this.onLoading();
     },
   },

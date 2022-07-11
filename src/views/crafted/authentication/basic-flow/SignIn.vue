@@ -202,7 +202,7 @@ export default defineComponent({
       }
 
       submitButton.value?.removeAttribute("data-kt-indicator");
-      submitButton.value!.disabled = false;
+      submitButton.value?.disabled = false;
     };
 
     return {

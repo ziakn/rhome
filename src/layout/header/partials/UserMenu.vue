@@ -306,9 +306,8 @@
 <script lang="ts">
 import { defineComponent, computed } from "vue";
 import { useI18n } from "vue-i18n/index";
-import { useStore } from "vuex";
+// import { useStore } from "vuex";
 import { useRouter } from "vue-router";
-import { Actions } from "@/store/enums/StoreEnums";
 import useUserService from "@/r_services/RService.js";
 
 export default defineComponent({
@@ -327,7 +326,7 @@ export default defineComponent({
   setup() {
     const router = useRouter();
     const i18n = useI18n();
-    const store = useStore();
+    // const store = useStore();
 
     i18n.locale.value = localStorage.getItem("lang")
       ? (localStorage.getItem("lang") as string)
