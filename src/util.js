@@ -1,7 +1,7 @@
 
 function prepareEmployerData(
     tableData1, data, formData,
-    selectValTimezones, selectValCountries, comment, other_rules, $
+    selectValTimezones, selectValCountries, comment, other_rules,$
 ) {
     tableData1.length = 0;
     data.length = 0;
@@ -16,7 +16,11 @@ function prepareEmployerData(
         data["comment"] = comment;
       } else if (pair[0] == "other_rules") {
         data["other_rules"] = other_rules;
-      } else {
+      } else if (pair[0] == "legal_entity") {
+        data[pair[0]] = $("#countryselect3").select2("val");
+      }
+      
+      else {
         data[pair[0]] = pair[1];
       }
     }
@@ -41,6 +45,7 @@ function prepareEmployerData(
       "value": data["allowed_coming_home_span"]
     });
     tableData1.push({"key": "Other rules", "value": data["other_rules"]});
+    tableData1.push({"key": "Legal entity", "value": data["legal_entity"]});
 }
 
 export default prepareEmployerData;

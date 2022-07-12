@@ -348,6 +348,21 @@
                 </el-select>
               </div>
 
+               <div class="fv-row mb-10">
+                <label class="form-label"
+                >{{ $t("intelectualproperty") }}</label
+                >
+
+                <el-select
+                    v-model="selectIntelectualProperty"
+                    :placeholder="$t('Select1')"
+                    name="intelectual_property"
+                >
+                  <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                  <el-option label="No" value="no">{{ $t("No") }}</el-option>
+                </el-select>
+              </div>
+
               <div class="fv-row mb-10">
                 <label class="form-label">{{ $t("txt55") }}</label><br/>
 
@@ -578,6 +593,7 @@ export default defineComponent({
       userService: null,
       selectSignatoryRights: null,
       selectLeadershipRole: null,
+      selectIntelectualProperty: null,
       selectSalesRole: null,
       stepper: null,
       router: null,

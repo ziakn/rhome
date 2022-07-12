@@ -207,6 +207,8 @@
                 </select>
               </div>
 
+             
+
               <div class="fv-row mb-10">
                 <label class="form-label">{{ $t("City") }} *</label>
                 <Field
@@ -319,6 +321,21 @@
                   <option></option>
                 </select>
               </div>
+              
+              <div class="fv-row mb-10">
+                <label class="form-label">{{ $t("companylegalentities") }}</label>
+
+                <select
+                    id="countryselect3"
+                    :data-placeholder="$t('Select2')"
+                    class="form-control form-select form-control-solid"
+                    data-control="select2"
+                    multiple="multiple"
+                    name="legal_entity"
+                >
+                  <option></option>
+                </select>
+              </div>
 
               <div class="fv-row mb-10">
                 <label class="form-label">{{ $t("AllowedTimezones") }}</label>
@@ -396,7 +413,8 @@
                       v-if="
                       kpi.key == 'Allowed Countries' ||
                       kpi.key == 'Allowed timezones' ||
-                      kpi.key == 'No-Go countries'
+                      kpi.key == 'No-Go countries'   ||
+                      kpi.key == 'Legal entity'     
                     "
                   >
                     <span
@@ -568,6 +586,7 @@ export default defineComponent({
       other_rules: "",
       selectValCountries: null,
       selectValTimezones: ["No preference"],
+      legal_entity: [],
       stepper: null,
       selectIsoCertified: null,
       router: null,
@@ -597,6 +616,7 @@ export default defineComponent({
     this.userService.getCountries().then((data) => {
       var el = document.querySelector("#countryselect");
       var el2 = document.querySelector("#countryselect2");
+      var el3 = document.querySelector("#countryselect3");
       for (var i in data) {
         var option = document.createElement("option");
         option.text = data[i];
@@ -605,11 +625,16 @@ export default defineComponent({
         var option2 = document.createElement("option");
         option2.text = data[i];
         el2.add(option2);
+
+         var option3 = document.createElement("option");
+        option3.text = data[i];
+        el3.add(option3);
       }
     });
 
     $('#countryselect').select2();
     $('#countryselect2').select2();
+    $('#countryselect3').select2();
 
     PasswordMeterComponent.bootstrap();
     var element = document.querySelector("#kt_stepper_example_basic");

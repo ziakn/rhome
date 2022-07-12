@@ -91,6 +91,19 @@
 
             <div class="fv-row mb-10">
               <label class="form-label"
+                >{{$t("intelectualproperty")}}</label
+              >
+              
+              <br />
+
+              <el-select v-model="selectIntelectualProperty" name="intelectual_property" :placeholder="$t('Select1')">
+                <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                <el-option label="No" value="no">{{$t("No")}}</el-option>
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label"
                 >{{$t("txt54")}}</label
               >
               
@@ -198,6 +211,7 @@ export default defineComponent({
       userService: null,
       selectSignatoryRights: null,
       selectLeadershipRole: null,
+      selectIntelectualProperty: null,
       selectSalesRole: null,
       router: null,
       data: {},
@@ -236,6 +250,7 @@ export default defineComponent({
       }
       this.selectSignatoryRights = data["signatory_rights"]
       this.selectLeadershipRole = data["leadership_role"]
+      this.selectIntelectualProperty = data["intelectual_property"]
       this.selectSalesRole = data["sales_role"]
       this.comment = data["comment"]
       setCurrentPageBreadcrumbs(data["name"], ["Employee"]);

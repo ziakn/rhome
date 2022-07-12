@@ -255,7 +255,7 @@ const messages = {
     txt52: "Citizenship (multiple possible)",
     CompanyRole: "Company Role",
     txt53: "Do you have signatory rights within your company?",
-    txt54: "Are you in a leadership role? (e.g. Managing Director)",
+    txt54: "Do you have a general commercial power of representation or are you a managing director?",
     txt55: "Are you in a sales role?",
     txt56: "Countries where you own property",
     txt57: "Countries you have close bonds with (e.g. family, estate, ..)",
@@ -316,11 +316,12 @@ const messages = {
     txt78: "Company you work for",
     txt79: "Citizenship (multiple possible)",
     txt80: "Do you have signatory rights within your company?",
-    txt81: "Are you in a leadership role? (e.g. Managing Director)",
+    txt81: "Do you have a general commercial power of representation or are you a managing director?",
     txt82: "Countries where you own property",
     txt83: "Countries you have close bonds with (e.g. family, estate, ..)",
     txt84: "Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
     txt85: "Anything else we should know?",
+    intelectualproperty: "Will you be creating intellectual property?",
 
 
     //src/Onboarding_Employer
@@ -334,6 +335,8 @@ const messages = {
     txt91: "Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify them here.",
     txt92: "Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
     txt93: "Anything else we should know?",
+    companylegalentities: "Where does your company have legal entities?",
+
     
 
     
@@ -761,11 +764,12 @@ const messages = {
     txt78: "Firma",
     txt79: "Staatsangehörigkeit (mehrere möglich)",
     txt80: "Haben Sie Unterschriftsrechte in Ihrer Firma?",
-    txt81: "Sind Sie in einer Führungsrolle? (z. B. Geschäftsführer)",
+    txt81: "Haben Sie Prokura oder sind Sie Geschäftsführer?",
     txt82: "Länder, in denen Sie Immobilien/Grundstücke besitzen",
     txt83: "Länder, zu denen Sie enge Bindungen haben (z.B. Familie, Nachlass, ..)",
     txt84: "Danke - das ist alles, was wir jetzt brauchen. Bitte überprüfen Sie Ihre Eingabe und klicken Sie auf „Senden“, um die Erstellung Ihres Kontos abzuschließen.",
     txt85: "Gibt es sonst noch etwas, das wir wissen sollten?",
+    intelectualproperty: "Schaffen Sie geistiges Eigentum??",
  
  
     //src/Onboarding_Employer

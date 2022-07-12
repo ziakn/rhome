@@ -57,6 +57,7 @@ class UserService {
   }
 
   createCompany(data) {
+    console.log(data);
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -70,6 +71,7 @@ class UserService {
   }
 
   createEmployee(data) {
+    console.log(data)
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -94,6 +94,20 @@
               </select>
             </div>
 
+             <div class="fv-row mb-10">
+              <label class="form-label">{{$t("companylegalentities")}}</label>
+              <select
+                  class="form-control form-select form-control-solid"
+                  name="legal_entity"
+                  data-control="select2"
+                  data-placeholder="Select  countries..."
+                  id="countryselect3"
+                  multiple="multiple"
+              >
+                <option></option>
+              </select>
+            </div>
+
             <div class="fv-row mb-10">
               <label class="form-label">{{$t("AllowedTimezones")}}</label>
               <el-select
@@ -210,6 +224,7 @@ export default defineComponent({
   mounted() {
     var that = this;
     useUserService.getEmployerAccount(this.uid).then((data) => {
+
       for (var i in data) {
         var key = i;
         var val = data[i];
@@ -237,11 +252,20 @@ export default defineComponent({
           el.add(option);
         }
         $('#countryselect').select2();
-          console.log(data["disallowed_countries"]);
-          console.log(data["disallowed_countries"]);
-          console.log(data["disallowed_countries"]);
         $("#countryselect").val(JSON.parse(data["disallowed_countries"])).change();
       });
+      
+      this.userService.getCountries().then((data3) => {
+        var el3 = document.querySelector("#countryselect3");
+        for (var i in data3) {
+          var option3 = document.createElement("option");
+          option3.text = data3[i];
+          el3.add(option3);
+        }
+        $('#countryselect3').select2();
+        $("#countryselect3").val(JSON.parse(data["legal_entity"])).change();
+      });
+      
     });
   },
   methods: {
@@ -261,25 +285,28 @@ export default defineComponent({
         // );
 
 
-      // for (var pair of formData.entries()) {
-      //   console.log(pair[0] + ': ' + pair[1]);
+      for (var pair of formData.entries()) {
+        console.log(pair[0] + ': ' + pair[1]);
 
-      //   if (pair[0] == "disallowed_countries") {
-      //     that.data[pair[0]] = $("#countryselect").select2("val");
-      //   } else if (pair[0] == "allowed_timezones") {
-      //     that.data[pair[0]] = that.selectValTimezones;
-      //   } else if (pair[0] == "comments") {
-      //     that.data["comment"] = that.comments;
-      //   } else {
-      //     that.data[pair[0]] = pair[1];
-      //   }
+        if (pair[0] == "disallowed_countries") {
+          that.data[pair[0]] = $("#countryselect").select2("val");
+        } else if (pair[0] == "legal_entity") {
+          that.data[pair[0]] = $("#countryselect3").select2("val");
+        } else if (pair[0] == "allowed_timezones") {
+          that.data[pair[0]] = that.selectValTimezones;
+        } else if (pair[0] == "comments") {
+          that.data["comment"] = that.comments;
+        } else {
+          that.data[pair[0]] = pair[1];
+        }
 
-      //   console.log(that.data[pair[0]]);
-      // }
+        console.log(that.data[pair[0]]);
+      }
+      console.log(1);
       console.log(that.data);
+      console.log(2);
       this.userService.editEmployer(this.data).then((resp) => {
-        console.log(resp);
-        console.log(that.data.name)
+     
         if ("error" in resp) {
           Swal.fire({
             text: "Could not complete request: " + resp["error"],
