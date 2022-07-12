@@ -166,7 +166,7 @@ export default defineComponent({
       startOffset.setDate(startOffset.getDate() - 30);
       endOffset.setDate(endOffset.getDate() + 30);
       var container = document.getElementById("kt_docs_vistimeline_basic");
-      var timeline = new Timeline(container, items, {
+      new Timeline(container, items, {
         start: startOffset,
         end: endOffset,
         showWeekScale: true,

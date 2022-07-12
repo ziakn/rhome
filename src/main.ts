@@ -1,13 +1,9 @@
 import {createApp} from "vue";
 import App from "./App.vue";
 
-/*
-TIP: To get started with clean router change path to @/router/clean.ts.
- */
 import router from "./router";
 import store from "./store";
 import ElementPlus from "element-plus";
-// import i18n from "@/core/plugins/i18n";
 import i18n from "@/locales/i18n";
 //imports for app initialization
 import ApiService from "@/core/services/ApiService";
@@ -31,7 +27,5 @@ ApiService.init(app);
 initApexCharts(app);
 initInlineSvg(app);
 initVeeValidate();
-
-// app.use(i18n);
 
 app.use(i18n).mount("#app");
