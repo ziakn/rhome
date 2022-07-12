@@ -17,13 +17,6 @@
       </div>
       <!--begin::Heading-->
 
-      <!--<div class="mb-10 bg-light-info p-8 rounded">
-        <div class="text-info">
-          Use account <strong>admin@demo.com</strong> and password
-          <strong>demo</strong> to continue.
-        </div>
-      </div>-->
-
       <!--begin::Input group-->
       <div class="fv-row mb-10">
         <!--begin::Label-->
@@ -179,12 +172,6 @@ export default defineComponent({
         submitButton.value.setAttribute("data-kt-indicator", "on");
       }
 
-      // Send login request
-      // console.log(values);
-      // await store.dispatch(Actions.LOGIN, values);
-      // const [errorName] = Object.keys(store.getters.getErrors);
-      // const error = store.getters.getErrors[errorName];
-
       await useUserService.loginUser(values);
 
       if (useUserService.isAuthenticated()) {
@@ -202,6 +189,7 @@ export default defineComponent({
       }
 
       submitButton.value?.removeAttribute("data-kt-indicator");
+      // eslint-disable-next-line
       submitButton.value!.disabled = false;
     };
 
@@ -213,6 +201,3 @@ export default defineComponent({
   },
 });
 </script>
-<style>
-
-</style>

@@ -209,7 +209,7 @@ const routes: Array<RouteRecordRaw> = [
                 path: "/sign-in",
                 name: "sign-in",
                 component: () =>
-                    import("@/views/crafted/authentication/basic-flow/SignIn.vue"),
+                    import("@/SignIn.vue"),
             },
             // {
             //   path: "/sign-up",
