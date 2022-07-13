@@ -337,7 +337,21 @@
         </div>
         <!--end::Table container-->
         <div>
-          <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" />
+          <v-calendar ref="calendar"
+                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))" 
+                    :rows="rows_number"
+                    :columns=4 :attributes="calendarAttrs">
+                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))" 
+                    <!--:from-date="new Date(this.start_date.add(-30).days();)" :from-date="startOffsetdateString"/>-->
+                    <template v-slot:footer>
+                      <div class="bg-gray-100 text-center p-2 border-t rounded-b-lg">
+                        <button class="btn btn-primary text-white font-medium px-2 py-1 rounded hover:bg-blue-600"
+                          @click="resize">
+                          {{ $t("Resize") }}
+                        </button>
+                      </div>
+                    </template>
+                  </v-calendar>
         </div>
       </div>
             
@@ -362,6 +376,7 @@ export default defineComponent({
   name: "getting-started",
   data() {
     return {
+      rows_number: 1,
       isEmployer: true,
       tableData1: [],
       tableData2: [],
@@ -412,6 +427,11 @@ export default defineComponent({
     }
   },
   methods: {
+    resize() {
+      //resize button
+      if (this.rows_number == 2) {this.rows_number = 1;}
+      else {this.rows_number = 2;}
+    },
     rnd (a, b) {
       return Math.floor((b - a + 1) * Math.random()) + a
     },

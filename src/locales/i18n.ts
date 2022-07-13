@@ -434,6 +434,8 @@ const messages = {
     
 
     notriprequests: "There are no trip requests and thus no statistics to show.",
+    Resize: "Resize",
+    UploadedFiles: "Uploaded Files",
 
 
   },
@@ -870,6 +872,8 @@ const messages = {
 
 
     notriprequests: "Es existieren noch keine Reiseanfragen.",
+    Resize: "Größe ändern",
+    UploadedFiles: "Hochgeladene Dateien",
 
 
   },
