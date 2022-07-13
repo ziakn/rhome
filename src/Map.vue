@@ -1,12 +1,9 @@
 <template>
 
 <div class="d-flex flex-column flex-row-fluid border mx-10 my-10 w-60 p-3" style="border-style: dotted">
-  <!-- <div class="card-text mb-3 d-flex  justify-content-center flex-row-fluid border mx-10 my-10" style="border-style: dotted"> -->
-    <!-- <div class="d-flex flex-collumn w-100 justify-content-center" style="border-style: dotted"> -->
+
         <svg id="mapviz" ></svg>
     </div>
-    
-  <!-- </div> -->
 </template>
 
 <script lang="js">
