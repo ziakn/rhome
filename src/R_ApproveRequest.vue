@@ -155,7 +155,7 @@
                 <div class="separator my-10"></div>
 
                 <div class="d-flex flex-row px-8 mb-10" style="justify-content: space-around;">
-                    <v-calendar ref="calendar" :rows=3 :columns=4 :attributes="calendarAttrs" /> <!--:from-date="new Date(this.start_date)" />-->
+                    <v-calendar ref="calendar" :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))"  :rows=1 :columns=4 :attributes="calendarAttrs" /> <!--:from-date="new Date(this.start_date.add(-30).days();)" :from-date="startOffsetdateString"/>-->
                 </div>
               </div>
             </div>
