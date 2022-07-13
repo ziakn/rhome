@@ -52,7 +52,11 @@
         </div>
       </div>
 
-      <Map ref="map"/>
+      <div class="row w-100 d-flex justify-content-center ">
+          <div class="" style="display: block; width:75%;">
+            <Map ref="map" />
+          </div>
+        </div>
 
     </div>
 
