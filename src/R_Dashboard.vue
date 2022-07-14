@@ -69,8 +69,32 @@
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
         <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
-
-        <div class="card text-left" v-if="!this.isSelfEmployed">
+        <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-6">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#tutorial">    <h3 class="card-title">{{$t("tutorial")}}</h3></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#trip">    <h3 class="card-title">{{$t("trip")}}</h3></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#calendar">    <h3 class="card-title">{{$t("calendar")}}</h3></a>
+            </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+            <div class="tab-pane fade show active" id="tutorial" role="tabpanel">
+                <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+                  Toturial
+                  </div>
+                </div>
+                <!--end::Accordion-->
+            </div>
+            <div class="tab-pane fade" id="trip" role="tabpanel">
+               <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+                          <div class="card text-left" v-if="!this.isSelfEmployed">
           <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
             <p class="pb-3" style="margin-left: 70px;">{{ $t("employeetutorial0") }}</p>
 
@@ -157,8 +181,15 @@
             {{ $t("CreateTrip") }}
           </button>
         </div>
-
-        <!--begin::Table container-->
+                  </div>
+                </div>
+                <!--end::Accordion-->
+            </div>
+            <div class="tab-pane fade" id="calendar" role="tabpanel">
+                      <!--begin::Accordion-->
+                <div class="mx-12">
+                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+                     <!--begin::Table container-->
         <div v-if="this.tripsData1.length > 0" class="table-responsive" style="max-width: 700px; margin: 0 auto">
           <!--begin::Table-->
           <table
@@ -268,6 +299,15 @@
               :rows=3
           />
         </div>
+                  </div>
+                </div>
+                <!--end::Accordion-->
+
+            </div>
+        </div>
+  
+
+       
       </div>
     </div>
   </div>

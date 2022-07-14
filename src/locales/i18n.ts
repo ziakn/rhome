@@ -428,6 +428,11 @@ const messages = {
     a12: "We take you by your hand and show you your exact tasks to enable your remote work trip.",
     q13: "How will I report exception time (vacation, sick, and personal time) relevant for remote work?",
     a13: "We will ask you in case that is needed!",
+    tutorial: "Tutorial",
+    trip: "Trip",
+    calendar: "Calendar",
+
+
 
     
     
@@ -872,6 +877,9 @@ const messages = {
     a12: "Wir nehmen Sie mittels der Plattform an die Hand und zeigen Ihnen Ihre genauen Aufgaben, um Ihren Reisenantrag zu ermöglichen.",
     q13: "Wie melde ich Ausnahmezeiten (Urlaub, Krankheit und persönliche Zeit), die für meinen Reiseantrag relevant sind?",
     a13: "Wir werden Sie bei Bedarf fragen!",
+    tutorial: "Lernprogramm",
+    trip: "Reise",
+    calendar: "Kalender",
 
 
 
