@@ -69,31 +69,66 @@
     <div class="card-body p-0">
       <div class="card-px text-center py-20 my-10 flex-center">
         <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
-        <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x mb-5 fs-6">
-            <li class="nav-item">
-                <a class="nav-link active" data-bs-toggle="tab" href="#tutorial">    <h3 class="card-title">{{$t("tutorial")}}</h3></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#trip">    <h3 class="card-title">{{$t("trip")}}</h3></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" data-bs-toggle="tab" href="#calendar">    <h3 class="card-title">{{$t("calendar")}}</h3></a>
-            </li>
-        </ul>
-        <div class="tab-content" id="myTabContent">
-            <div class="tab-pane fade show active" id="tutorial" role="tabpanel">
-                <!--begin::Accordion-->
-                <div class="mx-12">
-                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
-                  Toturial
-                  </div>
+
+
+
+
+
+
+
+
+
+
+<div class="accordion accordion-icon-toggle" id="kt_accordion">
+          <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_tutorial_information">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_tutorial_information"
+                aria-expanded="true"
+                aria-controls="body_tutorial_information"
+              >
+                {{$t("tutorial")}}
+              </button>
+            </h2>
+            <div
+              id="body_tutorial_information"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_tutorial_information"
+            >
+              <div class="accordion-body">
+                <!--begin::Body-->
+                <div class="card-body py-3">
+                tutorial
                 </div>
-                <!--end::Accordion-->
+                <!--begin::Body-->
+              </div>
             </div>
-            <div class="tab-pane fade" id="trip" role="tabpanel">
-               <!--begin::Accordion-->
-                <div class="mx-12">
-                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+          </div>
+          <!-- According section to show the files -->
+          <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_trip_files">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_trip_files"
+                aria-expanded="true"
+                aria-controls="body_trip_files"
+              >
+              {{ $t("trip") }}
+              </button>
+            </h2>
+            <div
+              id="body_trip_files"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_trip_files"
+            >
+              <div class="accordion-body">
+                <!--begin::Body-->
+                <div class="card-body py-3">
                           <div class="card text-left" v-if="!this.isSelfEmployed">
           <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
             <p class="pb-3" style="margin-left: 70px;">{{ $t("employeetutorial0") }}</p>
@@ -181,14 +216,33 @@
             {{ $t("CreateTrip") }}
           </button>
         </div>
-                  </div>
+
                 </div>
-                <!--end::Accordion-->
+              </div>
             </div>
-            <div class="tab-pane fade" id="calendar" role="tabpanel">
-                      <!--begin::Accordion-->
-                <div class="mx-12">
-                  <div class="accordion accordion-icon-toggle" id="kt_accordion">
+
+          </div>
+          <!-- end of accordion item -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="header_calendar">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_calendar"
+                aria-expanded="true"
+                aria-controls="body_calendar"
+              >
+                {{$t("calendar")}}
+              </button>
+            </h2>
+            <div
+              id="body_calendar"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_calendar"
+            >
+              <div class="accordion-body">
+                <div class="card-body py-3">
                      <!--begin::Table container-->
         <div v-if="this.tripsData1.length > 0" class="table-responsive" style="max-width: 700px; margin: 0 auto">
           <!--begin::Table-->
@@ -299,15 +353,12 @@
               :rows=3
           />
         </div>
-                  </div>
                 </div>
-                <!--end::Accordion-->
-
+                </div>
+              </div>
             </div>
-        </div>
-  
+          </div>
 
-       
       </div>
     </div>
   </div>
