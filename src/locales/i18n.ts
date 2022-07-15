@@ -237,6 +237,7 @@ const messages = {
     
     //src/DashboardEmployerListRequest
     txt42: "Pending trip requests",
+    ResidencyOfEmployee: "Residency of employee",
     txt43: "In total",
     Loading: "Loading",
     None: "None",
@@ -445,6 +446,8 @@ const messages = {
     
 
     notriprequests: "There are no trip requests and thus no statistics to show.",
+    Resize: "Resize",
+    UploadedFiles: "Uploaded Files",
 
     employeetutorial0: "Quick steps:",
     employeetutorial1: "Create a new trip below",
@@ -693,6 +696,7 @@ const messages = {
     txt43: "Insgesamt",
     Loading: "Loading",
     None: "Nichts",
+    ResidencyOfEmployee: "Wohnsitz des Arbeitnehmers",
     txt44: "Reiseanfragen in Beratung",
     txt45: "Insgesamt",
     requests: "Reiseanfragen",
@@ -894,6 +898,8 @@ const messages = {
 
 
     notriprequests: "Es existieren noch keine Reiseanfragen.",
+    Resize: "Größe ändern",
+    UploadedFiles: "Hochgeladene Dateien",
 
     employeetutorial0: "Schnelle Schritte:",
     employeetutorial1: "Erstellen Sie eine neue Reiseanfrage mittels des Buttons unten",
