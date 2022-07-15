@@ -48,7 +48,7 @@
                 </div>
 
                 <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt29")}} ({{ company_country }})</label><br>
+                    <label class="form-label">{{$t("txt28_1")}} ({{ company_country }})</label><br>
                     <el-select v-model="selectPlaceTasksPerformance" placeholder="Select..." name="place_tasks_performance">
                       <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
                       <el-option label="No" value="no">{{$t("No")}}</el-option>

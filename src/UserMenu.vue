@@ -306,9 +306,8 @@
 <script lang="ts">
 import { defineComponent, computed } from "vue";
 import { useI18n } from "vue-i18n/index";
-import { useStore } from "vuex";
+// import { useStore } from "vuex";
 import { useRouter } from "vue-router";
-import { Actions } from "@/store/enums/StoreEnums";
 import useUserService from "@/r_services/RService.js";
 
 export default defineComponent({
@@ -327,41 +326,25 @@ export default defineComponent({
   setup() {
     const router = useRouter();
     const i18n = useI18n();
-    const store = useStore();
+    // const store = useStore();
 
-// Why it was here?
-    // i18n.locale.value = localStorage.getItem("lang")
-    //   ? (localStorage.getItem("lang") as string)
-    //   : "en";
+    i18n.locale.value = localStorage.getItem("lang")
+      ? (localStorage.getItem("lang") as string)
+      : "en";
 
     const countries = {
       en: {
         flag: "/media/flags/united-kingdom.svg",
         name: "English",
       },
-      // es: {
-      //   flag: "media/flags/spain.svg",
-      //   name: "Spanish",
-      // },
       de: {
         flag: "/media/flags/germany.svg",
         name: "German",
       },
-      // ja: {
-      //   flag: "media/flags/japan.svg",
-      //   name: "Japanese",
-      // },
-      // fr: {
-      //   flag: "media/flags/france.svg",
-      //   name: "French",
-      // },
     };
 
     const signOut = () => {
       useUserService.logoutUser().then(() => router.push({ name: "sign-in" }));
-      // store
-      //   .dispatch(Actions.LOGOUT)
-      //   .then(() => router.push({ name: "sign-in" }));
     };
 
     const setLang = (lang) => {

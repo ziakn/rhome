@@ -39,19 +39,9 @@
     </div>
     <!--end::Menu item-->
 
-    
-   
-
-   
-
     <!--begin::Menu separator-->
     <div class="separator my-2"></div>
     <!--end::Menu separator-->
-
-   
-
-    
-
     
   </div>
   <!--end::Menu-->
@@ -68,28 +58,16 @@ export default defineComponent({
     }
   },
   created() {
-
    this.isMobile();
   },
-
-
-  setup() {
-
-
-    return {
-    };
-  },
-
   methods:{
     // zm 18-06-2022
     isMobile: () => {
-       if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){
-            // true for mobile device
+      if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
         return true;
-        }else{
-        // false for not mobile device
-        return false
-        }
+      } else {
+       return false;
+      }
     }
   }
 });

@@ -73,8 +73,8 @@
 
 <script lang="ts">
 import { defineComponent, computed } from "vue";
-import KTTopbar from "@/layout/header/Topbar.vue";
-import KTMenu from "@/layout/header/Menu.vue";
+import KTTopbar from "@/Topbar.vue";
+import KTMenu from "@/Menu.vue";
 
 import {
   headerWidthFluid,

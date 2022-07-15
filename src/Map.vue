@@ -64,6 +64,12 @@ export default defineComponent({
           .attr('id', d => d.id)
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
+            // if country name is "United States of America"
+            // change it to "United States"
+            if(d.properties.name == "United States of America") {
+              d.properties.name = "United States"
+            }
+            
             for (var country of countries) {
               if (d.properties["name"] == country) {
                 var xsum = 0;
@@ -77,9 +83,9 @@ export default defineComponent({
                     return a[0].length - b[0].length;
                   });
                   coords = d.geometry.coordinates.pop()[0];
-                  if (country == "United States" || country == "United States of America") {
+                  /* if (country == "United States") {
                     coords = d.geometry.coordinates.pop()[0];
-                  }
+                  } */
                   if (country == "Antarctica") {
                     coords = d.geometry.coordinates.pop()[0];
                  }

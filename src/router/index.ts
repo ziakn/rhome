@@ -4,22 +4,10 @@ import {Actions, Mutations} from "@/store/enums/StoreEnums";
 import JwtService from "@/core/services/JwtService";
 
 const routes: Array<RouteRecordRaw> = [
-    // {
-    //   path: "/about",
-    //   redirect: "/about",
-    //   component: () => import("@/layout/Layout.vue"),
-    //   children: [
-    //     {
-    //       path: "/dashboard",
-    //       name: "dashboard",
-    //       component: () => import("@/R_About.vue"),
-    //     },
-    //   ],
-    // },
     {
         path: "/",
         redirect: "/dashboard",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: "/dashboard",
@@ -84,6 +72,11 @@ const routes: Array<RouteRecordRaw> = [
                 name: "allTrip",
                 component: () => import("@/R_Statistics.vue"),
             },
+            {
+                path: "/import",
+                name: "import",
+                component: () => import("@/ImportData.vue"),
+            },
         ],
     },
 
@@ -142,7 +135,7 @@ const routes: Array<RouteRecordRaw> = [
     {
         path: "/",
         redirect: "/profile_employer",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: '/profile_employer/:uid',
@@ -155,7 +148,7 @@ const routes: Array<RouteRecordRaw> = [
     {
         path: "/",
         redirect: "/profile_employee",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: '/profile_employee/:uid',
@@ -168,7 +161,7 @@ const routes: Array<RouteRecordRaw> = [
     {
         path: "/",
         redirect: "/profile_self_employed",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: '/profile_self_employed/:uid',
@@ -183,7 +176,7 @@ const routes: Array<RouteRecordRaw> = [
     {
         path: "/",
         redirect: "/edit_profile_employer",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: '/edit_profile_employer/:uid',
@@ -196,7 +189,7 @@ const routes: Array<RouteRecordRaw> = [
     {
         path: "/",
         redirect: "/edit_profile_employee",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: '/edit_profile_employee/:uid',
@@ -216,7 +209,7 @@ const routes: Array<RouteRecordRaw> = [
                 path: "/sign-in",
                 name: "sign-in",
                 component: () =>
-                    import("@/views/crafted/authentication/basic-flow/SignIn.vue"),
+                    import("@/SignIn.vue"),
             },
             // {
             //   path: "/sign-up",
@@ -236,7 +229,7 @@ const routes: Array<RouteRecordRaw> = [
     //zm 19-05-2022
     {
         path: "/",
-        component: () => import("@/layout/Layout.vue"),
+        component: () => import("@/Layout.vue"),
         children: [
             {
                 path: "/account_setting",
@@ -249,7 +242,6 @@ const routes: Array<RouteRecordRaw> = [
     },
 
     {
-        // the 404 route, when none of the above matches
         path: "/404",
         name: "404",
         component: () => import("@/views/crafted/authentication/Error404.vue"),
@@ -271,9 +263,7 @@ const router = createRouter({
 });
 
 router.beforeEach(() => {
-    // reset config to initial state
     store.commit(Mutations.RESET_LAYOUT_CONFIG);
-
     store.dispatch(Actions.VERIFY_AUTH, {api_token: JwtService.getToken()});
 
     // Scroll page to top on every route change
