@@ -315,6 +315,7 @@ export default defineComponent({
       that.tableData2 = data || [];
     });
     useUserService.getTrips().then((data) => {
+      console.log('aile ko data', data);
       that.tripsData1 = data || [];
       for (let i in data) {
         let col = this.rndElement(this.colors)

@@ -4,98 +4,103 @@
       <div class="card-px py-20 my-10">
 
         <!--begin::Form-->
-        <form class="form w-lg-500px mx-auto" id="kt_stepper_example_basic_form">
+        <form id="kt_stepper_example_basic_form" class="form w-lg-500px mx-auto">
 
-            <!--begin::Step 1-->
-            <div class="flex-column current" data-kt-stepper-element="content">
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt24")}}</label><br>
-                    <input class="form-control form-control-solid" placeholder="Pick date range" id="kt_daterangepicker_1"/>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt25")}}</label>
-                    <input v-model="this.diffDays" readonly type="number" class="form-control form-control-solid" name="duration"/>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt26")}}</label>
-                    <!--<input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>-->
-
-                    <select
-                      class="form-control form-select form-control-solid"
-                      name="destination_country"
-                      data-control="select2"
-                      data-placeholder="Select country..."
-                      id="countryselect"
-                      v-model="destination_country"
-                    >
-                      <option></option>
-                    </select>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt27")}}</label>
-                    <input type="text" class="form-control form-control-solid" name="destination_region" v-model="destination_region"/>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt28")}}</label><br>
-                    <el-select v-model="selectClientMeetings" placeholder="Select..." name="client_meetings">
-                      <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                      <el-option label="No" value="no">{{$t("No")}}</el-option>
-                    </el-select>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt28_1")}} ({{ company_country }})</label><br>
-                    <el-select v-model="selectPlaceTasksPerformance" placeholder="Select..." name="place_tasks_performance">
-                      <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                      <el-option label="No" value="no">{{$t("No")}}</el-option>
-                    </el-select>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt29")}}</label><br>
-                    <el-select v-model="selectCrossBorderCommute" placeholder="Select..." name="cross_border_commute">
-                      <el-option label="Yes" value="yes">{{$t("Yes")}}</el-option>
-                      <el-option label="No" value="no">{{$t("No")}}</el-option>
-                      <el-option label="I don't know" value="dont_know">{{$t("txt31")}}</el-option>
-                    </el-select>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt32")}} {{ destination_country || 'the destination country' }} {{$t("txt34")}}</label><br>
-                    <input type="number" class="form-control form-control-solid" name="destination_before" v-model="destination_before"/>
-                </div>
-
-                <div class="fv-row mb-10">
-                    <label class="form-label">{{$t("txt33")}}</label><br>
-                    <input type="number" class="form-control form-control-solid" name="other_country" v-model="other_country"/>
-                </div>
-
+          <!--begin::Step 1-->
+          <div class="flex-column current" data-kt-stepper-element="content">
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt24") }}</label><br>
+              <input id="kt_daterangepicker_1" class="form-control form-control-solid" placeholder="Pick date range"/>
             </div>
-            <!--begin::Step 1-->
 
-            <!--begin::Actions-->
-            <div class="d-flex flex-center">
-                <!--begin::Wrapper-->
-                <div>
-                    <button type="button" class="btn btn-secondary mx-2" @click="back">
-                        {{$t("Back")}}
-                    </button>
-                    <button type="button" class="btn btn-primary" data-kt-stepper-action="submit" @click="submit">
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt25") }}</label>
+              <input v-model="this.diffDays" class="form-control form-control-solid" name="duration" readonly
+                     type="number"/>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt26") }}</label>
+              <!--<input v-model="destination_country" type="text" class="form-control form-control-solid" name="destination_country"/>-->
+
+              <select
+                  id="countryselect"
+                  v-model="destination_country"
+                  class="form-control form-select form-control-solid"
+                  data-control="select2"
+                  data-placeholder="Select country..."
+                  name="destination_country"
+              >
+                <option></option>
+              </select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt27") }}</label>
+              <input v-model="destination_region" class="form-control form-control-solid" name="destination_region"
+                     type="text"/>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt28") }}</label><br>
+              <el-select v-model="selectClientMeetings" name="client_meetings" placeholder="Select...">
+                <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                <el-option label="No" value="no">{{ $t("No") }}</el-option>
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt28_1") }} ({{ company_country }})</label><br>
+              <el-select v-model="selectPlaceTasksPerformance" name="place_tasks_performance" placeholder="Select...">
+                <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                <el-option label="No" value="no">{{ $t("No") }}</el-option>
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt29") }}</label><br>
+              <el-select v-model="selectCrossBorderCommute" name="cross_border_commute" placeholder="Select...">
+                <el-option label="Yes" value="yes">{{ $t("Yes") }}</el-option>
+                <el-option label="No" value="no">{{ $t("No") }}</el-option>
+                <el-option label="I don't know" value="dont_know">{{ $t("txt31") }}</el-option>
+              </el-select>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt32") }} {{ destination_country || 'the destination country' }}
+                {{ $t("txt34") }}</label><br>
+              <input v-model="destination_before" class="form-control form-control-solid" name="destination_before"
+                     type="number"/>
+            </div>
+
+            <div class="fv-row mb-10">
+              <label class="form-label">{{ $t("txt33") }}</label><br>
+              <input v-model="other_country" class="form-control form-control-solid" name="other_country"
+                     type="number"/>
+            </div>
+
+          </div>
+          <!--begin::Step 1-->
+
+          <!--begin::Actions-->
+          <div class="d-flex flex-center">
+            <!--begin::Wrapper-->
+            <div>
+              <button class="btn btn-secondary mx-2" type="button" @click="back">
+                {{ $t("Back") }}
+              </button>
+              <button class="btn btn-primary" data-kt-stepper-action="submit" type="button" @click="submit">
                         <span class="indicator-label">
-                            {{$t("Submit")}}
+                            {{ $t("Submit") }}
                         </span>
-                        <span class="indicator-progress">
-                            {{$t("txt35")}} <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                <span class="indicator-progress">
+                            {{ $t("txt35") }} <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
                         </span>
-                    </button>
-                </div>
-                <!--end::Wrapper-->
+              </button>
             </div>
-            <!--end::Actions-->
+            <!--end::Wrapper-->
+          </div>
+          <!--end::Actions-->
         </form>
         <!--end::Form-->
 
@@ -107,10 +112,10 @@
 
 <script>
 /* global $ */
-import { defineComponent, onMounted } from "vue";
-import { setCurrentPageBreadcrumbs } from "@/core/helpers/breadcrumb";
-import { getIllustrationsPath } from "@/core/helpers/assets";
-import { useRouter } from "vue-router";
+import {defineComponent, onMounted} from "vue";
+import {setCurrentPageBreadcrumbs} from "@/core/helpers/breadcrumb";
+import {getIllustrationsPath} from "@/core/helpers/assets";
+import {useRouter} from "vue-router";
 import useUserService from "@/r_services/RService.js";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 // import $ from 'jquery';
@@ -140,6 +145,10 @@ export default defineComponent({
     // });
 
     useUserService.getUserData().then((data) => {
+      console.log(data);
+      if (data["type"] == 'self_employed') {
+        this.self_employed = true;
+      }
       if (data["company_details"] != null) {
         this.company_country = data["company_details"]["country"];
       }
@@ -149,16 +158,16 @@ export default defineComponent({
     /* eslint-disable */
     // @ts-expect-error
     $("#kt_daterangepicker_1").daterangepicker( // eslint-disable-line
-      {
-        opens: 'left'
-      }, function(start, end, label) {
-        const diffTime = Math.abs(end - start);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        that.diffDays = diffDays;
-        console.log("A new date selection was made: " + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD'));
-        that.startDate = start.format('YYYY-MM-DD');
-        that.endDate = end.format('YYYY-MM-DD');
-      }
+        {
+          opens: 'left'
+        }, function (start, end, label) {
+          const diffTime = Math.abs(end - start);
+          const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+          that.diffDays = diffDays;
+          console.log("A new date selection was made: " + start.format('YYYY-MM-DD') + ' to ' + end.format('YYYY-MM-DD'));
+          that.startDate = start.format('YYYY-MM-DD');
+          that.endDate = end.format('YYYY-MM-DD');
+        }
     );
     /* eslint-enable */
   },
@@ -167,6 +176,7 @@ export default defineComponent({
       router: {},
       diffDays: 0,
       company_country: "",
+      self_employed: false,
       destination_country: "",
       // destination_country_real: "",
       destination_region: "",
@@ -181,7 +191,7 @@ export default defineComponent({
       endDate: null,
     }
   },
-  methods: { 
+  methods: {
     submit() {
       var that = this;
       useUserService.createTrip({
@@ -194,7 +204,8 @@ export default defineComponent({
         "place_tasks_performance": this.selectPlaceTasksPerformance,
         "cross_border_commute": this.selectCrossBorderCommute,
         "destination_before": this.destination_before,
-        "other_country": this.other_country
+        "other_country": this.other_country,
+        "is_self_employed": this.self_employed
       }).then((data) => {
         console.log(data);
         if ("error" in data) {
@@ -217,7 +228,7 @@ export default defineComponent({
               confirmButton: "btn fw-bold btn-light-primary",
             },
           }).then(function () {
-            that.router.push({ name: "dashboard" });
+            that.router.push({name: "dashboard"});
           });
         } else {
           Swal.fire({
@@ -229,13 +240,13 @@ export default defineComponent({
               confirmButton: "btn fw-bold btn-light-primary",
             },
           }).then(function () {
-            that.router.push({ name: "dashboard" });
+            that.router.push({name: "dashboard"});
           });
         }
       });
     },
     back() {
-      this.router.push({ name: "dashboard" });
+      this.router.push({name: "dashboard"});
     }
   },
   setup() {
