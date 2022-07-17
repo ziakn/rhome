@@ -47,16 +47,15 @@
         <!--end::Breadcrumb-->
       </div>
       <!--end::Page title-->
- 
   
       <!--begin::Actions-->
       <div class="d-flex align-items-center py-3 py-md-1">
       </div>
       <!--end::Actions-->
 
-    <a @click="goBack" class="breadcrumb-item text-white btn btn-icon btn-info">
-      <i class='fas fa-arrow-left' @click="goBack" style='font-size:18px!important;color:white;opacity:99%;'></i>
-    </a>
+      <a @click="goBack" class="breadcrumb-item text-white btn btn-icon btn-info">
+        <i class='fas fa-arrow-left' @click="goBack" style='font-size:18px!important;color:white;opacity:99%;'></i>
+      </a>
     </div>
     <!--end::Container-->
   </div>
@@ -73,12 +72,6 @@ export default defineComponent({
     breadcrumbs: Array,
     title: String,
   },
-  data () {
-    return { 
-   
-    }
-  },
-
   mounted () {
     this.path = this.$route.path;
   },

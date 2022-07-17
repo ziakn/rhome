@@ -137,7 +137,7 @@
                     required
                     type="password"
                     value=""
-                    @keydown.enter="goNext"
+                    @keydown.enter="goNext(meta) "
                 />
 
                 <div class="fv-plugins-message-container">
@@ -539,7 +539,7 @@ export default defineComponent({
 
     function next_step() {
       step.value++;
-      console.log(schemas[step.value]);
+      console.log('scehma value', schemas[step.value]);
       this.stepper.goNext();
       console.log(step.value);
     }
@@ -693,8 +693,6 @@ export default defineComponent({
         }
         // that.data["company"] = that.company;
         // that.tableData1.push({"key": "Company", "value": that.company});
-        console.log('form ko data', that.data);
-        console.log('table ko data', that.tableData1);
       }
     });
     this.stepper.on("kt.stepper.previous", function (stepper_) {
@@ -738,8 +736,10 @@ export default defineComponent({
         }
       });
     },
-    goNext() {
-      this.stepper.goNext();
+    goNext(meta) {
+      if(meta.touched && meta.valid){
+        this.stepper.goNext();
+      }
     },
     capitalize(str) {
       return str.replace(/\b\w/g, function (l) {

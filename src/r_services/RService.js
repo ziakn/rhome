@@ -1,33 +1,37 @@
 // const IP = "http://127.0.0.1:5105";
 // const IP = "https://rhomeapi.overpassage.com";
-const IP = "https://dashboard.rhome.world/api/";
+// const IP = "https://dashboard.rhome.world/api/";
 // const IP = "https://api.ludi.coach";
 // const IP = "http://192.168.0.115:5105";
-// const IP = "http://127.0.0.1:5000";
+const IP = "http://127.0.0.1:5000";
+// const IP = "http://127.0.0.1:5111";
+
+import { VueCookieNext } from "vue-cookie-next";
 
 let cors = "cors";
-
-import {parseClassNames} from "@fullcalendar/core";
-import {VueCookieNext} from "vue-cookie-next";
-
 var isAuthenticated_ = false;
 var firstRun = true;
 var error = "";
 var userData = null;
 
-//export default class UserService {
-class UserService {
 
+class UserService {
   isAuthenticated() {
     return isAuthenticated_;
   }
 
+  getError() {
+    return error;
+  }
+
+  getIP() {
+    return IP;
+  }
+
   async getUserData() {
-    // console.log(firstRun, userData);
     if (firstRun || userData == null) {
       firstRun = false;
       await this.getUser();
-      // console.log("done getting");
       console;
     }
     return userData;
@@ -57,6 +61,7 @@ class UserService {
   }
 
   createCompany(data) {
+    console.log(data);
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -70,6 +75,7 @@ class UserService {
   }
 
   createEmployee(data) {
+    console.log(data)
     const requestOptions = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -78,6 +84,19 @@ class UserService {
       credentials: "include",
     };
     return fetch(IP + "/employees/create", requestOptions).then((res) =>
+      res.json()
+    );
+  }
+
+  createSelfEmployed(data) {
+    const requestOptions = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      mode: cors,
+      credentials: "include",
+    };
+    return fetch(IP + "/self-employed/create", requestOptions).then((res) =>
       res.json()
     );
   }
@@ -458,7 +477,6 @@ class UserService {
       mode: cors,
       credentials: "include",
     };
-    // console.log(requestOptions, "requestOptions")
     return fetch(IP + "/file_upload/" + trip_id, requestOptions).then((res) =>
       res.json()
     );
@@ -473,7 +491,5 @@ class UserService {
       .catch((err) => console.log(err));
   }
 }
-
-var useUserService = new UserService();
 
 export default new UserService();

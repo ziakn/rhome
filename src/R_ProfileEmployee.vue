@@ -153,7 +153,8 @@ export default defineComponent({
             key == "signatory_rights" ||
             key == "sales_role" ||
             key == "company" ||
-            key == "role"
+            key == "role" ||
+            key == "intelectual_property"
         ) {
 
           that.tableData1.push({

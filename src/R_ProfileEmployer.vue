@@ -70,7 +70,8 @@
                   <div
                       v-if="
                       kpi.key == 'Allowed Timezones' ||
-                      kpi.key == 'Disallowed Countries'
+                      kpi.key == 'Disallowed Countries' ||
+                      kpi.key == 'Legal Entity'
                     "
                   >
                     <span
@@ -166,7 +167,9 @@ export default defineComponent({
             key == "allowed_coming_home_span" ||
             key == "allowed_timezones" ||
             key == "disallowed_countries" ||
-            key == "other_rules"
+            key == "other_rules"||
+            key == "legal_entity" 
+
         ) {
           that.tableData2.push({
             key: that.capitalize(key.replaceAll("_", " ")),

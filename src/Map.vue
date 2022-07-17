@@ -1,7 +1,9 @@
 <template>
-  <div class="d-flex flex-column flex-row-fluid border mx-10 my-10" style="border-style: dotted">
-    <svg id="mapviz"></svg>
-  </div>
+
+<div class="d-flex flex-column flex-row-fluid border mx-10 my-10 w-60 p-3" style="border-style: dotted">
+
+        <svg id="mapviz" ></svg>
+    </div>
 </template>
 
 <script lang="js">
@@ -38,8 +40,14 @@ export default defineComponent({
       if (map_container != null) {
         map_container.innerHTML = "";
       }
+      // const width = 900;
+      // const height = 300;
 
+
+      //const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = 150;
       const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`), width = +svg.attr("width"), height = +svg.attr("height");
+      //const svg = d3.select("#mapviz").attr("viewBox", `-225 -225 450 450`).attr("width",width).attr("hight",hight);
+      //const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 3]);
       const projection = d3.geoMercator().scale(70).center([0, 20]).translate([width / 2, height / 2]);
 
       // d3.json("https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson").then(function (loadData) {
@@ -56,6 +64,12 @@ export default defineComponent({
           .attr('id', d => d.id)
           .attr("d", d3.geoPath().projection(projection))
           .attr("fill", function (d) {
+            // if country name is "United States of America"
+            // change it to "United States"
+            if(d.properties.name == "United States of America") {
+              d.properties.name = "United States"
+            }
+            
             for (var country of countries) {
               if (d.properties["name"] == country) {
                 var xsum = 0;
@@ -69,9 +83,9 @@ export default defineComponent({
                     return a[0].length - b[0].length;
                   });
                   coords = d.geometry.coordinates.pop()[0];
-                  if (country == "United States" || country == "United States of America") {
+                  /* if (country == "United States") {
                     coords = d.geometry.coordinates.pop()[0];
-                  }
+                  } */
                   if (country == "Antarctica") {
                     coords = d.geometry.coordinates.pop()[0];
                  }
@@ -150,7 +164,7 @@ export default defineComponent({
             .style('stroke', that.strokeColor)
             .style('fill', 'none')
             .style('stroke-width', that.strokeWidth)
-            .style('stroke-dasharray', that.StrokeDash)
+            .style('stroke-dasharray', that.StrokeDash)              
             .attr('d', function(datum) {
               var originXY = marker_coords[1];
               var destXY = marker_coords[0];

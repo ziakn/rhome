@@ -25,13 +25,6 @@
           'container-xxl': !contentWidthFluid,
         }"
       >
-        <!-- begin:: Aside Left -->
-        <KTAside
-          v-if="asideEnabled"
-          :lightLogo="themeLightLogo"
-          :darkLogo="themeDarkLogo"
-        />
-        <!-- end:: Aside Left -->
         <!-- begin:: Content Body -->
         <div class="content flex-row-fluid">
           <router-view />
@@ -44,55 +37,37 @@
   </div>
   <!-- end:: Body -->
   <KTScrollTop />
-  <KTMessengerDrawer />
-  <KTUserMenu />
-  <KTCreateApp />
-  <KTInviteFriendsModal />
 </template>
 
 <script lang="ts">
 import { defineComponent, computed, onMounted, watch, nextTick } from "vue";
 import { useStore } from "vuex";
 import { useRoute, useRouter } from "vue-router";
-import KTAside from "@/layout/aside/Aside.vue";
-import KTHeader from "@/layout/header/Header.vue";
-import KTFooter from "@/layout/footer/Footer.vue";
+import KTHeader from "@/Header.vue";
+import KTFooter from "@/Footer.vue";
 import HtmlClass from "@/core/services/LayoutService";
-import KTToolbar from "@/layout/toolbar/Toolbar.vue";
+import KTToolbar from "@/Toolbar.vue";
 import KTScrollTop from "@/layout/extras/ScrollTop.vue";
-import KTUserMenu from "@/layout/header/partials/ActivityDrawer.vue";
 import KTLoader from "@/components/Loader.vue";
-import KTCreateApp from "@/components/modals/wizards/CreateAppModal.vue";
-import KTInviteFriendsModal from "@/components/modals/general/InviteFriendsModal.vue";
-import KTMessengerDrawer from "@/layout/extras/MessengerDrawer.vue";
 import { Actions } from "@/store/enums/StoreEnums";
 import { MenuComponent } from "@/assets/ts/components";
 import { reinitializeComponents } from "@/core/plugins/keenthemes";
 import { removeModalBackdrop } from "@/core/helpers/dom";
 import {
-  toolbarDisplay,
   loaderEnabled,
   contentWidthFluid,
   loaderLogo,
-  asideEnabled,
   subheaderDisplay,
-  themeLightLogo,
-  themeDarkLogo,
 } from "@/core/helpers/config";
 import useUserService from "@/r_services/RService.js";
 
 export default defineComponent({
   name: "Layout",
   components: {
-    KTAside,
     KTHeader,
     KTFooter,
     KTToolbar,
     KTScrollTop,
-    KTCreateApp,
-    KTInviteFriendsModal,
-    KTUserMenu,
-    KTMessengerDrawer,
     KTLoader,
   },
   setup() {
@@ -139,9 +114,6 @@ export default defineComponent({
       () => {
         MenuComponent.hideDropdowns(undefined);
 
-        console.log("####");
-        console.log(route.path);
-
         if (route.path != "/about") {
           useUserService.getUserData().then(() => {
             if (!useUserService.isAuthenticated()) {
@@ -158,16 +130,12 @@ export default defineComponent({
     );
 
     return {
-      toolbarDisplay,
       loaderEnabled,
       contentWidthFluid,
       loaderLogo,
-      asideEnabled,
       subheaderDisplay,
       pageTitle,
       breadcrumbs,
-      themeLightLogo,
-      themeDarkLogo,
     };
   },
 });
@@ -177,7 +145,7 @@ export default defineComponent({
     position: absolute;
     top: 0;
     background-position: 0px 70%;
-    background-image: url(../../public/media/patterns/berge1.jpg);
+    background-image: url(../public/media/patterns/berge1.jpg);
     background-size: cover;
     height: 350px;
     width: 100%;
