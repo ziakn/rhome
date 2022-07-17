@@ -383,7 +383,7 @@
               <div class="fv-row mb-10">
                 <label class="form-label"
                   >{{$t("txt83")}}
-                  ...)</label
+                </label
                 >
                 <Field
                   type="text"
@@ -399,6 +399,16 @@
                   </div>
                 </div> -->
               </div>
+              <!-- Note for the employee -->
+              <div class="alert alert-dismissible bg-light-primary border border-primary border-dashed d-flex flex-column flex-sm-row w-100 p-5">
+                <div class="d-flex flex-column pe-0 pe-sm-10">
+                    <h5 class="mb-1 align-center"><b>Note</b></h5>
+                    <span class="w-100">
+                        {{$t("txt111")}}
+                    </span>
+                </div>
+              </div>
+              <!-- End of note -->
             </div>
             <!--begin::Step 1-->
 
@@ -818,5 +828,9 @@ export default defineComponent({
   border-radius: 0.475rem;
   box-shadow: inset 0 1px 2px rgb(0 0 0 / 8%);
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.align-center{
+  text-align: center;
 }
 </style>

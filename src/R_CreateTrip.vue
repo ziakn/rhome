@@ -73,7 +73,57 @@
                     <label class="form-label">{{$t("txt33")}}</label><br>
                     <input type="number" class="form-control form-control-solid" name="other_country" v-model="other_country"/>
                 </div>
+                <div class="fv-row mb-10">
+                    <label class="form-label">{{$t("quest1")}}</label><br>
+                    <input class="mt-2" type="radio" id="ans1" v-model="working_area" value="ans1">
+                    <label class="ml-5" for="html">{{$t("ans1")}}</label><br/>
+                    <input class="mt-2" type="radio" id="ans2" v-model="working_area" value="ans2">
+                    <label class="ml-5" for="html">{{$t("ans2")}}</label><br/>
+                    <input class="mt-2" type="radio" id="ans3" v-model="working_area" value="ans3">
+                    <label class="ml-5" for="html">{{$t("ans3")}}</label><br/>
+                    <input class="mt-2" type="radio" id="ans4" v-model="working_area" value="ans4">
+                    <label class="ml-5" for="html">{{$t("ans4")}}</label><br/>
+                    <input class="mt-2" type="radio" id="ans5" v-model="working_area" value="ans5">
+                    <label class="ml-5" for="html">{{$t("ans5")}}</label><br/>
+                </div>
+                <div class="fv-row mb-10">
+                    <label class="form-label">{{$t("quest2")}}</label><br>
+                    <el-select v-model="manager_check" placeholder="Select..." name="manager_check">
+                      <el-option data-bs-target="#showMangerEmail"
+                            data-bs-toggle="modal" href="#"
+                            label="Yes" value="yes">{{$t("Yes")}}</el-option>
+                      <el-option label="No" value="no">{{$t("No")}}</el-option>
+                    </el-select>
+                </div>
 
+                 <!-- email modal -->
+
+                  <div id="showMangerEmail" class="modal fade" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <!--begin::Close-->
+                          <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2"
+                               data-bs-dismiss="modal">
+                            <span class="svg-icon svg-icon-2x"></span>
+                          </div>
+                          <!--end::Close-->
+                        </div>
+
+                        <div class="modal-body">
+                          <label class="form-label">{{$t("txt110")}}</label><br>
+                          <input type="email" class="form-control form-control-solid" name="manager_email" v-model="manager_email"/>
+                        </div>
+
+                        <div class="modal-footer">
+                          <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{$t("Close")}}</button>
+                          <button class="btn btn-danger" data-bs-dismiss="modal" type="button">Submit
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- end of trip delete modal -->
             </div>
             <!--begin::Step 1-->
 
@@ -179,6 +229,9 @@ export default defineComponent({
       selectOtherCountry: "No",
       startDate: null,
       endDate: null,
+      working_area: "",
+      manager_check: "No",
+      manager_email: null
     }
   },
   methods: { 
@@ -194,7 +247,11 @@ export default defineComponent({
         "place_tasks_performance": this.selectPlaceTasksPerformance,
         "cross_border_commute": this.selectCrossBorderCommute,
         "destination_before": this.destination_before,
-        "other_country": this.other_country
+        "other_country": this.other_country,
+        "working_area": this.working_area,
+        "manager_check": this.manager_check,
+        "manager_email":this.manager_email
+
       }).then((data) => {
         console.log(data);
         if ("error" in data) {
@@ -249,3 +306,12 @@ export default defineComponent({
   },
 });
 </script>
+<style>
+.ml-5 {
+  margin-left: 5px;
+}
+
+.mt-5{
+  margin-top: 2px;
+}
+</style>

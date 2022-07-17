@@ -46,9 +46,24 @@
             <p v-if="status_ == 'Pending' ||status_ == 'Consultation'">{{$t("txt108")}}.</p>
             <p v-else>{{$t("txt107")}}</p>
           </div>
+          
         </div>
 
-        <div class="separator my-10"></div>
+        <div class="separator mb-10"></div>
+
+        <div
+          class="card text-left"
+          :class="widgetClasses"
+          style="max-width: 700px; margin: 0px auto"
+        >
+          <div class="card-header border-0 flex-column mb-10">
+            <h3 class="fw-bolder text-dark">{{$t("workingArea")}}: {{ $t(`${this.working_area}`) }}</h3>
+            <h3 class="fw-bolder text-dark mt-5">{{$t("lineManager")}}? {{ this.manager_check }}</h3>
+            <h3 v-if="`${(this.manager_check)}` == 'yes'" class="fw-bolder text-dark mt-5">{{$t("managerEmail")}}: {{ this.manager_email }}</h3>
+          </div>
+        </div>
+        
+        <div class="separator mb-10"></div>
 
         <R_Checklist :tripid="id_" />
         <div class="separator my-10"></div>
@@ -102,6 +117,9 @@ export default defineComponent({
       status_: "",
       startDate: null,
       endDate: null,
+      working_area:"",
+      manager_check: "",
+      manager_email: ""
     };
   },
   props: {
@@ -119,7 +137,7 @@ export default defineComponent({
     }
 
     useUserService.getTrip(this.id_).then((data) => {
-      console.log(data);
+      console.log(data, "data");
       this.company_country = data["company_country"];
       this.destination_country = data["destination_country"];
       this.destination_region = data["destination_region"];
@@ -129,6 +147,9 @@ export default defineComponent({
       this.selectDestinationBefore = data["destination_before"];
       this.selectOtherCountry = data["other_country"];
       this.status_ = data["status"];
+      this.working_area  =data["working_area"]
+      this.manager_check = data["manager_check"]
+      this.manager_email = data["manager_email"]
 
       this.$refs.map.load([this.destination_country, this.company_country], "");
 
@@ -271,5 +292,12 @@ export default defineComponent({
 .flex-break {
   flex-basis: 100%;
   height: 0;
+}
+
+.mt-5 {
+  margin-top: 5px;
+}
+.mb-10{
+  margin-bottom: 10px;
 }
 </style>
