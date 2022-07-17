@@ -70,7 +70,66 @@
       <div class="card-px text-center py-20 my-10 flex-center">
         <h2 class="fs-2x fw-bolder mb-10">{{ $t("WelcomeRhome") }}</h2>
 
-        <div class="card text-left" v-if="!this.isSelfEmployed">
+
+
+
+
+
+
+
+
+
+<div class="accordion accordion-icon-toggle" id="kt_accordion">
+          <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_tutorial_information">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_tutorial_information"
+                aria-expanded="true"
+                aria-controls="body_tutorial_information"
+              >
+                {{$t("tutorial")}}
+              </button>
+            </h2>
+            <div
+              id="body_tutorial_information"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_tutorial_information"
+            >
+              <div class="accordion-body">
+                <!--begin::Body-->
+                <div class="card-body py-3">
+                tutorial
+                </div>
+                <!--begin::Body-->
+              </div>
+            </div>
+          </div>
+          <!-- According section to show the files -->
+          <div class="accordion-item" >
+            <h2 class="accordion-header" id="header_trip_files">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_trip_files"
+                aria-expanded="true"
+                aria-controls="body_trip_files"
+              >
+              {{ $t("trip") }}
+              </button>
+            </h2>
+            <div
+              id="body_trip_files"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_trip_files"
+            >
+              <div class="accordion-body">
+                <!--begin::Body-->
+                <div class="card-body py-3">
+                          <div class="card text-left" v-if="!this.isSelfEmployed">
           <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
             <p class="pb-3" style="margin-left: 70px;">{{ $t("employeetutorial0") }}</p>
 
@@ -158,7 +217,33 @@
           </button>
         </div>
 
-        <!--begin::Table container-->
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- end of accordion item -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="header_calendar">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_calendar"
+                aria-expanded="true"
+                aria-controls="body_calendar"
+              >
+                {{$t("calendar")}}
+              </button>
+            </h2>
+            <div
+              id="body_calendar"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_calendar"
+            >
+              <div class="accordion-body">
+                <div class="card-body py-3">
+                     <!--begin::Table container-->
         <div v-if="this.tripsData1.length > 0" class="table-responsive" style="max-width: 700px; margin: 0 auto">
           <!--begin::Table-->
           <table
@@ -261,13 +346,28 @@
         </div>
         <!--end::Table container-->
         <div>
-          <v-calendar
-              ref="calendar"
-              :attributes="calendarAttrs"
-              :columns=4
-              :rows=3
-          />
+          <v-calendar ref="calendar"
+                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))" 
+                    :rows="rows_number"
+                    :columns=4 :attributes="calendarAttrs">
+                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))" 
+                    <!--:from-date="new Date(this.start_date.add(-30).days();)" :from-date="startOffsetdateString"/>-->
+                    <template v-slot:footer>
+                      <div class="bg-gray-100 text-center p-2 border-t rounded-b-lg">
+                        <button class="btn btn-primary text-white font-medium px-2 py-1 rounded hover:bg-blue-600"
+                          @click="resize">
+                          {{ $t("Resize") }}
+                        </button>
+                      </div>
+                    </template>
+                  </v-calendar>
         </div>
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
       </div>
     </div>
   </div>
@@ -287,6 +387,7 @@ export default defineComponent({
   components: {DashboardCount},
   data() {
     return {
+      rows_number: 1,
       isEmployer: true,
       isSelfEmployed: false,
       tableData1: [],
@@ -335,7 +436,12 @@ export default defineComponent({
     });
   },
   methods: {
-    rnd(a, b) {
+    resize() {
+      //resize button
+      if (this.rows_number == 2) {this.rows_number = 1;}
+      else {this.rows_number = 2;}
+    },
+    rnd (a, b) {
       return Math.floor((b - a + 1) * Math.random()) + a
     },
     rndElement(arr) {

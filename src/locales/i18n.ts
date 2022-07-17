@@ -237,6 +237,7 @@ const messages = {
     
     //src/DashboardEmployerListRequest
     txt42: "Pending trip requests",
+    ResidencyOfEmployee: "Residency of employee",
     txt43: "In total",
     Loading: "Loading",
     None: "None",
@@ -257,7 +258,7 @@ const messages = {
     txt52: "Citizenship (multiple possible)",
     CompanyRole: "Company Role",
     txt53: "Do you have signatory rights within your company?",
-    txt54: "Are you in a leadership role? (e.g. Managing Director)",
+    txt54: "Do you have a general commercial power of representation or are you a managing director?",
     txt55: "Are you in a sales role?",
     txt56: "Countries where you own property",
     txt57: "Countries you have close bonds with (e.g. family, estate, ..)",
@@ -322,11 +323,12 @@ const messages = {
     txt78: "Company you work for",
     txt79: "Citizenship (multiple possible)",
     txt80: "Do you have signatory rights within your company?",
-    txt81: "Are you in a leadership role? (e.g. Managing Director)",
+    txt81: "Do you have a general commercial power of representation or are you a managing director?",
     txt82: "Countries where you own property",
     txt83: "Countries you have close bonds with (e.g. family, estate, ..)",
     txt84: "Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
     txt85: "Anything else we should know?",
+    intelectualproperty: "Will you be creating intellectual property?",
 
 
     //src/Onboarding_Employer
@@ -340,6 +342,8 @@ const messages = {
     txt91: "Optional: If you have specific rules or an internal policy regarding remote work from abroad, specify them here.",
     txt92: "Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
     txt93: "Anything else we should know?",
+    companylegalentities: "Where does your company have legal entities?",
+
     
 
     
@@ -431,6 +435,11 @@ const messages = {
     a12: "We take you by your hand and show you your exact tasks to enable your remote work trip.",
     q13: "How will I report exception time (vacation, sick, and personal time) relevant for remote work?",
     a13: "We will ask you in case that is needed!",
+    tutorial: "Tutorial",
+    trip: "Trip",
+    calendar: "Calendar",
+
+
 
     
     
@@ -442,6 +451,8 @@ const messages = {
     
 
     notriprequests: "There are no trip requests and thus no statistics to show.",
+    Resize: "Resize",
+    UploadedFiles: "Uploaded Files",
 
     employeetutorial0: "Quick steps:",
     employeetutorial1: "Create a new trip below",
@@ -690,6 +701,7 @@ const messages = {
     txt43: "Insgesamt",
     Loading: "Loading",
     None: "Nichts",
+    ResidencyOfEmployee: "Wohnsitz des Arbeitnehmers",
     txt44: "Reiseanfragen in Beratung",
     txt45: "Insgesamt",
     requests: "Reiseanfragen",
@@ -771,11 +783,12 @@ const messages = {
     txt78: "Firma",
     txt79: "Staatsangehörigkeit (mehrere möglich)",
     txt80: "Haben Sie Unterschriftsrechte in Ihrer Firma?",
-    txt81: "Sind Sie in einer Führungsrolle? (z. B. Geschäftsführer)",
+    txt81: "Haben Sie Prokura oder sind Sie Geschäftsführer?",
     txt82: "Länder, in denen Sie Immobilien/Grundstücke besitzen",
     txt83: "Länder, zu denen Sie enge Bindungen haben (z.B. Familie, Nachlass, ..)",
     txt84: "Danke - das ist alles, was wir jetzt brauchen. Bitte überprüfen Sie Ihre Eingabe und klicken Sie auf „Senden“, um die Erstellung Ihres Kontos abzuschließen.",
     txt85: "Gibt es sonst noch etwas, das wir wissen sollten?",
+    intelectualproperty: "Schaffen Sie geistiges Eigentum??",
  
  
     //src/Onboarding_Employer
@@ -878,6 +891,9 @@ const messages = {
     a12: "Wir nehmen Sie mittels der Plattform an die Hand und zeigen Ihnen Ihre genauen Aufgaben, um Ihren Reisenantrag zu ermöglichen.",
     q13: "Wie melde ich Ausnahmezeiten (Urlaub, Krankheit und persönliche Zeit), die für meinen Reiseantrag relevant sind?",
     a13: "Wir werden Sie bei Bedarf fragen!",
+    tutorial: "Lernprogramm",
+    trip: "Reise",
+    calendar: "Kalender",
 
 
 
@@ -890,6 +906,8 @@ const messages = {
 
 
     notriprequests: "Es existieren noch keine Reiseanfragen.",
+    Resize: "Größe ändern",
+    UploadedFiles: "Hochgeladene Dateien",
 
     employeetutorial0: "Schnelle Schritte:",
     employeetutorial1: "Erstellen Sie eine neue Reiseanfrage mittels des Buttons unten",

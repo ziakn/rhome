@@ -155,7 +155,19 @@
                 <div class="separator my-10"></div>
 
                 <div class="d-flex flex-row px-8 mb-10" style="justify-content: space-around;">
-                  <v-calendar ref="calendar" :rows=1 :columns=4 :attributes="calendarAttrs" :locale="lang()" :from-date="new Date(this.start_date || new Date())" />
+                  <v-calendar ref="calendar" 
+                    :rows="rows_number"
+                    :columns=4 :attributes="calendarAttrs">
+                    <!--:from-date="new Date(this.start_date.add(-30).days();)" -->
+                    <template v-slot:footer>
+                      <div class="bg-gray-100 text-center p-2 border-t rounded-b-lg">
+                        <button class="btn btn-primary text-white font-medium px-2 py-1 rounded hover:bg-blue-600"
+                          @click="resize">
+                          {{ $t("Resize") }}
+                        </button>
+                      </div>
+                    </template>
+                  </v-calendar>
                 </div>
               </div>
             </div>
@@ -171,7 +183,7 @@
                 aria-expanded="true"
                 aria-controls="body_uploaded_files"
               >
-              {{ $t("uploadedfiles") }}
+                {{ $t("UploadedFiles") }}
               </button>
             </h2>
             <div
@@ -770,6 +782,7 @@ export default defineComponent({
   name: "approve_request",
   data() {
     return {
+      rows_number: 1,
       curr_todo: [null, null],
       cal_start_date: null,
       calendarAttrs: [
@@ -866,6 +879,11 @@ export default defineComponent({
     this.load();
   },
   methods: {
+    resize() {
+      //resize button
+      if (this.rows_number == 2) {this.rows_number = 1;}
+      else {this.rows_number = 2;}
+    },
     overallAmple(arr) {
       const setAmp = new Set(arr.map((item) => item.value));
       if (setAmp.has("RED")) {

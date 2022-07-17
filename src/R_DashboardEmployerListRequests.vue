@@ -22,7 +22,38 @@
           </div>
         </div>
       </div>
-      <Map ref="map"/>
+
+      <div id="kt_modal_1" class="modal fade" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 class="fow-bold">{{$t("Risk")}}</h3>
+              <!--begin::Close-->
+              <div aria-label="Close" class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal">
+                <span class="svg-icon svg-icon-2x"></span>
+              </div>
+              <!--end::Close-->
+            </div>
+
+            <div class="modal-body">
+              <p class="fs-5">
+                {{$t("txt49")}}
+                <router-link :to="'/approve_request/' + currentTripRequest.id">{{$t("here")}}</router-link>
+              </p>
+            </div>
+
+            <div class="modal-footer">
+              <button class="btn btn-light" data-bs-dismiss="modal" type="button">{{$t("Close")}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row w-100 d-flex justify-content-center ">
+          <div class="" style="display: block; width:75%;">
+            <Map ref="map" />
+          </div>
+        </div>
     </div>
   </div>
 </template>
