@@ -111,12 +111,13 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.FORGOT_PASSWORD](payload) {
-    return ApiService.post("forgot_password", payload)
-      .then(() => {
-        this.context.commit(Mutations.SET_ERROR, {});
+    return ApiService.post("/forgot-password", payload)
+      .then((data) => {
+        // this.context.commit(Mutations.SET_PASSWORD, data);
+        console.log(data);
       })
       .catch(({ response }) => {
-        this.context.commit(Mutations.SET_ERROR, response.data.errors);
+        // this.context.commit(Mutations.SET_ERROR, response.data.errors);
       });
   }
 
