@@ -19,7 +19,7 @@
       id="#kt_header_menu"
       data-kt-menu="true"
     >
-      <template v-for="(item, i) in MainMenuConfig" :key="i">
+      <template v-for="(item, i) in menucfg" :key="i">
         <template v-if="!item.heading">
           <template v-for="(menuItem, j) in item.pages" :key="j">
             <div v-if="!menuItem.external && menuItem.heading" class="menu-item me-lg-1" >
@@ -187,9 +187,25 @@ import MainMenuConfig from "@/core/config/MainMenuConfig";
 import { headerMenuIcons } from "@/core/helpers/config";
 import { version } from "@/core/helpers/documentation";
 
+import useUserService from "@/r_services/RService.js";
+
 export default defineComponent({
   name: "KTMenu",
   components: {},
+  data() {
+    return {
+      menucfg: MainMenuConfig
+    }
+  },
+  mounted() {
+      var that = this;
+      useUserService.getUserData().then((data) => {
+          this.userData = data;
+          if (data.type !== "company") {
+            that.menucfg[0].pages = MainMenuConfig[0].pages.filter(o => o["heading"] !== "Calendar")
+          }
+      });
+  },
   setup() {
     const { t, te } = useI18n();
     const route = useRoute();
