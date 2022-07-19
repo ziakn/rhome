@@ -96,7 +96,7 @@ export default defineComponent({
     useUserService.getUserData().then((data) => {
       that.employees = data["employees"];
     });
-    useUserService.getAllTrips().then((data) => {
+    useUserService.getAllTripsStatistics().then((data) => {
       that.list = data.data;
     });
   },
