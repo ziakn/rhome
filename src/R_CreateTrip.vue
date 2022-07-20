@@ -193,6 +193,9 @@ export default defineComponent({
       if (data["company_details"] != null) {
         this.company_country = data["company_details"]["country"];
       }
+      if (data["type"] == 'self_employed') {
+        this.self_employed = true;
+      }
     });
 
     var that = this;
@@ -218,6 +221,7 @@ export default defineComponent({
       diffDays: 0,
       company_country: "",
       destination_country: "",
+      self_employed: false,
       // destination_country_real: "",
       destination_region: "",
       destination_before: 0,
@@ -248,6 +252,7 @@ export default defineComponent({
         "cross_border_commute": this.selectCrossBorderCommute,
         "destination_before": this.destination_before,
         "other_country": this.other_country,
+        "is_self_employed": this.self_employed,
         "working_area": this.working_area,
         "manager_check": this.manager_check,
         "manager_email":this.manager_email
