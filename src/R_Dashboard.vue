@@ -101,7 +101,55 @@
               <div class="accordion-body">
                 <!--begin::Body-->
                 <div class="card-body py-3">
-                tutorial
+                    <div class="card text-left" v-if="!this.isSelfEmployed">
+                      <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
+                        <p class="pb-3" style="margin-left: 70px;">{{ $t("employeetutorial0") }}</p>
+
+                        <div class="timeline-label" style="margin: 0 auto;">
+                          <div class="timeline-item">
+                            <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                            <div class="timeline-badge">
+                              <i class="fa fa-genderless text-primary fs-1"></i>
+                            </div>
+                            <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
+                              {{ $t("employeetutorial1") }}
+                            </div>
+                          </div>
+
+                          <div class="timeline-item">
+                            <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                            <div class="timeline-badge">
+                              <i class="fa fa-genderless text-primary fs-1"></i>
+                            </div>
+                            <div class="timeline-content d-flex">
+                            <span class="fw-bolder text-gray-800 ps-3">
+                              {{ $t("employeetutorial2") }}
+                            </span>
+                            </div>
+                          </div>
+
+                          <div class="timeline-item">
+                            <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                            <div class="timeline-badge">
+                              <i class="fa fa-genderless text-primary fs-1"></i>
+                            </div>
+                            <div class="timeline-content fw-bolder text-gray-800 ps-3">
+                              {{ $t("employeetutorial3") }}
+                            </div>
+                          </div>
+
+                          <div class="timeline-item">
+                            <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
+                            <div class="timeline-badge">
+                              <i class="fa fa-genderless text-primary fs-1"></i>
+                            </div>
+                            <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
+                              {{ $t("employeetutorial4") }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                 </div>
                 <!--begin::Body-->
               </div>
@@ -129,55 +177,6 @@
               <div class="accordion-body">
                 <!--begin::Body-->
                 <div class="card-body py-3">
-                          <div class="card text-left" v-if="!this.isSelfEmployed">
-          <div class="card-body pt-5 pb-15" style="margin: 0 auto; text-align: left!important;">
-            <p class="pb-3" style="margin-left: 70px;">{{ $t("employeetutorial0") }}</p>
-
-            <div class="timeline-label" style="margin: 0 auto;">
-              <div class="timeline-item">
-                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-                <div class="timeline-badge">
-                  <i class="fa fa-genderless text-primary fs-1"></i>
-                </div>
-                <div class="fw-mormal timeline-content fw-bolder text-gray ps-3">
-                  {{ $t("employeetutorial1") }}
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-                <div class="timeline-badge">
-                  <i class="fa fa-genderless text-primary fs-1"></i>
-                </div>
-                <div class="timeline-content d-flex">
-                <span class="fw-bolder text-gray-800 ps-3">
-                  {{ $t("employeetutorial2") }}
-                </span>
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-                <div class="timeline-badge">
-                  <i class="fa fa-genderless text-primary fs-1"></i>
-                </div>
-                <div class="timeline-content fw-bolder text-gray-800 ps-3">
-                  {{ $t("employeetutorial3") }}
-                </div>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-label fw-bolder text-gray-800 fs-6"></div>
-                <div class="timeline-badge">
-                  <i class="fa fa-genderless text-primary fs-1"></i>
-                </div>
-                <div class="timeline-content fw-mormal fw-bolder text-gray ps-3">
-                  {{ $t("employeetutorial4") }}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <div
             v-if="company_missing && !this.isSelfEmployed"
@@ -217,32 +216,6 @@
           </button>
         </div>
 
-                </div>
-              </div>
-            </div>
-
-          </div>
-          <!-- end of accordion item -->
-          <div class="accordion-item">
-            <h2 class="accordion-header" id="header_calendar">
-              <button
-                class="accordion-button fs-4 fw-bold"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#body_calendar"
-                aria-expanded="true"
-                aria-controls="body_calendar"
-              >
-                {{$t("calendar")}}
-              </button>
-            </h2>
-            <div
-              id="body_calendar"
-              class="accordion-collapse collapse show"
-              aria-labelledby="header_calendar"
-            >
-              <div class="accordion-body">
-                <div class="card-body py-3">
                      <!--begin::Table container-->
         <div v-if="this.tripsData1.length > 0" class="table-responsive" style="max-width: 700px; margin: 0 auto">
           <!--begin::Table-->
@@ -345,6 +318,34 @@
           <!--end::Table-->
         </div>
         <!--end::Table container-->
+
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <!-- end of accordion item -->
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="header_calendar">
+              <button
+                class="accordion-button fs-4 fw-bold"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#body_calendar"
+                aria-expanded="true"
+                aria-controls="body_calendar"
+              >
+                {{$t("calendar")}}
+              </button>
+            </h2>
+            <div
+              id="body_calendar"
+              class="accordion-collapse collapse show"
+              aria-labelledby="header_calendar"
+            >
+              <div class="accordion-body">
+                <div class="card-body py-3">
         <div>
           <v-calendar ref="calendar"
                     :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))"

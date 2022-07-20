@@ -203,6 +203,18 @@ const messages = {
     txt34: "before in the last 12 months?",
     Back: "Back",
     txt35: "Please wait...",
+    quest1:"Where will you be working?",
+    ans1: "In a rented apartment",
+    ans2: "In my holiday home",
+    ans3: "In offices of my company",
+    ans4: "In a dedicated offices/at a dedicated desk I rented there",
+    ans5: "Company is paying for a co-working space",
+    quest2: "Did you check with your direct line manager?",
+    txt110: "Please, Enter the email address of Line Manger.",
+    workingArea: "Workspace",
+    lineManager: "Check with Line Manager",
+    managerEmail: "Line Manager's Email",
+
 
 
     //src/Dashboard
@@ -325,9 +337,10 @@ const messages = {
     txt80: "Do you have signatory rights within your company?",
     txt81: "Do you have a general commercial power of representation or are you a managing director?",
     txt82: "Countries where you own property",
-    txt83: "Countries you have close bonds with (e.g. family, estate, ..)",
+    txt83: "Countries you have close bonds with (e.g. family, estate, ...)",
     txt84: "Thank you - this is all we need for now. Please review your input, and click submit to finish creating your account.",
     txt85: "Anything else we should know?",
+    txt111: "This information remains only for rhome. We only need this information to investigate the case - nothing is passed on to the employer",
     intelectualproperty: "Will you be creating intellectual property?",
 
 
@@ -664,6 +677,8 @@ const messages = {
     txt34: "in den letzten 12 Monaten?",
     Back: "Zurück",
     txt35: "Warten Sie...",
+
+
 
 
     //src/Dashboard

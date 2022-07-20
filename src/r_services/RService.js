@@ -160,6 +160,13 @@ class UserService {
     }).then((res) => res.json());
   }
 
+  getAllTripStatistics() {
+    return fetch(IP + "/company/tripstatistics", {
+      mode: cors,
+      credentials: "include",
+    }).then((res) => res.json());
+  }
+
   getAllTrips() {
     return fetch(IP + "/company/trips", {
       mode: cors,

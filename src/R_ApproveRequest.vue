@@ -117,6 +117,8 @@
                     <p><b>{{$t("AmountOfDays")}}</b>: {{ this.diffDays }}</p>
                     <p><b>{{$t("TimeDifferenceToHQ")}}</b>: {{ this.tz_diff }} {{$t("hours")}}</p>
                     <p><b>EU</b>: {{ this.is_eu }}</p>
+                    <p><b>{{$t("lineManager")}}?</b> {{ this.manager_check }}</p>
+                    <p v-if="`${(this.manager_check)}` == 'yes'"><b>{{$t("managerEmail")}}</b>: {{ this.manager_email }}</p>
 
                     <div id="kt_docs_vistimeline_basic"></div>
                     <br /><br />
@@ -818,6 +820,8 @@ export default defineComponent({
       startDate: null,
       endDate: null,
       table_infos: [],
+      manager_check: "",
+      manager_email: "",
       table_internal_policy: [
         { "key": "-", "value": "-" }
       ],
@@ -853,6 +857,7 @@ export default defineComponent({
       ],
       setStatusValue:'',
     }
+    
   },
   props: {
     id_: {
@@ -922,6 +927,8 @@ export default defineComponent({
         this.todos = data["todos"];
         this.tz_diff = data["tz_diff"];
         this.a1status = data["a1status"];
+        this.manager_check = data["manager_check"]
+        this.manager_email = data["manager_email"]
         this.is_eu = "No";
         if (data["is_eu"]) {
           this.is_eu = "Yes"
