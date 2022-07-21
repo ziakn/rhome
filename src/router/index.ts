@@ -223,6 +223,18 @@ const routes: Array<RouteRecordRaw> = [
               component: () =>
                 import("@/views/crafted/authentication/basic-flow/PasswordReset.vue"),
             },
+            {
+                path: "/new-password",
+                component: () =>
+                    import("@/views/crafted/authentication/basic-flow/ChangePassword.vue"),
+                children: [
+                    {
+                        path: "/password-reset/:guid",
+                        name: "new-password",
+                        component: () => import("@/views/crafted/authentication/basic-flow/ChangePassword.vue"),
+                    }
+                ]
+            },
         ],
     },
 
