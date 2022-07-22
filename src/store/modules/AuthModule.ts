@@ -122,6 +122,19 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
   }
 
   @Action
+  [Actions.RESET_PASSWORD](payload) {
+    console.log(payload);
+    return ApiService.post("/reset-password", payload)
+        .then((data) => {
+          // this.context.commit(Mutations.SET_PASSWORD, data);
+          console.log(data);
+        })
+        .catch(({ response }) => {
+          // this.context.commit(Mutations.SET_ERROR, response.data.errors);
+        });
+  }
+
+  @Action
   [Actions.VERIFY_AUTH](payload) {
     if (JwtService.getToken()) {
       ApiService.setHeader();

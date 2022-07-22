@@ -455,18 +455,6 @@ class UserService {
   }
 
   // ----
-  resetPassword(data) {
-    const requestOptions = {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-      mode: cors,
-      credentials: "include",
-    };
-    return fetch(IP + "/accounts/changepassword", requestOptions).then((res) =>
-        res.json()
-    );
-  }
 
   getColorsCookie() {
     return VueCookieNext.getCookie("colortheme");

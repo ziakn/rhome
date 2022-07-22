@@ -83,6 +83,9 @@ import {defineComponent, ref, watchEffect} from "vue";
 import { Field, Form } from "vee-validate";
 import { useStore } from "vuex";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
+import {useRouter} from "vue-router";
+import RService from "@/r_services/RService";
+import {Actions} from "@/store/enums/StoreEnums";
 
 export default defineComponent({
   name: "new-password",
@@ -93,14 +96,14 @@ export default defineComponent({
 
   setup() {
     const dataList = ref({
-      currentPassword: null,
-      newPassword: null,
-      verifyPassword: null,
+      newPassword: '',
+      verifyPassword: '',
     });
     const msg = ref({
       passwordNotification: '',
     });
-
+    const store = useStore();
+    const router = useRouter();
     const validatePassword = () => {
           if((dataList.value.newPassword != dataList.value.verifyPassword) )
           {
@@ -110,12 +113,11 @@ export default defineComponent({
             msg.value.passwordNotification = '';
           }
     }
+    const submitButton = ref<HTMLButtonElement | null>(null);
 
     watchEffect(() => {
       validatePassword();
     })
-
-    const submitButton = ref<HTMLButtonElement | null>(null);
 
     //Form submit function
     const onSubmitResetPassword = async (values) => {
@@ -126,7 +128,11 @@ export default defineComponent({
       //eslint-disable-next-line
       if((dataList.value?.newPassword.length > 0 && dataList.value?.verifyPassword.length > 0) && (dataList.value.newPassword == dataList.value.verifyPassword ))
       {
-        console.log('hellooo');
+        let guid = router.currentRoute.value.params.guid ;
+
+        await store.dispatch(Actions.RESET_PASSWORD, {...values, guid: guid});
+
+        console.log(router.currentRoute.value.params.guid);
       }
 
         submitButton.value?.removeAttribute("data-kt-indicator");
