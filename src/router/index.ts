@@ -77,6 +77,11 @@ const routes: Array<RouteRecordRaw> = [
                 name: "import",
                 component: () => import("@/ImportData.vue"),
             },
+            {
+                path: "/calendar",
+                name: "calendar",
+                component: () => import("@/R_Calendar.vue"),
+            },
         ],
     },
 
