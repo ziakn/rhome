@@ -130,7 +130,34 @@ export default defineComponent({
       {
         let guid = router.currentRoute.value.params.guid ;
 
-        await store.dispatch(Actions.RESET_PASSWORD, {...values, guid: guid});
+        await store.dispatch(Actions.RESET_PASSWORD, {...values, guid: guid})
+        const [errorName] = Object.keys(store.getters.getErrors);
+        const error = store.getters.getErrors[errorName];
+
+        if (!error) {
+          Swal.fire({
+            text: "Password reset successfully. Please login with new password.",
+            icon: "success",
+            buttonsStyling: false,
+            confirmButtonText: "Ok, got it!",
+            customClass: {
+              confirmButton: "btn fw-bold btn-light-primary",
+            },
+          });
+          setTimeout(() => {
+            router.push('/sign-in');
+          }, 2000);
+        } else {
+          Swal.fire({
+            text: error[0],
+            icon: "error",
+            buttonsStyling: false,
+            confirmButtonText: "Try again!",
+            customClass: {
+              confirmButton: "btn fw-bold btn-light-danger",
+            },
+          });
+        }
 
         console.log(router.currentRoute.value.params.guid);
       }
