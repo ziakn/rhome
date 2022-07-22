@@ -16,6 +16,13 @@ const DocMenuConfig = [
         external: false
       },
       {
+        heading: "Calendar",
+        route: "/calendar",
+        svgIcon: "media/icons/duotune/general/gen003.svg",
+        fontIcon: "bi-layers",
+        external: false
+      },
+      {
         heading: "FAQ",
         route: "/faq",
         svgIcon: "media/icons/duotune/general/gen003.svg",
