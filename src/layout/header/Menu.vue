@@ -27,8 +27,12 @@
                 class="menu-link"
                 :to="menuItem.route"
                 active-class="active"
+                
               >
-                <span class="menu-title">{{
+                <span class="menu-title" v-if="this.isEmployer && (menuItem.heading =='ImportData')">{{
+                  translate(menuItem.heading)
+                }}</span>
+                  <span class="menu-title" v-else>{{
                   translate(menuItem.heading)
                 }}</span>
               </router-link>
@@ -186,10 +190,17 @@ import { useI18n } from "vue-i18n/index";
 import MainMenuConfig from "@/core/config/MainMenuConfig";
 import { headerMenuIcons } from "@/core/helpers/config";
 import { version } from "@/core/helpers/documentation";
+import useUserService from "@/r_services/RService.js";
+
 
 export default defineComponent({
   name: "KTMenu",
   components: {},
+    data() {
+    return {
+      isEmployer: false,
+    }
+  },
   setup() {
     const { t, te } = useI18n();
     const route = useRoute();
@@ -213,6 +224,15 @@ export default defineComponent({
       translate,
       version,
     };
+  },
+    async mounted() {
+    var that = this;
+    useUserService.getUserData().then((data) => {
+      that.isEmployer = data["type"] == "company";
+    });
+   
+  
+  
   },
 });
 </script>
