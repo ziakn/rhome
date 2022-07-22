@@ -194,17 +194,11 @@ export default defineComponent({
   components: {},
   data() {
     return {
-      menucfg: MainMenuConfig
+      menucfg: [],
     }
   },
-  mounted() {
-      var that = this;
-      useUserService.getUserData().then((data) => {
-          this.userData = data;
-          if (data.type !== "company") {
-            that.menucfg[0].pages = MainMenuConfig[0].pages.filter(o => o["heading"] !== "Calendar")
-          }
-      });
+  async mounted() {
+    this.menucfg = await useUserService.getUserData().then((data) => data.type !== "company" ? MainMenuConfig[0].pages.filter(o => o["heading"] !== "Calendar") : MainMenuConfig);           
   },
   setup() {
     const { t, te } = useI18n();
