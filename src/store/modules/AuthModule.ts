@@ -114,7 +114,6 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
     return ApiService.post("/forgot-password", payload)
       .then((data) => {
         if ("error" in data) {
-          console.log("error error chaaaa ", data);
           this.context.commit(Mutations.SET_ERROR, {0: data["error"]});
         }
       })
@@ -125,14 +124,14 @@ export default class AuthModule extends VuexModule implements UserAuthInfo {
 
   @Action
   [Actions.RESET_PASSWORD](payload) {
-    console.log(payload);
     return ApiService.post("/reset-password", payload)
-        .then((data) => {
-          console.log(data);
+        .then((res) => {
+          if ("error" in res.data) {
+            this.context.commit(Mutations.SET_ERROR, {0: res.data["error"]});
+          }
         })
         .catch(({ response }) => {
-          console.log(response.data.error)
-          this.context.commit(Mutations.SET_ERROR, response.data.error);
+          this.context.commit(Mutations.SET_ERROR, response.data.errors);
         });
   }
 
