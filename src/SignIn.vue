@@ -3,10 +3,10 @@
   <div class="w-lg-500px bg-white rounded shadow-sm p-10 p-lg-15 mx-auto">
     <!--begin::Form-->
     <Form
-      class="form w-100"
-      id="kt_login_signin_form"
-      @submit="onSubmitLogin"
-      :validation-schema="login"
+        id="kt_login_signin_form"
+        :validation-schema="login"
+        class="form w-100"
+        @submit="onSubmitLogin"
     >
       <!--begin::Heading-->
       <div class="text-center mb-10">
@@ -25,15 +25,15 @@
 
         <!--begin::Input-->
         <Field
-          class="form-control form-control-lg form-control-solid"
-          type="text"
-          name="email"
-          autocomplete="off"
+            autocomplete="off"
+            class="form-control form-control-lg form-control-solid"
+            name="email"
+            type="text"
         />
         <!--end::Input-->
         <div class="fv-plugins-message-container">
           <div class="fv-help-block">
-            <ErrorMessage name="email" />
+            <ErrorMessage name="email"/>
           </div>
         </div>
       </div>
@@ -45,29 +45,29 @@
         <div class="d-flex flex-stack mb-2">
           <!--begin::Label-->
           <label class="form-label fw-bolder text-dark fs-6 mb-0"
-            >Password</label
+          >Password</label
           >
           <!--end::Label-->
 
           <!--begin::Link-->
-          <!--<router-link to="/password-reset" class="link-primary fs-6 fw-bolder">
+          <router-link class="link-primary fs-6 fw-bolder" to="/password-reset">
             Forgot Password ?
-          </router-link>-->
+          </router-link>
           <!--end::Link-->
         </div>
         <!--end::Wrapper-->
 
         <!--begin::Input-->
         <Field
-          class="form-control form-control-lg form-control-solid"
-          type="password"
-          name="password"
-          autocomplete="off"
+            autocomplete="off"
+            class="form-control form-control-lg form-control-solid"
+            name="password"
+            type="password"
         />
         <!--end::Input-->
         <div class="fv-plugins-message-container">
           <div class="fv-help-block">
-            <ErrorMessage name="password" />
+            <ErrorMessage name="password"/>
           </div>
         </div>
       </div>
@@ -77,17 +77,17 @@
       <div class="text-center">
         <!--begin::Submit button-->
         <button
-          type="submit"
-          ref="submitButton"
-          id="kt_sign_in_submit"
-          class="btn btn-lg btn-primary w-100 mb-5"
+            id="kt_sign_in_submit"
+            ref="submitButton"
+            class="btn btn-lg btn-primary w-100 mb-5"
+            type="submit"
         >
           <span class="indicator-label"> Continue </span>
 
           <span class="indicator-progress">
             Please wait...
             <span
-              class="spinner-border spinner-border-sm align-middle ms-2"
+                class="spinner-border spinner-border-sm align-middle ms-2"
             ></span>
           </span>
         </button>
@@ -95,24 +95,16 @@
 
         <!--begin::Link-->
         <div class="d-flex align-items-center mb-4 mt-4">
-            <div class="border-bottom border-gray-300 mw-50 w-100"></div>
-            <!--<span class="fw-bold text-gray-400 fs-7 mx-10">New here?</span>-->
-            <div class="border-bottom border-gray-300 mw-50 w-100"></div>
+          <div class="border-bottom border-gray-300 mw-50 w-100"></div>
+          <!--<span class="fw-bold text-gray-400 fs-7 mx-10">New here?</span>-->
+          <div class="border-bottom border-gray-300 mw-50 w-100"></div>
         </div>
 
         <div class="text-gray-400 fw-bold fs-4">
-          <router-link to="/onboarding_employer" class="link-primary fw-bolder">
-              Create a <mark>Company</mark> Account
-          </router-link>
-
-          <div class="d-flex align-items-center mb-3 mt-3">
-              <div class="mw-50 w-100"></div>
-              <span class="fw-bold text-gray-400 fs-7 mx-2">OR</span>
-              <div class="mw-50 w-100"></div>
-          </div>
-
-          <router-link to="/onboarding_employee" class="link-primary fw-bolder">
-              Create an <mark>Employee</mark> Account
+          <router-link class="link-primary fw-bolder" to="/onboarding_employer">
+            Create a
+            <mark>Company</mark>
+            Account
           </router-link>
 
           <div class="d-flex align-items-center mb-3 mt-3">
@@ -121,8 +113,22 @@
             <div class="mw-50 w-100"></div>
           </div>
 
-          <router-link to="/onboarding_self_employed" class="link-primary fw-bolder">
-            Create a <mark>Self Employed</mark> Account
+          <router-link class="link-primary fw-bolder" to="/onboarding_employee">
+            Create an
+            <mark>Employee</mark>
+            Account
+          </router-link>
+
+          <div class="d-flex align-items-center mb-3 mt-3">
+            <div class="mw-50 w-100"></div>
+            <span class="fw-bold text-gray-400 fs-7 mx-2">OR</span>
+            <div class="mw-50 w-100"></div>
+          </div>
+
+          <router-link class="link-primary fw-bolder" to="/onboarding_self_employed">
+            Create a
+            <mark>Self Employed</mark>
+            Account
           </router-link>
         </div>
         <!--end::Link-->
@@ -136,11 +142,11 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
-import { ErrorMessage, Field, Form } from "vee-validate";
-import { Actions } from "@/store/enums/StoreEnums";
-import { useStore } from "vuex";
-import { useRouter } from "vue-router";
+import {defineComponent, ref} from "vue";
+import {ErrorMessage, Field, Form} from "vee-validate";
+import {Actions} from "@/store/enums/StoreEnums";
+import {useStore} from "vuex";
+import {useRouter} from "vue-router";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
 import * as Yup from "yup";
 import useUserService from "@/r_services/RService.js";
@@ -175,7 +181,7 @@ export default defineComponent({
       await useUserService.loginUser(values);
 
       if (useUserService.isAuthenticated()) {
-        router.push({ name: "dashboard" });
+        router.push({name: "dashboard"});
       } else {
         Swal.fire({
           text: useUserService.getError(),

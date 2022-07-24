@@ -11,6 +11,7 @@ enum Actions {
   REGISTER = "register",
   UPDATE_USER = "updateUser",
   FORGOT_PASSWORD = "forgotPassword",
+  RESET_PASSWORD = "resetPassword",
   SET_BREADCRUMB_ACTION = "setBreadcrumbAction",
 }
 
@@ -21,6 +22,7 @@ enum Mutations {
   SET_AUTH = "setAuth",
   SET_USER = "setUser",
   SET_PASSWORD = "setPassword",
+  SET_NEW_PASSWORD = "setNewPassword",
   SET_ERROR = "setError",
   SET_BREADCRUMB_MUTATION = "setBreadcrumbMutation",
   SET_LAYOUT_CONFIG = "setLayoutConfig",

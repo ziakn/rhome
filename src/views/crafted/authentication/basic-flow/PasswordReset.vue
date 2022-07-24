@@ -58,7 +58,7 @@
         </button>
 
         <router-link
-          to="/sign-up"
+          to="/sign-in"
           class="btn btn-lg btn-light-primary fw-bolder"
           >Cancel</router-link
         >
@@ -77,6 +77,7 @@ import { useStore } from "vuex";
 import * as Yup from "yup";
 import { Actions } from "@/store/enums/StoreEnums";
 import Swal from "sweetalert2/dist/sweetalert2.min.js";
+import {useRouter} from "vue-router";
 
 export default defineComponent({
   name: "password-reset",
@@ -87,6 +88,7 @@ export default defineComponent({
   },
   setup() {
     const store = useStore();
+    const router = useRouter();
 
     const submitButton = ref<HTMLButtonElement | null>(null);
 
@@ -111,7 +113,7 @@ export default defineComponent({
 
       if (!error) {
         Swal.fire({
-          text: "You have successfully logged in!",
+          text: "Thanks! If your email address match, you'll get an email with a link to reset your password shortly.",
           icon: "success",
           buttonsStyling: false,
           confirmButtonText: "Ok, got it!",
@@ -119,6 +121,9 @@ export default defineComponent({
             confirmButton: "btn fw-bold btn-light-primary",
           },
         });
+        setTimeout(() => {
+          router.push('/sign-in');
+        }, 2000);
       } else {
         Swal.fire({
           text: error[0],

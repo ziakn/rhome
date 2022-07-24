@@ -2,7 +2,7 @@
 
   <div v-if="this.isEmployer || this.isSelfEmployed " class="row g-5 g-xl-8 mb-8">
     <DashboardCount
-        :count="this.tableData2.length"
+        :count="this.isSelfEmployed ? this.tripsData1.length : this.tableData2.length"
         bg-color="bg-success"
         svg-path="/media/icons2/stockholm/Map/Compass.svg"
         :titlei18n="!this.isSelfEmployed ?  'Requests' : 'Assessments'"
@@ -348,10 +348,10 @@
                 <div class="card-body py-3">
         <div>
           <v-calendar ref="calendar"
-                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))" 
+                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))"
                     :rows="rows_number"
                     :columns=4 :attributes="calendarAttrs">
-                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))" 
+                    :from-date="new Date(new Date().setDate(new Date(this.start_date).getDate() - 32))"
                     <!--:from-date="new Date(this.start_date.add(-30).days();)" :from-date="startOffsetdateString"/>-->
                     <template v-slot:footer>
                       <div class="bg-gray-100 text-center p-2 border-t rounded-b-lg">
@@ -417,6 +417,7 @@ export default defineComponent({
       that.tableData2 = data || [];
     });
     useUserService.getTrips().then((data) => {
+      console.log('aile ko data', data);
       that.tripsData1 = data || [];
       for (let i in data) {
         let col = this.rndElement(this.colors)

@@ -217,12 +217,24 @@ const routes: Array<RouteRecordRaw> = [
             //   component: () =>
             //     import("@/views/crafted/authentication/basic-flow/SignUp.vue"),
             // },
-            // {
-            //   path: "/password-reset",
-            //   name: "password-reset",
-            //   component: () =>
-            //     import("@/views/crafted/authentication/basic-flow/PasswordReset.vue"),
-            // },
+            {
+              path: "/password-reset",
+              name: "password-reset",
+              component: () =>
+                import("@/views/crafted/authentication/basic-flow/PasswordReset.vue"),
+            },
+            {
+                path: "/new-password",
+                component: () =>
+                    import("@/views/crafted/authentication/basic-flow/NewPassword.vue"),
+                children: [
+                    {
+                        path: "/new-password/:guid",
+                        name: "new-password",
+                        component: () => import("@/views/crafted/authentication/basic-flow/NewPassword.vue"),
+                    }
+                ]
+            },
         ],
     },
 

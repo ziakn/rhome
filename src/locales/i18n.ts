@@ -89,7 +89,6 @@ const messages = {
     NEnabled: "Enabled",
     Reset: "Reset",
     Apply: "Apply",
-    
 
 
     //components/dropdown/Dropdown2
@@ -215,7 +214,8 @@ const messages = {
     workingArea: "Workspace",
     lineManager: "Check with Line Manager",
     managerEmail: "Line Manager's Email",
-    
+
+
 
     //src/Dashboard
     Requests: "Requests",
@@ -235,8 +235,8 @@ const messages = {
     FileName: "Filename",
     txt41: "Are you sure want to delete this trip?",
     DeleteTrip: "Delete trip",
-    
-    
+
+
     //src/DashboardEmployerListEmplo...
     InTotal: "In total",
     employees: "employees",
@@ -245,8 +245,8 @@ const messages = {
     Residency: "Residency",
     PlaceOfEmployment: "Place of employment",
     Role: "Role",
-    
-    
+
+
     //src/DashboardEmployerListRequest
     txt42: "Pending trip requests",
     ResidencyOfEmployee: "Residency of employee",
@@ -263,8 +263,8 @@ const messages = {
     txt49: "This request is considered high risk, find out why it is, and what to do to fix it in the checklist",
     here: "[here]",
     txt50: "This request is considered high risk, find out why it is, and what to do to fix it in the checklist",
-    
-    
+
+
     //src/EditProfileEmployee
     txt51: "Company you work for",
     txt52: "Citizenship (multiple possible)",
@@ -307,8 +307,8 @@ const messages = {
     txt72: "How many days have you been in another country in the last 12 months?",
     Update: "Update",
     PleaseWait: "Please wait",
-    
-    
+
+
     //src/Faq
     txt73: "Frequently Asked Questions",
 
@@ -325,8 +325,8 @@ const messages = {
     txt75: "Invite an employee of your organization to join rhome",
     txt76: "After a successful signup, the employee will show up in the",
     txt77: "general list of employees",
-    
-    
+
+
     //src/Onboarding_Employee
     Persona: "Persona",
     Review: "Review",
@@ -357,9 +357,9 @@ const messages = {
     txt93: "Anything else we should know?",
     companylegalentities: "Where does your company have legal entities?",
 
-    
 
-    
+
+
     //src/Onboarding_Rhomer_iframe
     txt94: "Where are you going?",
     txt95: "We will help you plan the trip from 0 to 100.",
@@ -379,8 +379,8 @@ const messages = {
     AboutMe: "About me",
     LocationDetails: "Location Details",
     EmploymentDetails: "Employment Details",
-    
-    
+
+
     //src/ProfileEmployer
     CompanyDetails: "Company Details",
     CompanyRules: "Company Rules",
@@ -402,14 +402,14 @@ const messages = {
     Support: "Support",
     Home: "Home",
     Consultation: "Consultation",
-    
-    
+
+
     Dashboard: "Dashboard",
     AboutUs: "About Us",
     TripRequests: "Trip Requests",
     FAQs: "FAQs",
     RequestsOverview: "Requests Overview",
-
+    Assessments: "Assessments",
     //faq
     General: "General",
     Employer: "Employer",
@@ -454,14 +454,14 @@ const messages = {
 
 
 
-    
-    
+
+
     CompanyRole1: "Company Role...",
     Select1: "Select...",
     Select2: "Select country...",
     Select3: "Select disallowed countries...",
     txt109: "E.g.: How many days are your employees allowed to work remotely from another country? Which countries are no-go countries?",
-    
+
 
     notriprequests: "There are no trip requests and thus no statistics to show.",
     Resize: "Resize",
@@ -482,13 +482,13 @@ const messages = {
     FAQ: "FAQ",
     about: "Über uns",
     Blog: "Blog",
- 
- 
+
+
     //Support
     instantsupport: "Instant Support",
     Whatsapp: "Whatsapp",
- 
- 
+
+
     //User menu
     MyProfile: "Mein Profil",
     Pro: "Pro",
@@ -500,47 +500,47 @@ const messages = {
     AccountSettings: "Einstellungen",
     SignOut: "Ausloggen",
     Language: "Sprache",
- 
- 
+
+
     //components/calendar/CalendarAppq
     Calendar: "Kalender",
     AddEvent: "Event hinzufügen",
- 
- 
+
+
     //components/cards/Card1
     DueDate: "Fälligkeit",
     Budget: "Budget",
- 
- 
+
+
     //components/cards/Card3
     AvgEarnings: "de-Avg. Earnings",
     TotalSales: "de-Total Sales",
     Connected: "de-Connected",
     Connect: "de-Connect",
- 
- 
+
+
     //components/custom/card/events-and-logs/Events
     Events: "Events",
     DownloadReport: "Report downloaden",
- 
- 
+
+
     //components/custom/card/events-and-logs/Logs
     Logs: "Logs",
- 
- 
+
+
     //components/custom/card/overview/CreditBalance
     CreditBalance: "de-Credit Balance",
     AdjustBalance: "de-Adjust Balance",
     USD: "de-USD",
     txt01: "de-Balance will increase the amount due on the customer's next invoice.",
- 
- 
+
+
     //components/custom/card/overview/Invoices
     Invoices: "de-Invoices",
     ThisYear: "de-This Year",
     Download: "de-Download",
- 
- 
+
+
     //components/custom/card/overview/PaymentMetod
     PaymentMethods: "de-Payment Methods",
     Addnewmethod: "de-Add new method",
@@ -548,8 +548,8 @@ const messages = {
     Primary: "de-Primary",
     SetasPrimary: "de-Set as Primary",
     //lot of text below on this page, but seems like that page is inactive
- 
- 
+
+
     //components/dropdown/Dropdown1
     FilterOptions: "de-Filter Options",
     Status: "Status",
@@ -563,8 +563,8 @@ const messages = {
     NEnabled: "de-Enabled",
     Reset: "de-Reset",
     Apply: "de-Apply",
- 
- 
+
+
     //components/dropdown/Dropdown2
     QuickActions: "Aktionen",
     Inviteemployee: "Mitarbeiter einladen",
@@ -583,20 +583,20 @@ const messages = {
     CreateGroup: "de-Create Group",
     InviteMembers: "de-Invite Members",
     Settings: "Einstellungen",
- 
- 
+
+
     //components/Folder
     Finance: "de-Finance",
- 
- 
+
+
     //components/highliters/CodeHighlihter
     copy: "Kopieren",
- 
+
 
     //components/highliters/CodeHighlihter
     //what is it?
- 
- 
+
+
     //src/R_About
     txt02: "Um was geht es hier?",
     txt03: "Arbeiten von zu Hause aus ist die neue Normalität. Was während der Pandemie eine Notwendigkeit war, findet nun seinen Platz in der Welt nach der Pandemie. Während jedoch die meisten Unternehmen die Frage diskutieren, wie viel Zeit Mitarbeiter außerhalb des Büros verbringen (Hybridmodelle und vollständig remote Teams), fragen sich die Mitarbeiter, wo sie diese Zeit verbringen könnten. Könnte das Büro nicht überall sein, wenn auch ein entferntes Zuhause da wäre?",
@@ -605,8 +605,8 @@ const messages = {
     txt06: "Aus diesem Grund haben wir uns entschieden, rhome zu bauen - um Ihnen bei der Verwaltung dieser Aufgaben zu helfen und Ihren Mitarbeitern das rhome viel einfacher zu ermöglichen! Wir sind derzeit zwei Mitgründer – Julia als CEO und Daniel als CTO. Wenn Sie mit uns Kontakt aufnehmen möchten, zögern Sie nicht, eine E-Mail zu schreiben an ",
     or: "oder",
     txt07: "Wir freuen uns!",
- 
- 
+
+
     //src/R_ApproveRequest
     TripInformation: "Details zur Reise",
     Name: "Name",
@@ -651,7 +651,7 @@ const messages = {
     alreadymade: "Diese Aktion wurde schon getätigt. Warte auf Antwort.",
     uploadedfiles: "Hochgeladene Dateien",
 
- 
+
     //src/R_ApproveRequest
     AmountOfDays: "Anzahl an Tagen",
     txt18: "Checklist für Ihre Reise",
@@ -660,8 +660,8 @@ const messages = {
     txt21: "To Do - Basics [WICHTIG]",
     txt22: "To Do - Stay & Work",
     txt23: "To Do - Community & Fun",
- 
- 
+
+
     //src/R_CreateTrip
     txt24: "Wählen Sie den Zeitraum Ihrer Reise aus",
     txt25: "Dauer (Tage)",
@@ -677,10 +677,10 @@ const messages = {
     txt34: "in den letzten 12 Monaten?",
     Back: "Zurück",
     txt35: "Warten Sie...",
-    
 
-    
- 
+
+
+
     //src/Dashboard
     Requests: "Anfragen",
     Employees: "Mitarbeiter",
@@ -699,8 +699,8 @@ const messages = {
     FileName: "Dateiname",
     txt41: "Sind Sie sich sicher, dass Sie diese Reiseanfrage entfernen wollen?",
     DeleteTrip: "Reiseanfrage entfernen",
-    
-    
+
+
     //src/DashboardEmployerListEmplo...
     InTotal: "Insgesamt",
     employees: "Mitarbeiter",
@@ -709,8 +709,8 @@ const messages = {
     Residency: "Wohnsitz",
     PlaceOfEmployment: "Arbeitsort",
     Role: "Rolle",
-    
-    
+
+
     //src/DashboardEmployerListRequest
     txt42: "Offene Reiseanfragen",
     txt43: "Insgesamt",
@@ -727,8 +727,8 @@ const messages = {
     txt49: "Diese Anfrage wird als hohes Risiko eingestuft. Finden Sie in der Checkliste heraus, warum dies der Fall ist und wie Sie das Problem beheben können:",
     here: "[klicken]",
     txt50: "Diese Anfrage wird als hohes Risiko eingestuft. Finden Sie in der Checkliste heraus, warum dies der Fall ist und wie Sie das Problem beheben können:",
-    
-    
+
+
     //src/EditProfileEmployee
     txt51: "Firma",
     txt52: "Staatsangehörigkeit (mehrere möglich)",
@@ -740,8 +740,8 @@ const messages = {
     txt57: "Länder, zu denen Sie enge Bindungen haben (z.B. Familie, Nachlass, ..)",
     txt58: "Gibt es sonst noch etwas, das wir wissen sollten?",
     SaveProfile: "Profil speichern",
- 
- 
+
+
     //src/EditProfileEmployer
     LegalCompanyName: "Rechtlicher Firmenname",
     LegalCompanyAddress: "Rechtliche Firmenadresse (Straße)",
@@ -756,7 +756,7 @@ const messages = {
     NoPreference: "Keine Präferenz",
     txt62: "max. Rückkehrzeit ins Büro in Stunden",
     txt63: "Gibt es sonst noch etwas, das wir wissen sollten?",
- 
+
     //src/EditTrip
     txt64: "Wählen Sie den Zeitraum Ihrer Reiseanfrage aus",
     txt65: "Dauer (Tage)",
@@ -771,15 +771,15 @@ const messages = {
     txt72: "Wie viele Tage waren Sie in den letzten 12 Monaten in einem anderen Land?",
     Update: "Updaten",
     PleaseWait: "Warten Sie...",
-    
-    
+
+
     //src/Faq
     txt73: "Oft gestellte Fragen",
- 
- 
+
+
     //src/idontknow
     txt74: "Dieses Feature kommt bald.",
- 
+
     //src/ImportData
     inviteemployeeimportdata: "Oder: Schicken Sie den folgenden Link an Ihre Mitarbeiter, um sich zu registrieren.",
     dropcsv: "Ziehen Sie die CSV-Datei in diesen Bereich, oder klicken Sie zum Hochladen.",
@@ -788,8 +788,8 @@ const messages = {
     txt75: "Laden Sie einen Mitarbeiter Ihrer Organisation ein, rhome beizutreten",
     txt76: "Nach erfolgreicher Anmeldung erscheint der Mitarbeiter in",
     txt77: "Liste von Mitarbeiter",
-    
-    
+
+
     //src/Onboarding_Employee
     Persona: "Persona",
     Review: "Review",
@@ -804,8 +804,8 @@ const messages = {
     txt84: "Danke - das ist alles, was wir jetzt brauchen. Bitte überprüfen Sie Ihre Eingabe und klicken Sie auf „Senden“, um die Erstellung Ihres Kontos abzuschließen.",
     txt85: "Gibt es sonst noch etwas, das wir wissen sollten?",
     intelectualproperty: "Schaffen Sie geistiges Eigentum??",
- 
- 
+
+
     //src/Onboarding_Employer
     Policy: "Policy",
     txt86: "Land, in dem das Unternehmen registriert ist",
@@ -818,8 +818,8 @@ const messages = {
     txt92: "Danke - das ist alles, was wir jetzt brauchen. Bitte überprüfen Sie Ihre Eingabe und klicken Sie auf „Senden“, um die Erstellung Ihres Kontos abzuschließen.",
     txt93: "Gibt es sonst noch etwas, das wir wissen sollten?",
 
- 
-    
+
+
     //src/Onboarding_Rhomer_iframe
     txt94: "Wohin soll es gehen?",
     txt95: "Wir helfen Ihnen bei der Reiseplanung von A bis Z.",
@@ -834,25 +834,25 @@ const messages = {
     txt103: "Das vorläufige Assessment führt uns zu dem Schluss, dass weitere Informationen erforderlich sind.",
     ContinueToSignup: "Weiter zur Registrierung",
     days: "Tage",
- 
+
     //src/ProfileEmployee
     AboutMe: "Über mich",
     LocationDetails: "Ortsdetails",
     EmploymentDetails: "Beschäftigung-Details",
-    
-    
+
+
     //src/ProfileEmployer
     CompanyDetails: "Details zur Firma",
     CompanyRules: "Firmenregeln",
     txt104: "Über die Firma",
- 
+
     //src/Statistics
     txt105: "Gesamtzahl der Mitarbeiter und Tage pro Land",
     TotalEmployees: "Gesamtzahl an Mitarbeitern",
     TotalDays: "Gesamtzahl an Tagen",
     txt106: "Gesamtzahl an Mitarbeiter",
- 
- 
+
+
     //src/Trip
     txt107: "Super - es sieht so aus, als wäre Ihre Reiseanfrage genehmigt worden!",
     txt108: "Der Arbeitgeber wurde benachrichtigt",
