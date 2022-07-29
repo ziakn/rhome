@@ -573,7 +573,7 @@
                       <!--end::Table container-->
 
                     </div>
-                    <div class="d-flex flex-column flex-row-fluid" >
+                    <div class="d-flex flex-column flex-row-fluid"  style="margin-top: 25%;">
                       <!-- start of trip modal -->
                       <div class="modal fade" tabindex="-1" id="cstatuspopup">
                         <div class="modal-dialog">
